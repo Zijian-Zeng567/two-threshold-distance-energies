@@ -1,0 +1,360 @@
+================================================================================
+Lean 4 Machine-Checked Verification Log (TheoremataNoctis, archive release v3.3; Lean 4 sources unchanged since v2.0)
+================================================================================
+Toolchain       : leanprover/lean4:v4.37.1
+Total Modules   : 11 (plus root TheoremataNoctis.lean)
+Total Lines     : 21181 physical lines (root import excluded)
+Public Decls    : 169 source-declared public theorems and lemmas (0 sorry, 0 admit, 0 custom axiom)
+Build Command   : lake build TheoremataNoctis
+Build Exit Code : 0
+Audit Command   : python scripts/audit_lean_theorem.py --all
+Audit Exit Code : 0
+Kernel Axioms   : [propext, Classical.choice, Quot.sound] only (169/169 PASS)
+Build Warnings  : 0 proof, tactic, or linter warnings (31 distinct Lean 4.37.1
+                  informational notices advising module headers on legacy Mathlib imports)
+
+--- 1. Pinned Lake Dependencies (lake-manifest.json) ---
+  mathlib              rev=58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf  inputRev=v4.37.1
+  plausible            rev=a8bf4891aaf66ddc65658bd750547a9bf92d24e9  inputRev=main
+  LeanSearchClient     rev=bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c  inputRev=main
+  importGraph          rev=f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4  inputRev=main
+  proofwidgets         rev=b73b2425e20b658d63cd5ae2ed30be6348834470  inputRev=main
+  aesop                rev=ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2  inputRev=master
+  Qq                   rev=18f91fdfbd847b5caa9f53cab0431d61a070bb7e  inputRev=master
+  batteries            rev=18769424d1fbdc9c879be31a1c59d2f3aa5622b1  inputRev=main
+  Cli                  rev=34f029c3662d55f9d83b8231c636030769aaa555  inputRev=v4.37.0
+
+--- 2. File SHA-256 Digests and Module Counts (verified identical to built workspace) ---
+  8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205      1 lines            lean-toolchain
+  aca864f68fe2e23585874e41ce09b51c8674d4ecc0ea56ab9da0a7b66e17b132     15 lines            lakefile.toml
+  fd268e72b89fcbeb59418d29e5de1fb309b8ecfa518346d7bfbeb7d2796e8123     96 lines            lake-manifest.json
+  aa485828c6739b1a5868ebddb32fe043f9ceb7baecd34e024c995c98341f2188     11 lines            TheoremataNoctis.lean
+  7983a1e07e7c4217578fc55df97cb78edcc1b923493951bf939e6471e26a5aea    209 lines            scripts/audit_lean_theorem.py
+  a8b19d1062d23c5ecff2b20c0d102d6ebb7f81fcf3c582d3678041bb7fca4363   1604 lines  38 decls  TheoremataNoctis/T01_AlgebraCore.lean
+  c7e2be0be92a869180eb6829ffb318bd7d73385d2331b2a5c58e2773f3c1ca95    883 lines  15 decls  TheoremataNoctis/T01_TwoThresholdSSB.lean
+  1c6f46699eea02dccf9e47e11e39c7b7818484ad04100dd264095c87ecf760f9   1696 lines  18 decls  TheoremataNoctis/T01_CompleteExt.lean
+  6d34e2527aaebf8aa1e4fad95fb8c177e6c34a977fd7c4fbbc8dfaf3c3d10bd9   1945 lines  18 decls  TheoremataNoctis/T01_Closure.lean
+  b896942d9cdf3978ae630855fbf0a562a7041f86660fbb81928aada202a4cc9f   2580 lines  10 decls  TheoremataNoctis/T01_GlobalLowWeight.lean
+  1ff17990049c71af25e1d5b53e3c6821ece056ec6bf86017bcb08e244cf95d9b    962 lines  11 decls  TheoremataNoctis/T02_MetricCollapse.lean
+  0d99446f36aabb623c11b91c2f824ea2dfe18d356627c68e7187262b54bd370d   3786 lines  27 decls  TheoremataNoctis/T02_ChebyshevCascade.lean
+  d0784f712db4c62179df4b985c9461a8dc1dce43580888fdc01cbda805ecc752   1472 lines   9 decls  TheoremataNoctis/T02_CoexistenceAndEven.lean
+  9744bcff26db0983e31c34727b24f6f29236960a1f07e6062f4b9ad403b96198   2181 lines   7 decls  TheoremataNoctis/T02_CircleBorelRigidity.lean
+  4358c8469006fc08ca481d125ebae880bbb7c6d91751c8fb731d7f17cbe25079    992 lines   6 decls  TheoremataNoctis/T02_SphereGreatCircle.lean
+  985872a93ee323dd9b4298128f1215fa809c8c39bd0761835cc8bd512b4f6f1e   3080 lines  10 decls  TheoremataNoctis/T02_EvenCircleUnification.lean
+
+--- 3. lake build TheoremataNoctis Output (condensed build status + 31 distinct module notices) ---
+info: TheoremataNoctis/T01_GlobalLowWeight.lean:1889:14: Try this:
+info: TheoremataNoctis/T01_GlobalLowWeight.lean:2274:14: Try this:
+Build completed successfully (7215 jobs).
+Build completed successfully (exit code 0; 0 proof, tactic, or linter warnings).
+Total raw replayed module-system import notices across transitive graph: 2346
+Distinct Lean 4.37.1 Mathlib module-system import notices (31):
+  warning: TheoremataNoctis/T01_AlgebraCore.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T01_AlgebraCore.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T01_AlgebraCore.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T01_TwoThresholdSSB.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T01_TwoThresholdSSB.lean: imports `Mathlib.MeasureTheory.Measure.Dirac.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T01_CompleteExt.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T01_Closure.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T01_GlobalLowWeight.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T01_GlobalLowWeight.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_MetricCollapse.lean: imports `Mathlib.Analysis.Normed.Group.AddCircle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_MetricCollapse.lean: imports `Mathlib.MeasureTheory.Group.AddCircle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_MetricCollapse.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_MetricCollapse.lean: imports `Mathlib.MeasureTheory.Measure.Dirac.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_MetricCollapse.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_MetricCollapse.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_ChebyshevCascade.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_ChebyshevCascade.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_ChebyshevCascade.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_ChebyshevCascade.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_CircleBorelRigidity.lean: imports `Mathlib.Analysis.Normed.Group.AddCircle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_CircleBorelRigidity.lean: imports `Mathlib.MeasureTheory.Group.AddCircle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_CircleBorelRigidity.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_CircleBorelRigidity.lean: imports `Mathlib.MeasureTheory.Measure.Dirac.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_CircleBorelRigidity.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_SphereGreatCircle.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_SphereGreatCircle.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_EvenCircleUnification.lean: imports `Mathlib.Analysis.Normed.Group.AddCircle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_EvenCircleUnification.lean: imports `Mathlib.MeasureTheory.Group.AddCircle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_EvenCircleUnification.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_EvenCircleUnification.lean: imports `Mathlib.MeasureTheory.Measure.Dirac.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  warning: TheoremataNoctis/T02_EvenCircleUnification.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+
+--- 4. Source Hygiene, Condensed Build Output and All 169 Named #print axioms Results (scripts/audit_lean_theorem.py --all) ---
+=== Auditing TheoremataNoctis.T01_AlgebraCore ===
+File: TheoremataNoctis/T01_AlgebraCore.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (38): ['TheoremataNoctis.T01.sq_sum_le_card_mul_sum_sq', 'TheoremataNoctis.T01.α_crit_one', 'TheoremataNoctis.T01.φ_golden_sq', 'TheoremataNoctis.T01.φ_golden_gt_one', 'TheoremataNoctis.T01.φ_golden_pos', 'TheoremataNoctis.T01.α_crit_quad', 'TheoremataNoctis.T01.α_crit_gt_one', 'TheoremataNoctis.T01.quad_sign_iff_α_crit', 'TheoremataNoctis.T01.Q_tri_even_le', 'TheoremataNoctis.T01.Q_tri_even_attained', 'TheoremataNoctis.T01.Q_core_odd_sym_identity', 'TheoremataNoctis.T01.Q_core_odd_sym_le', 'TheoremataNoctis.T01.Q_core_odd_asym_identity', 'TheoremataNoctis.T01.Q_core_odd_asym_le', 'TheoremataNoctis.T01.V_asym_sub_V_sym', 'TheoremataNoctis.T01.Q_core_odd_sym_attained', 'TheoremataNoctis.T01.Q_core_odd_asym_attained', 'TheoremataNoctis.T01.Q_core_odd_ssb_crossing', 'TheoremataNoctis.T01.four_block_curvature_identity', 'TheoremataNoctis.T01.four_block_second_variation', 'TheoremataNoctis.T01.Q_tri_one_eq_Q_core', 'TheoremataNoctis.T01.golden_critical_energy', 'TheoremataNoctis.T01.Q_tri_one_sym_le', 'TheoremataNoctis.T01.Q_tri_one_sym_unique', 'TheoremataNoctis.T01.Q_tri_one_asym_le', 'TheoremataNoctis.T01.Q_tri_one_asym_unique', 'TheoremataNoctis.T01.Q_tri_one_symmetric_le', 'TheoremataNoctis.T01.V_sym_lt_V_asym_one', 'TheoremataNoctis.T01.reentrantCubic_at_one', 'TheoremataNoctis.T01.reentrant_cubic_neg_for_m2_m3', 'TheoremataNoctis.T01.D1_neg', 'TheoremataNoctis.T01.D2_neg', 'TheoremataNoctis.T01.V_even_reentrant_diff', 'TheoremataNoctis.T01.V_even_asym_ext_lt_sym_ext_for_m2_m3', 'TheoremataNoctis.T01.Q_tri_even_sym_mm_le', 'TheoremataNoctis.T01.Q_tri_even_sym_ext_le', 'TheoremataNoctis.T01.Q_tri_even_sym_ext_attained', 'TheoremataNoctis.T01.reentrant_bubble_exists_for_m_ge_4']
+Build completed successfully (6670 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T01.sq_sum_le_card_mul_sum_sq: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.α_crit_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.φ_golden_sq: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.φ_golden_gt_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.φ_golden_pos: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.α_crit_quad: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.α_crit_gt_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.quad_sign_iff_α_crit: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_attained: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_core_odd_sym_identity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_core_odd_sym_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_core_odd_asym_identity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_core_odd_asym_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.V_asym_sub_V_sym: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_core_odd_sym_attained: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_core_odd_asym_attained: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_core_odd_ssb_crossing: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.four_block_curvature_identity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.four_block_second_variation: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_one_eq_Q_core: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.golden_critical_energy: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_one_sym_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_one_sym_unique: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_one_asym_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_one_asym_unique: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_one_symmetric_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.V_sym_lt_V_asym_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.reentrantCubic_at_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.reentrant_cubic_neg_for_m2_m3: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.D1_neg: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.D2_neg: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.V_even_reentrant_diff: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.V_even_asym_ext_lt_sym_ext_for_m2_m3: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_sym_mm_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_sym_ext_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_sym_ext_attained: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.reentrant_bubble_exists_for_m_ge_4: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T01_AlgebraCore: 38/38 kernel-clean.
+
+=== Auditing TheoremataNoctis.T01_TwoThresholdSSB ===
+File: TheoremataNoctis/T01_TwoThresholdSSB.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (15): ['TheoremataNoctis.T01.measurableSet_distSet', 'TheoremataNoctis.T01.measurable_reflect', 'TheoremataNoctis.T01.atomicMeasure_apply', 'TheoremataNoctis.T01.atomicMeasure_isUnitIntervalProb', 'TheoremataNoctis.T01.atomicMeasure_prod_apply', 'TheoremataNoctis.T01.twoSidedAtomic_reflectionSymmetric', 'TheoremataNoctis.T01.twoSidedAtomic_realization', 'TheoremataNoctis.T01.measurableSet_leftBin', 'TheoremataNoctis.T01.measurableSet_rightBin', 'TheoremataNoctis.T01.preimage_reflect_leftBin', 'TheoremataNoctis.T01.continuous_collapse_to_Q_tri', 'TheoremataNoctis.T01.continuous_even_symmetry_locking', 'TheoremataNoctis.T01.continuous_golden_ratio_ssb', 'TheoremataNoctis.T01.continuous_even_reentrant_bubble', 'TheoremataNoctis.T01.continuous_sharpness_counterexample_below_half']
+Build completed successfully (6846 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T01.measurableSet_distSet: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.measurable_reflect: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.atomicMeasure_apply: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.atomicMeasure_isUnitIntervalProb: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.atomicMeasure_prod_apply: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.twoSidedAtomic_reflectionSymmetric: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.twoSidedAtomic_realization: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.measurableSet_leftBin: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.measurableSet_rightBin: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.preimage_reflect_leftBin: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_collapse_to_Q_tri: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_even_symmetry_locking: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_golden_ratio_ssb: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_even_reentrant_bubble: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_sharpness_counterexample_below_half: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T01_TwoThresholdSSB: 15/15 kernel-clean.
+
+=== Auditing TheoremataNoctis.T01_CompleteExt ===
+File: TheoremataNoctis/T01_CompleteExt.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (18): ['TheoremataNoctis.T01.Q_red6_sym_identity', 'TheoremataNoctis.T01.Q_red6_asym_identity', 'TheoremataNoctis.T01.Q_red6_sym_le', 'TheoremataNoctis.T01.Q_red6_asym_le', 'TheoremataNoctis.T01.Q_red6_symmetric_le', 'TheoremataNoctis.T01.Q_tri_odd_le_Q_red6', 'TheoremataNoctis.T01.Q_tri_odd_complete', 'TheoremataNoctis.T01.continuous_odd_metallic_ratio_ssb', 'TheoremataNoctis.T01.φ_inv_sq', 'TheoremataNoctis.T01.φ_inv_pos', 'TheoremataNoctis.T01.φ_inv_lt_one', 'TheoremataNoctis.T01.φ_inv_mul_φ_golden', 'TheoremataNoctis.T01.Q_tri_even_sym_all_le', 'TheoremataNoctis.T01.V_even_sym_ext_ge_one', 'TheoremataNoctis.T01.continuous_even_full_symmetric_sup', 'TheoremataNoctis.T01.reentrant_exact_root_exists_unique', 'TheoremataNoctis.T01.Q_tri_even_asym_ext_attained', 'TheoremataNoctis.T01.continuous_even_exact_reentrant_ssb']
+Build completed successfully (6848 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T01.Q_red6_sym_identity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_red6_asym_identity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_red6_sym_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_red6_asym_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_red6_symmetric_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_odd_le_Q_red6: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_odd_complete: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_odd_metallic_ratio_ssb: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.φ_inv_sq: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.φ_inv_pos: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.φ_inv_lt_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.φ_inv_mul_φ_golden: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_sym_all_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.V_even_sym_ext_ge_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_even_full_symmetric_sup: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.reentrant_exact_root_exists_unique: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_asym_ext_attained: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_even_exact_reentrant_ssb: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T01_CompleteExt: 18/18 kernel-clean.
+
+=== Auditing TheoremataNoctis.T01_Closure ===
+File: TheoremataNoctis/T01_Closure.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (18): ['TheoremataNoctis.T01.sq_sum_eq_card_mul_sum_sq_iff', 'TheoremataNoctis.T01.Q_tri_odd_sym_unique', 'TheoremataNoctis.T01.Q_tri_odd_asym_unique', 'TheoremataNoctis.T01.Q_even6_sym_identity', 'TheoremataNoctis.T01.Q_even6_asym_identity', 'TheoremataNoctis.T01.Q_tri_even_core_complete', 'TheoremataNoctis.T01.even_kkt_no_tail_when_both_extended', 'TheoremataNoctis.T01.chebyshevAlpha_eq_two_sin', 'TheoremataNoctis.T01.chebyshevAlpha_pos', 'TheoremataNoctis.T01.chebyshevAlpha_one', 'TheoremataNoctis.T01.chebyshevAlpha_two', 'TheoremataNoctis.T01.chebyshevAlpha_three_cubic', 'TheoremataNoctis.T01.antiTriangular_eigen_identity', 'TheoremataNoctis.T01.Q_tri_waterline_le', 'TheoremataNoctis.T01.Q_tri_waterline_attained', 'TheoremataNoctis.T01.continuous_waterline_breakdown', 'TheoremataNoctis.T01.even_sym_ext_sharpness_below_alpha3', 'TheoremataNoctis.T01.odd_sym_sharpness_below_phi_inv']
+Build completed successfully (6850 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T01.sq_sum_eq_card_mul_sum_sq_iff: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_odd_sym_unique: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_odd_asym_unique: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_even6_sym_identity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_even6_asym_identity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_core_complete: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.even_kkt_no_tail_when_both_extended: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.chebyshevAlpha_eq_two_sin: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.chebyshevAlpha_pos: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.chebyshevAlpha_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.chebyshevAlpha_two: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.chebyshevAlpha_three_cubic: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.antiTriangular_eigen_identity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_waterline_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_waterline_attained: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_waterline_breakdown: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.even_sym_ext_sharpness_below_alpha3: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.odd_sym_sharpness_below_phi_inv: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T01_Closure: 18/18 kernel-clean.
+
+=== Auditing TheoremataNoctis.T01_GlobalLowWeight ===
+File: TheoremataNoctis/T01_GlobalLowWeight.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (10): ['TheoremataNoctis.T01.Q_tri_exists_simplex_maximizer', 'TheoremataNoctis.T01.Q_tri_maximizer_kkt', 'TheoremataNoctis.T01.chebyshevAlpha_strictAnti', 'TheoremataNoctis.T01.exists_Q_tri_ge_one_of_ge_waterline', 'TheoremataNoctis.T01.hept_cubic_nonpos_on_beta3_to_phi_inv', 'TheoremataNoctis.T01.Q_tri_even_global_le_on_beta3_to_one', 'TheoremataNoctis.T01.Q_tri_odd_global_le_on_beta2_to_one', 'TheoremataNoctis.T01.continuous_even_global_max_on_beta3_to_one', 'TheoremataNoctis.T01.continuous_odd_global_max_on_beta2_to_one', 'TheoremataNoctis.T01.skewed_kkt_counterexample_r29']
+info: TheoremataNoctis/T01_GlobalLowWeight.lean:1889:14: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: TheoremataNoctis/T01_GlobalLowWeight.lean:2274:14: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Build completed successfully (6852 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T01.Q_tri_exists_simplex_maximizer: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_maximizer_kkt: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.chebyshevAlpha_strictAnti: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.exists_Q_tri_ge_one_of_ge_waterline: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.hept_cubic_nonpos_on_beta3_to_phi_inv: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_even_global_le_on_beta3_to_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.Q_tri_odd_global_le_on_beta2_to_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_even_global_max_on_beta3_to_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.continuous_odd_global_max_on_beta2_to_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T01.skewed_kkt_counterexample_r29: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T01_GlobalLowWeight: 10/10 kernel-clean.
+
+=== Auditing TheoremataNoctis.T02_MetricCollapse ===
+File: TheoremataNoctis/T02_MetricCollapse.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (11): ['TheoremataNoctis.T02.two_relation_mantel_friendship', 'TheoremataNoctis.T02.two_relation_triangle_free_half', 'TheoremataNoctis.T02.metric_twoThreshold_collapse', 'TheoremataNoctis.T02.antipodal_metric_twoThreshold_collapse', 'TheoremataNoctis.T02.unitInterval_twoThreshold_collapse', 'TheoremataNoctis.T02.unitAddCircle_norm_add_half', 'TheoremataNoctis.T02.circle_twoThreshold_collapse', 'TheoremataNoctis.T02.circle_antipodal_dipole_attains', 'TheoremataNoctis.T02.circle_regular_evenGon_beats_half', 'TheoremataNoctis.T02.circle_energy_drop_across_commensurate', 'TheoremataNoctis.T02.circle_continuous_twoArc_shatters_rigidity']
+Build completed successfully (7174 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T02.two_relation_mantel_friendship: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.two_relation_triangle_free_half: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.metric_twoThreshold_collapse: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.antipodal_metric_twoThreshold_collapse: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.unitInterval_twoThreshold_collapse: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.unitAddCircle_norm_add_half: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_twoThreshold_collapse: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_antipodal_dipole_attains: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_regular_evenGon_beats_half: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_energy_drop_across_commensurate: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_continuous_twoArc_shatters_rigidity: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T02_MetricCollapse: 11/11 kernel-clean.
+
+=== Auditing TheoremataNoctis.T02_ChebyshevCascade ===
+File: TheoremataNoctis/T02_ChebyshevCascade.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (27): ['TheoremataNoctis.T02.α_ssb_eq_α_path_pred', 'TheoremataNoctis.T02.α_path_four_eq_φ', 'TheoremataNoctis.T02.α_path_five_eq_one', 'TheoremataNoctis.T02.α_path_pos', 'TheoremataNoctis.T02.α_path_strictAnti', 'TheoremataNoctis.T02.F_cycle_uniform', 'TheoremataNoctis.T02.F_path_two_le_and_three_beats', 'TheoremataNoctis.T02.F_cycle_disconnected_collapse', 'TheoremataNoctis.T02.path_tridiagonal_solve', 'TheoremataNoctis.T02.path_tetrahedral_limit_half', 'TheoremataNoctis.T02.S_path_trig_diff', 'TheoremataNoctis.T02.V_path_trig_strict_mono', 'TheoremataNoctis.T02.sum_cos_two_pi_div', 'TheoremataNoctis.T02.cycle_fourier_quad_form', 'TheoremataNoctis.T02.F_path_eq_one_sub_pathQuadQ', 'TheoremataNoctis.T02.path_sine_quad_form', 'TheoremataNoctis.T02.cycle_uniform_max_le_ssb', 'TheoremataNoctis.T02.path_le_one_of_cos_le', 'TheoremataNoctis.T02.path_antisym_unstable', 'TheoremataNoctis.T02.cycle_unstable_above_ssb', 'TheoremataNoctis.T02.path_max_le_and_char', 'TheoremataNoctis.T02.cycle_triple_point_skip_Pm1', 'TheoremataNoctis.T02.V_path_rational_P3_P4', 'TheoremataNoctis.T02.path_global_max_window', 'TheoremataNoctis.T02.cycleShift_props', 'TheoremataNoctis.T02.F_cycle_eq_F_path_of_last_zero', 'TheoremataNoctis.T02.cycle_complete_chebyshev_cascade']
+Build completed successfully (6688 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T02.α_ssb_eq_α_path_pred: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.α_path_four_eq_φ: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.α_path_five_eq_one: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.α_path_pos: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.α_path_strictAnti: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.F_cycle_uniform: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.F_path_two_le_and_three_beats: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.F_cycle_disconnected_collapse: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.path_tridiagonal_solve: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.path_tetrahedral_limit_half: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.S_path_trig_diff: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.V_path_trig_strict_mono: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.sum_cos_two_pi_div: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.cycle_fourier_quad_form: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.F_path_eq_one_sub_pathQuadQ: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.path_sine_quad_form: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.cycle_uniform_max_le_ssb: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.path_le_one_of_cos_le: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.path_antisym_unstable: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.cycle_unstable_above_ssb: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.path_max_le_and_char: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.cycle_triple_point_skip_Pm1: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.V_path_rational_P3_P4: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.path_global_max_window: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.cycleShift_props: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.F_cycle_eq_F_path_of_last_zero: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.cycle_complete_chebyshev_cascade: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T02_ChebyshevCascade: 27/27 kernel-clean.
+
+=== Auditing TheoremataNoctis.T02_CoexistenceAndEven ===
+File: TheoremataNoctis/T02_CoexistenceAndEven.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (9): ['TheoremataNoctis.T02.sum_sin_two_pi_div', 'TheoremataNoctis.T02.cycle_ssb_coexistence_polygon', 'TheoremataNoctis.T02.F_path_eq_add_mul_E_path', 'TheoremataNoctis.T02.path_crit_coexistence_segment_bounds', 'TheoremataNoctis.T02.latent_heat_path_cascade', 'TheoremataNoctis.T02.latent_heat_ssb_jump', 'TheoremataNoctis.T02.even_matching_exact_phase_diagram', 'TheoremataNoctis.T02.prism_m6_exact_phase_diagram', 'TheoremataNoctis.T02.mobius_m8_exact_phase_diagram']
+Build completed successfully (6690 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T02.sum_sin_two_pi_div: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.cycle_ssb_coexistence_polygon: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.F_path_eq_add_mul_E_path: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.path_crit_coexistence_segment_bounds: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.latent_heat_path_cascade: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.latent_heat_ssb_jump: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.even_matching_exact_phase_diagram: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.prism_m6_exact_phase_diagram: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.mobius_m8_exact_phase_diagram: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T02_CoexistenceAndEven: 9/9 kernel-clean.
+
+=== Auditing TheoremataNoctis.T02_CircleBorelRigidity ===
+File: TheoremataNoctis/T02_CircleBorelRigidity.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (7): ['TheoremataNoctis.T02.star_bin_geometry', 'TheoremataNoctis.T02.circle_odd_borel_folding', 'TheoremataNoctis.T02.starAtomicMeasure_attains', 'TheoremataNoctis.T02.cycle_maximizer_connected_support_ge3', 'TheoremataNoctis.T02.circle_odd_three_cycle_atomic_rigidity', 'TheoremataNoctis.T02.circle_odd_three_cycle_atomic_rigidity_unique', 'TheoremataNoctis.T02.circle_odd_O2_chebyshev_cascade_master']
+Build completed successfully (7196 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T02.star_bin_geometry: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_odd_borel_folding: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.starAtomicMeasure_attains: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.cycle_maximizer_connected_support_ge3: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_odd_three_cycle_atomic_rigidity: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_odd_three_cycle_atomic_rigidity_unique: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_odd_O2_chebyshev_cascade_master: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T02_CircleBorelRigidity: 7/7 kernel-clean.
+
+=== Auditing TheoremataNoctis.T02_SphereGreatCircle ===
+File: TheoremataNoctis/T02_SphereGreatCircle.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (6): ['TheoremataNoctis.T02.sphere_kissing_linear_dependence', 'TheoremataNoctis.T02.sphere_kissing_t_degree_le_two', 'TheoremataNoctis.T02.sphere_kissing_walk_coplanar', 'TheoremataNoctis.T02.sphere_kissing_high_weight_great_circle_collapse', 'TheoremataNoctis.T02.sphere_great_circle_three_point_witness', 'TheoremataNoctis.T02.circle_perturbed_low_weight_exact']
+Build completed successfully (7198 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T02.sphere_kissing_linear_dependence: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.sphere_kissing_t_degree_le_two: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.sphere_kissing_walk_coplanar: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.sphere_kissing_high_weight_great_circle_collapse: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.sphere_great_circle_three_point_witness: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_perturbed_low_weight_exact: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T02_SphereGreatCircle: 6/6 kernel-clean.
+
+=== Auditing TheoremataNoctis.T02_EvenCircleUnification ===
+File: TheoremataNoctis/T02_EvenCircleUnification.lean
+[PASS] Static hygiene: 0 sorry, 0 admit, 0 axiom, 0 unsafe, 0 native_decide.
+Public theorems/lemmas (10): ['TheoremataNoctis.T02.F_even_antipodal_decomp', 'TheoremataNoctis.T02.F_even_three_eq_prism6', 'TheoremataNoctis.T02.F_even_four_eq_mobius8', 'TheoremataNoctis.T02.even_graph_below_one_reduction', 'TheoremataNoctis.T02.even_graph_triangle_free_mantel', 'TheoremataNoctis.T02.even_graph_at_one_and_above', 'TheoremataNoctis.T02.circle_even_borel_folding_and_attainment', 'TheoremataNoctis.T02.circle_even_atomic_rigidity_unique', 'TheoremataNoctis.T02.circle_even_O2_unification_master', 'TheoremataNoctis.T02.circle_even_below_one_atomic_rigidity_unique']
+Build completed successfully (7198 jobs).
+[PASS] lake build succeeded cleanly (exit 0).
+  [OK] TheoremataNoctis.T02.F_even_antipodal_decomp: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.F_even_three_eq_prism6: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.F_even_four_eq_mobius8: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.even_graph_below_one_reduction: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.even_graph_triangle_free_mantel: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.even_graph_at_one_and_above: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_even_borel_folding_and_attainment: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_even_atomic_rigidity_unique: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_even_O2_unification_master: ['Classical.choice', 'Quot.sound', 'propext']
+  [OK] TheoremataNoctis.T02.circle_even_below_one_atomic_rigidity_unique: ['Classical.choice', 'Quot.sound', 'propext']
+[PASS] TheoremataNoctis.T02_EvenCircleUnification: 10/10 kernel-clean.
+
+============================================================
+[ALL AUDITS 100% PASS] 11 module(s), 169 public theorems/lemmas (0 sorry, standard axioms only)
+============================================================
+
+================================================================================
+END OF VERIFICATION LOG -- 169/169 SOURCE-DECLARED PUBLIC THEOREMS AND LEMMAS PASSED THE AXIOM AUDIT
+================================================================================
