@@ -39,7 +39,7 @@
   margin: -10px 0 22px;
   font-family: var(--font-sans);
   font-size: 13px;
-  color: var(--ink-light);
+  color: var(--ink-muted);
   max-width: 540px;
   line-height: 1.64;
 }
@@ -1023,7 +1023,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
       <div class="stats-ledger">
         <div class="stat-cell"><span class="stat-num">7</span><span class="stat-lbl" data-en="Families" data-zh="核心定理族">Families</span></div>
         <div class="stat-cell"><span class="stat-num">169</span><span class="stat-lbl" data-en="Lean 4 (0 sorry)" data-zh="Lean 4 声明">Lean 4 (0 sorry)</span></div>
-        <div class="stat-cell"><span class="stat-num">61,578</span><span class="stat-lbl" data-en="Exact Checks" data-zh="精确校验">Exact Checks</span></div>
+        <div class="stat-cell"><span class="stat-num">61,578+</span><span class="stat-lbl" data-en="Verified Checks" data-zh="自动校验">Verified Checks</span></div>
         <div class="stat-cell"><span class="stat-num">47</span><span class="stat-lbl" data-en="Pages" data-zh="页预印本">Pages</span></div>
       </div>
       <div class="hero-cta">
@@ -1402,7 +1402,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           </div>
         </div>
         <div style="font-size:12px;color:var(--ink-light);border-top:1px solid var(--border);padding-top:10px;line-height:1.58;">
-          <div style="margin-bottom:5px;" data-en="Disclosure: LLMs assisted with drafting, Lean 4 tactic search, and numerical exploration; all mathematical claims and scope boundaries were audited by the author and independently verified by Lean 4.37.1 and exact-arithmetic Python suites." data-zh="说明：大语言模型参与了文本起草、Lean 4 策略搜索与数值探索；全部数学命题与范围边界均经作者独立审定，并由 Lean 4.37.1 内核与精确算术 Python 套件独立验证。">Disclosure: LLMs assisted with drafting, Lean 4 tactic search, and numerical exploration; all mathematical claims and scope boundaries were audited by the author and independently verified by Lean 4.37.1 and exact-arithmetic Python suites.</div>
+          <div style="margin-bottom:5px;" data-en="Disclosure: LLMs assisted with drafting, Lean 4 tactic search, and numerical exploration; all mathematical claims and scope boundaries were audited by the author and independently checked by Lean 4.37.1 and standalone Python verification suites (exact rational &amp; numerical)." data-zh="说明：大语言模型参与了文本起草、Lean 4 策略搜索与数值探索；全部数学命题与范围边界均经作者独立审定，并由 Lean 4.37.1 内核与独立 Python 验证套件（精确有理数与数值校验）独立核验。">Disclosure: LLMs assisted with drafting, Lean 4 tactic search, and numerical exploration; all mathematical claims and scope boundaries were audited by the author and independently checked by Lean 4.37.1 and standalone Python verification suites (exact rational &amp; numerical).</div>
           Dual License: CC BY 4.0 (manuscript &amp; figures) · MIT (Lean 4, Python &amp; interactive plates).
         </div>
       </div>
@@ -3351,20 +3351,20 @@ function updateCirculant() {
   tb.className = `tag ${optRows.length > 1 ? 'tag-analytic' : 'tag-lean'}`;
   const hNoteMap = {
     '63_9': {
-      en: `Irrational tie at \\((m, q) = (63, 9)\\) (Theorem 6.10): at \\(\\alpha_0 = \\tfrac{4 + 2\\sqrt{7}}{3} \\approx 3.0972\\), block counts \\(b = 6\\) (partition \\(3\\times(2) + 3\\times(3)\\)) and \\(b = 7\\) (uniform \\(7\\times(1)\\)) tie exactly at \\(S_b \\approx 1.70850\\), providing an earlier coexistence threshold below \\(\\alpha = \\tfrac{7}{2}\\).`,
-      zh: `无理平局样本 \\((m, q) = (63, 9)\\)（定理 6.10）：在精确无理阈值 \\(\\alpha_0 = \\tfrac{4 + 2\\sqrt{7}}{3} \\approx 3.0972\\) 处，块数 \\(b = 6\\) 与 \\(b = 7\\) 同步取 \\(S_b \\approx 1.70850\\)，展示了早于 \\(\\alpha = \\tfrac{7}{2}\\) 的平局共存现象。`
+      en: `Irrational tie at \\((m, q) = (63, 9)\\) (Theorem 6.10): at \\(\\alpha_0 = (4 + 2\\sqrt{7})/3 \\approx 3.0972\\), block counts \\(b = 6\\) (partition \\(3\\times(2) + 3\\times(3)\\)) and \\(b = 7\\) (uniform \\(7\\times(1)\\)) tie exactly at \\(S_b \\approx 1.70850\\), providing an earlier coexistence threshold below \\(\\alpha = 7/2\\).`,
+      zh: `无理平局样本 \\((m, q) = (63, 9)\\)（定理 6.10）：在精确无理阈值 \\(\\alpha_0 = (4 + 2\\sqrt{7})/3 \\approx 3.0972\\) 处，块数 \\(b = 6\\) 与 \\(b = 7\\) 同步取 \\(S_b \\approx 1.70850\\)，展示了早于 \\(\\alpha = 7/2\\) 的平局共存现象。`
     },
     '14_3': {
-      en: `Coprime obstruction at \\((m, q, \\alpha) = (14, 3, 4)\\) (Proposition 6.9): although \\(\\gcd(14, 3) = 1\\), 21 distinct 6-vertex supports achieve \\(F_{\\max} = \\tfrac{145}{38}\\), obstructing any single fixed contiguous cyclic ordering while every optimal support remains strongly connected via \\(+1 / +3\\) arcs and locks a unique lattice offset.`,
-      zh: `互素障碍样本 \\((m, q, \\alpha) = (14, 3, 4)\\)（命题 6.9）：尽管 \\(\\gcd(14, 3) = 1\\)，恰有 21 个 6 顶点最优支撑同取最大值 \\(F_{\\max} = \\tfrac{145}{38}\\)，打破任何单一固定连续环序；每个最优支撑的有向 \\(+1/+3\\) 弧图皆强连通，仍锁定唯一格点偏移。`
+      en: `Coprime obstruction at \\((m, q, \\alpha) = (14, 3, 4)\\) (Proposition 6.9): although \\(\\gcd(14, 3) = 1\\), 21 distinct 6-vertex supports achieve \\(F_{\\max} = 145/38\\), obstructing any single fixed contiguous cyclic ordering while every optimal support remains strongly connected via \\(+1 / +3\\) arcs and locks a unique lattice offset.`,
+      zh: `互素障碍样本 \\((m, q, \\alpha) = (14, 3, 4)\\)（命题 6.9）：尽管 \\(\\gcd(14, 3) = 1\\)，恰有 21 个 6 顶点最优支撑同取最大值 \\(F_{\\max} = 145/38\\)，打破任何单一固定连续环序；每个最优支撑的有向 \\(+1/+3\\) 弧图皆强连通，仍锁定唯一格点偏移。`
     }
   };
   const customNote = hNoteMap[presetKey];
   const hHtml = customNote
     ? (currentLang === 'zh' ? customNote.zh : customNote.en)
     : (currentLang === 'zh'
-      ? `定理 6.10：\\(q \\le 7\\) 且 \\(\\alpha > 3\\) 时唯一最优块数为 \\(b = \\lfloor m/q \\rfloor\\)；\\(q \\ge 8\\) 时可在单点出现任意多重块数共存——于 \\((72n, 8, \\tfrac{7}{2})\\) 处，全部 \\(n + 1\\) 种块数 \\(b = 8n,\\dots,9n\\) 同步取 \\(S_b = 2n\\) 与 \\(F_{\\max} = \\tfrac{9}{2} - \\tfrac{1}{2n}\\)，且每个最优支撑借由有向 \\(+1/+q\\) 哈密顿环锁定唯一格点偏移。`
-      : `Theorem 6.10: for \\(q \\le 7\\) and \\(\\alpha > 3\\), \\(b = \\lfloor m/q \\rfloor\\) is uniquely optimal. For \\(q \\ge 8\\), arbitrarily many block counts coexist simultaneously: at \\((72n, 8, \\tfrac{7}{2})\\), all \\(n + 1\\) counts \\(b = 8n,\\dots,9n\\) tie at \\(S_b = 2n\\) and \\(F_{\\max} = \\tfrac{9}{2} - \\tfrac{1}{2n}\\), while each optimal support carries a directed \\(+1/+q\\) spanning cycle locking a unique offset.`);
+      ? `定理 6.10：\\(q \\le 7\\) 且 \\(\\alpha > 3\\) 时唯一最优块数为 \\(b = \\lfloor m/q \\rfloor\\)；\\(q \\ge 8\\) 时可在单点出现任意多重块数共存——于 \\((72n, 8, 7/2)\\) 处，全部 \\(n + 1\\) 种块数 \\(b = 8n,\\dots,9n\\) 同步取 \\(S_b = 2n\\) 与 \\(F_{\\max} = 9/2 - 1/(2n)\\)，且每个最优支撑借由有向 \\(+1/+q\\) 哈密顿环锁定唯一格点偏移。`
+      : `Theorem 6.10: for \\(q \\le 7\\) and \\(\\alpha > 3\\), \\(b = \\lfloor m/q \\rfloor\\) is uniquely optimal. For \\(q \\ge 8\\), arbitrarily many block counts coexist simultaneously: at \\((72n, 8, 7/2)\\), all \\(n + 1\\) counts \\(b = 8n,\\dots,9n\\) tie at \\(S_b = 2n\\) and \\(F_{\\max} = 9/2 - 1/(2n)\\), while each optimal support carries a directed \\(+1/+q\\) spanning cycle locking a unique offset.`);
   setMathNote(document.getElementById('hNote'), `h_${presetKey}_${currentLang}`, hHtml);
 }
 
@@ -3405,11 +3405,11 @@ const THEOREMS = [
     lean: 'continuous_odd_metallic_ratio_ssb', file: 'lean/TheoremataNoctis/T01_CompleteExt.lean'
   },
   {
-    ref: 'Thm. 4.3 · Prop. 4.2(iii)', cat: 'interval', status: 'lean', jump: { tab: 'interval', fn: () => { document.getElementById('iN').value='6'; document.getElementById('iAlpha').value='0.90'; updateInterval(); } },
+    ref: 'Thm. 4.3 · Prop. 4.2(iii)', cat: 'interval', status: 'hybrid', jump: { tab: 'interval', fn: () => { document.getElementById('iN').value='6'; document.getElementById('iAlpha').value='0.90'; updateInterval(); } },
     en: 'Prefix-KKT &amp; \\(r = 29\\) Trap', zh: '前缀 KKT 与 \\(r = 29\\) 反例',
     formula: '\\(\\displaystyle \\beta_L = 2\\cos\\!\\left(\\frac{L\\pi}{2L+1}\\right),\\qquad R_p = -\\frac{3139}{386005} < 0 \\)',
-    descEn: 'Establishes unrestricted global optimality on \\([\\beta_3, 1)\\) (even \\(N\\)) and \\([\\beta_2, 1)\\) (odd \\(N\\)), and proves in Lean 4 that at \\(r = 29,\\ N = 58,\\ \\alpha = \\tfrac{4}{5}\\) a skewed profile satisfies all simplex KKT inequalities yet is strictly suboptimal.',
-    descZh: '证明偶数 \\(N\\) 在 \\([\\beta_3, 1)\\) 与奇数 \\(N\\) 在 \\([\\beta_2, 1)\\) 的全局最优，并在 Lean 4 中形式化 \\(r = 29,\\ N = 58,\\ \\alpha = \\tfrac{4}{5}\\) 处满足全套 KKT 却严格次优的反例。',
+    descEn: 'Establishes unrestricted global optimality on \\([\\beta_3, 1)\\) (even \\(N\\)) and \\([\\beta_2, 1)\\) (odd \\(N\\)) in Lean 4, and formalizes the \\(r = 29,\\ N = 58,\\ \\alpha = 4/5\\) skewed KKT nonpositivity (\\(\\le 0\\)) and strict suboptimality (exact rational residual \\(R_p = -3139/386005\\) checked in Suite 8b).',
+    descZh: '在 Lean 4 中证明偶数 \\(N\\) 于 \\([\\beta_3, 1)\\) 及奇数 \\(N\\) 于 \\([\\beta_2, 1)\\) 的无约束全局最优，并形式化 \\(r = 29,\\ N = 58,\\ \\alpha = 4/5\\) 处偏斜剖面的 KKT 非正性（\\(\\le 0\\)）与严格次优（精确有理余量 \\(R_p = -3139/386005\\) 由 Suite 8b 验算）。',
     lean: 'skewed_kkt_counterexample_r29', file: 'lean/TheoremataNoctis/T01_GlobalLowWeight.lean'
   },
   {
@@ -3437,19 +3437,19 @@ const THEOREMS = [
     lean: 'circle_odd_three_cycle_atomic_rigidity_unique', file: 'lean/TheoremataNoctis/T02_CircleBorelRigidity.lean'
   },
   {
-    ref: 'Thm. 1.1 · Thm. 6.4–6.5', cat: 'circle', status: 'lean', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='odd'; populateCM(); cShatter=false; document.getElementById('cAlpha').value='0.66'; syncToggleLabels(); updateCircle(); } },
+    ref: 'Thm. 1.1 · Thm. 6.4–6.5', cat: 'circle', status: 'hybrid', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='odd'; populateCM(); cShatter=false; document.getElementById('cAlpha').value='0.66'; syncToggleLabels(); updateCircle(); } },
     en: 'Chebyshev Path Cascade', zh: '跳过 \\(P_{m-1}\\) 切比雪夫级联',
     formula: '\\(\\displaystyle C_m \\xrightarrow{\\alpha_*(m)} P_{m-2} \\to \\dots \\to P_4 \\xrightarrow{\\ \\varphi\\ } P_3,\\quad \\alpha_r = \\frac{1}{2\\cos\\frac{2\\pi}{r+1}} \\)',
-    descEn: 'At \\(\\alpha_*(m)\\) the optimal weights form a regular \\(m\\)-gon; crossing \\(\\alpha_*(m)\\) skips \\(P_{m-1}\\) entirely and steps down one vertex at a time to universal \\(P_3\\) for \\(\\alpha > \\varphi\\), with closed transition segments and strictly positive derivative jumps.',
-    descZh: '在 \\(\\alpha_*(m)\\) 处最优权构成正 \\(m\\) 边形，越过即直接跳过 \\(P_{m-1}\\) 并经显式切比雪夫阈值逐点步进至永生 \\(P_3\\)，附闭式共存线段与严格正斜率跳变。',
-    lean: 'circle_odd_O2_chebyshev_cascade_master', file: 'lean/TheoremataNoctis/T02_ChebyshevCascade.lean'
+    descEn: 'Lean 4 proves the full Borel cascade skipping \\(P_{m-1}\\) down to universal \\(P_3\\) for \\(\\alpha > \\varphi\\), coexistence polytopes, and strictly positive algebraic edge-sum jumps; Danskin derivative interpretation and polygon geometry are analytic (§7).',
+    descZh: 'Lean 4 机检完整 Borel 级联（跳过 \\(P_{m-1}\\) 步进至永生 \\(P_3\\)）、共存面与严格正代数边权跳变；Danskin 导数过渡与多边形几何由论文 §7 解析证明。',
+    lean: 'circle_odd_O2_chebyshev_cascade_master', file: 'lean/TheoremataNoctis/T02_CircleBorelRigidity.lean'
   },
   {
-    ref: 'Thm. 6.7', cat: 'circle', status: 'lean', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='even'; populateCM(); document.getElementById('cAlpha').value='1.00'; updateCircle(); } },
+    ref: 'Thm. 6.7', cat: 'circle', status: 'hybrid', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='even'; populateCM(); document.getElementById('cAlpha').value='1.00'; updateCircle(); } },
     en: 'Prisms &amp; Möbius Ladders', zh: '偶数族棱柱与莫比乌斯梯',
     formula: '\\(\\displaystyle F_{G_{2k}}(\\alpha;w) \\le 1 + \\frac{1-\\alpha}{2}\\bigl(F_{C_k}(\\tfrac{\\alpha}{1-\\alpha};p)-1\\bigr),\\quad \\Delta V\'(1)=\\frac{1}{16} \\)',
-    descEn: 'Antipodal sum–difference decomposition reduces \\(0 < \\alpha < 1\\) to \\(C_k\\) at \\(\\beta = \\tfrac{\\alpha}{1-\\alpha}\\); at \\(\\alpha = 1\\) all \\(k \\ge 5\\) jump by universal \\(\\tfrac{1}{16}\\) into \\(k\\) folded uniform 4-cycles, with four-edge alternating chains locking unique offset \\(\\rho\\) for all \\(\\alpha > 0\\).',
-    descZh: '对径和差分解将 \\(0 < \\alpha < 1\\) 约化为 \\(C_k\\bigl(\\tfrac{\\alpha}{1-\\alpha}\\bigr)\\)；\\(\\alpha = 1\\) 处对一切 \\(k \\ge 5\\) 以恒定跳变 \\(\\tfrac{1}{16}\\) 转入 \\(k\\) 个均匀 4-环，四边交替链全 \\(\\alpha > 0\\) 锁定唯一格点偏移 \\(\\rho\\)。',
+    descEn: 'Lean 4 proves the antipodal decomposition to \\(C_k\\) at \\(\\beta = \\alpha/(1-\\alpha)\\), the universal \\(1/16\\) algebraic edge-sum jump at \\(\\alpha = 1\\) (\\(k \\ge 5\\)) into \\(k\\) uniform 4-cycles, and 4-edge rigidity locking unique \\(\\rho\\) for all \\(\\alpha > 0\\); Danskin slope \\(\\Delta V\'(1)\\) is analytic (§7).',
+    descZh: 'Lean 4 机检对径分解约化至 \\(C_k(\\alpha/(1-\\alpha))\\)、\\(\\alpha = 1\\) 处（\\(k \\ge 5\\)）恒定 \\(1/16\\) 代数边权跳变与四边交替链全 \\(\\alpha > 0\\) 唯一格点锁定 \\(\\rho\\)；Danskin 斜率 \\(\\Delta V\'(1)\\) 由论文 §7 解析证明。',
     lean: 'circle_even_O2_unification_master', file: 'lean/TheoremataNoctis/T02_EvenCircleUnification.lean'
   },
   {
