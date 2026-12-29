@@ -1,0 +1,26 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-exact-arithmetic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run T01 exact-arithmetic verification (9 suites)
+        run: python -X utf8 verify/verify_T01.py
+
+      - name: Run T02 exact-arithmetic verification (10 suites, 61,578 checks)
+        run: python -X utf8 verify/verify_T02.py
