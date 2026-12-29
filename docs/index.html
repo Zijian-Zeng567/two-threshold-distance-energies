@@ -7,52 +7,49 @@
 <meta name="description" content="Exact Borel maximizers, phase transitions, atomic rigidity, and 169 Lean 4 declarations on [0,1], S¹, and Sᵈ. Zijian Zeng (v3.3.0, DOI: 10.5281/zenodo.25742794).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
 :root {
-  --bg: #faf8f4;
-  --bg-subtle: #f3eee5;
-  --bg-plate: #fcfaf5;
+  --bg: #ffffff;
+  --bg-subtle: #f7f5f2;
+  --bg-plate: #fbfaf8;
   --bg-card: #ffffff;
-  --ink: #18131d;
-  --ink-muted: #564e5f;
-  --ink-light: #877d8f;
+  --ink: #17141d;
+  --ink-muted: #585261;
+  --ink-light: #898294;
   --plum: #4d1e4f;
   --plum-dark: #38143a;
-  --plum-soft: #f5edf6;
+  --plum-soft: #f5eff6;
   --gold: #a87221;
-  --gold-soft: #fbf3e4;
+  --gold-soft: #fbf4e6;
   --verdigris: #146b5c;
-  --verdigris-soft: #e6f4f0;
+  --verdigris-soft: #e8f5f1;
   --crimson: #b83b3b;
-  --crimson-soft: #fbecec;
-  --border: #e6dfd3;
-  --border-strong: #cfc5b4;
-  --font-serif: 'Cormorant Garamond', 'Cambria Math', 'STIX Two Text', Georgia, 'Noto Serif SC', serif;
-  --font-callig: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --crimson-soft: #fbeeee;
+  --border: #ebe7e1;
+  --border-strong: #dcd6ce;
+  --font-serif: 'Libre Baskerville', Georgia, 'Noto Serif SC', serif;
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-  --callig-scale: 1;
 }
 .hero-intuition {
-  margin: -14px 0 24px;
+  margin: -10px 0 22px;
   font-family: var(--font-sans);
   font-size: 13px;
   color: var(--ink-light);
-  max-width: 550px;
-  line-height: 1.62;
+  max-width: 540px;
+  line-height: 1.64;
 }
 .math-inline {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-style: normal;
-  font-size: 0.72em;
+  font-size: 0.96em;
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
-.math-sym { font-family: var(--font-serif); font-style: italic; font-size: 16px; font-weight: 600; }
+.math-sym { font-family: Georgia, serif; font-style: italic; font-size: 15px; font-weight: 600; }
 sup, sub { font-size: 0.72em; line-height: 0; }
 
 * { box-sizing: border-box; }
@@ -70,14 +67,13 @@ body {
 a { color: var(--plum); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* Top Bar — Fine-press architectural hairline */
+/* Top Bar — Weightless museum gallery bar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 248, 244, 0.93);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
-  border-top: 2.5px solid var(--plum);
   border-bottom: 1px solid var(--border);
 }
 .topbar-inner {
@@ -94,11 +90,11 @@ a:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   gap: 9px;
-  font-family: var(--font-callig);
-  font-weight: 400;
-  font-size: calc(24px * var(--callig-scale));
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 16.5px;
   color: var(--ink);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.015em;
   line-height: 1.15;
   white-space: nowrap;
   flex-shrink: 0;
@@ -108,39 +104,16 @@ a:hover { text-decoration: underline; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
-  font-family: var(--font-callig);
-  font-size: calc(21px * var(--callig-scale));
-  font-weight: 400;
+  gap: 24px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.2;
 }
-:lang(zh-CN) .nav-links { font-family: var(--font-serif); font-size: 14.5px; font-weight: 500; }
+:lang(zh-CN) .nav-links { font-family: var(--font-sans); font-size: 13.5px; font-weight: 500; }
 .nav-links a { color: var(--ink-muted); white-space: nowrap; flex-shrink: 0; transition: color .18s; }
 .nav-links a:hover { color: var(--plum); text-decoration: none; }
-.script-select {
-  appearance: none;
-  -webkit-appearance: none;
-  padding: 5px 22px 5px 8px;
-  max-width: 128px;
-  border: 1px solid var(--border-strong);
-  border-radius: 3px;
-  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234d1e4f' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 7px center;
-  color: var(--ink-muted);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: border-color .18s, color .18s, background-color .18s;
-}
-.script-select:hover, .script-select:focus {
-  outline: none;
-  border-color: var(--plum);
-  color: var(--plum);
-  background-color: var(--plum-soft);
-}
-:lang(zh-CN) .script-select { display: none; }
 .nav-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .nav-actions .btn-line { padding: 5px 9px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
 
@@ -181,114 +154,115 @@ a:hover { text-decoration: underline; }
 }
 .btn-solid:hover { background: var(--plum-dark); text-decoration: none; }
 
-/* Hero — Quiet warm ivory vignette, rings drawn pixel-locked inside heroCanvas */
+/* Hero — Pure gallery ivory-white gradient with subtle plum atmospheric wash */
 .hero {
-  background: radial-gradient(ellipse at 76% 48%, rgba(77, 30, 79, 0.038) 0%, transparent 56%), var(--bg);
+  background:
+    radial-gradient(ellipse at 74% 50%, rgba(77, 30, 79, 0.045) 0%, transparent 52%),
+    linear-gradient(180deg, #faf9fc 0%, #ffffff 100%);
   border-bottom: 1px solid var(--border);
 }
 .hero-inner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 58px 28px 60px;
+  padding: 50px 28px 52px;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 44px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 36px;
   align-items: center;
 }
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: 11px;
+  gap: 11px;
+  font-size: 10.8px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 16px;
+  color: var(--plum);
+  margin-bottom: 14px;
 }
 .kicker::before {
   content: "";
-  width: 26px;
-  height: 1px;
-  background: var(--gold);
+  width: 24px;
+  height: 1.5px;
+  background: var(--plum);
 }
 .hero h1 {
-  font-family: var(--font-callig);
-  font-size: calc(clamp(44px, 5.2vw, 70px) * var(--callig-scale));
-  line-height: 1.16;
-  font-weight: 400;
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4.1vw, 48px);
+  line-height: 1.14;
+  font-weight: 700;
   color: var(--ink);
-  margin: 0 0 18px;
-  letter-spacing: 0.01em;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
 }
 .hero h1 em {
   display: block;
-  font-family: var(--font-callig);
+  font-family: var(--font-serif);
   font-style: normal;
   font-weight: 400;
-  font-size: 1.04em;
+  font-size: 0.96em;
   line-height: 1.16;
   color: var(--plum);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 :lang(zh-CN) .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(36px, 4.4vw, 52px);
-  letter-spacing: 0.04em;
+  font-size: clamp(34px, 4vw, 46px);
+  letter-spacing: 0.03em;
   line-height: 1.24;
-  font-weight: 600;
+  font-weight: 700;
 }
 :lang(zh-CN) .hero h1 em {
   display: inline;
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: 1em;
-  font-weight: 600;
+  font-weight: 700;
   margin-top: 0;
 }
 .hero-sub {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 19px;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 14.5px;
+  font-weight: 400;
   color: var(--ink-muted);
-  max-width: 550px;
-  margin: 0 0 24px;
-  line-height: 1.58;
+  max-width: 530px;
+  margin: 0 0 18px;
+  line-height: 1.66;
 }
-:lang(zh-CN) .hero-sub { font-style: normal; font-size: 15.5px; line-height: 1.72; }
+:lang(zh-CN) .hero-sub { font-size: 14.8px; line-height: 1.72; }
 .hero-formula {
-  padding: 10px 0 10px 16px;
+  padding: 9px 0 9px 14px;
   border-left: 2px solid var(--gold);
-  margin: 0 0 28px;
-  font-size: 15.5px;
+  margin: 0 0 22px;
+  font-size: 15px;
   color: var(--ink);
 }
 .stats-ledger {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--border-strong);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 0;
-  margin-bottom: 26px;
-  gap: 12px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 20px;
+  padding: 4px 0 22px;
+  margin-bottom: 4px;
 }
-.stat-cell { display: flex; flex-direction: column; gap: 2px; }
+.stat-cell { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
 .stat-num {
   font-family: var(--font-serif);
-  font-size: 26px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 400;
   color: var(--ink);
   line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 .stat-lbl {
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
   color: var(--ink-light);
-  font-weight: 500;
+  font-weight: 400;
 }
-:lang(zh-CN) .stat-lbl { text-transform: none; letter-spacing: 0.02em; font-size: 11.5px; }
+:lang(zh-CN) .stat-lbl { font-size: 12px; }
 
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
@@ -296,12 +270,12 @@ a:hover { text-decoration: underline; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .hero-canvas-wrap {
   width: 100%;
-  max-width: 400px;
-  aspect-ratio: 400 / 360;
+  max-width: 470px;
+  aspect-ratio: 470 / 380;
 }
 #heroCanvas {
   width: 100%;
@@ -316,19 +290,18 @@ a:hover { text-decoration: underline; }
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  max-width: 390px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  max-width: 440px;
+  padding-top: 6px;
   font-size: 12px;
   color: var(--ink-muted);
 }
-.plate-nav-grp { display: inline-flex; align-items: center; gap: 8px; }
+.plate-nav-grp { display: inline-flex; align-items: center; gap: 10px; }
 .plate-arrow {
   border: 1px solid var(--border-strong);
-  background: transparent;
-  width: 24px;
-  height: 24px;
-  border-radius: 2px;
+  background: var(--bg-card);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   cursor: pointer;
   color: var(--plum);
   font-size: 14px;
@@ -336,23 +309,33 @@ a:hover { text-decoration: underline; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: border-color .15s, background .15s;
 }
 .plate-arrow:hover { border-color: var(--plum); background: var(--plum-soft); }
 .hero-phase-label {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--ink);
 }
+.hero-phase-label .katex { font-size: 1.02em; }
 .plate-jump {
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   color: var(--plum);
-  background: none;
-  border: none;
-  padding: 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 11px;
   cursor: pointer;
+  transition: border-color .15s, background .15s;
 }
-.plate-jump:hover { text-decoration: underline; }
+.plate-jump:hover {
+  border-color: var(--plum);
+  background: var(--plum-soft);
+}
 
 /* Sections — Gallery cadence */
 .section {
@@ -378,30 +361,39 @@ a:hover { text-decoration: underline; }
   margin-bottom: 28px;
 }
 .section-head h2 {
-  font-family: var(--font-callig);
-  font-size: calc(46px * var(--callig-scale));
-  font-weight: 400;
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 700;
   margin: 0 0 6px;
   color: var(--ink);
-  letter-spacing: 0.01em;
-  line-height: 1.18;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
+}
+.section-head code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #f3edf5;
+  color: var(--plum);
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
 }
 :lang(zh-CN) .section-head h2 {
   font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  line-height: 1.25;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
 }
 .section-head p {
   margin: 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 17.5px;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 400;
   color: var(--ink-muted);
   max-width: 720px;
-  line-height: 1.56;
+  line-height: 1.65;
 }
 .section-head p code {
   font-family: var(--font-mono);
@@ -423,24 +415,25 @@ a:hover { text-decoration: underline; }
   margin-bottom: 26px;
 }
 .pg-tab {
-  padding: 8px 2px 10px;
+  padding: 9px 2px 11px;
   border: none;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   background: transparent;
   color: var(--ink-muted);
-  font-family: var(--font-callig);
-  font-size: calc(24px * var(--callig-scale));
-  font-weight: 400;
-  line-height: 1.2;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
   cursor: pointer;
   transition: color .22s ease, border-color .22s ease;
 }
-:lang(zh-CN) .pg-tab { font-family: var(--font-serif); font-size: 17px; font-weight: 600; }
+:lang(zh-CN) .pg-tab { font-family: var(--font-sans); font-size: 14.5px; font-weight: 500; }
 .pg-tab:hover { color: var(--ink); }
 .pg-tab.active {
   color: var(--plum);
   border-bottom-color: var(--plum);
+  font-weight: 600;
 }
 .pg-panel { display: none; }
 .pg-panel.active {
@@ -467,15 +460,15 @@ a:hover { text-decoration: underline; }
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 22px 24px 20px;
+  padding: 18px 22px 16px;
 }
 .pg-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 22px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
+  gap: 10px 16px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 .ctrl-group {
@@ -524,14 +517,12 @@ input[type="range"].ed-range::-moz-range-thumb {
   box-shadow: 0 1px 3px rgba(24, 19, 29, 0.2);
 }
 
-/* Bespoke Minimal Select */
+/* Bespoke Minimal Select — Clean native chevron (zero double-arrow across browsers) */
 select.ed-select {
-  appearance: none;
-  -webkit-appearance: none;
-  padding: 5px 26px 5px 9px;
+  padding: 5px 10px;
   border: 1px solid var(--border-strong);
-  border-radius: 3px;
-  background: var(--bg-plate) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234d1e4f' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+  border-radius: 5px;
+  background-color: #ffffff;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 12.5px;
@@ -541,25 +532,26 @@ select.ed-select {
 select.ed-select:focus { outline: none; border-color: var(--plum); }
 
 .val-code {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
   color: var(--plum);
   font-weight: 600;
-  min-width: 54px;
+  min-width: 52px;
 }
 
-/* Micro Toggle & Sweep Buttons */
+/* Micro Toggle & Sweep Buttons — Unified crisp Inter */
 .toggle-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border: 1px solid var(--border-strong);
-  border-radius: 3px;
-  background: transparent;
+  border-radius: 5px;
+  background: #ffffff;
   color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
@@ -568,57 +560,73 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
 .toggle-btn.active {
   border-color: var(--plum);
   background: var(--plum);
-  color: #faf8f4;
+  color: #ffffff;
 }
 .toggle-btn.warn.active {
   border-color: var(--crimson);
   background: var(--crimson);
-  color: #fff;
+  color: #ffffff;
 }
 .seg-group {
   display: inline-flex;
   border: 1px solid var(--border-strong);
-  border-radius: 3px;
+  border-radius: 5px;
   overflow: hidden;
 }
 .seg-btn {
-  padding: 4px 9px;
+  padding: 4px 10px;
   border: none;
   border-right: 1px solid var(--border);
-  background: transparent;
+  background: #ffffff;
   color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
 }
 .seg-btn:last-child { border-right: none; }
-.seg-btn.active { background: var(--plum); color: #faf8f4; font-weight: 600; }
+.seg-btn.active { background: var(--plum); color: #ffffff; font-weight: 600; }
 
-/* Hairline Preset Strip */
+/* Hairline Preset Strip — Unified crisp Inter */
 .preset-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 16px;
+  gap: 5px;
+  margin-bottom: 14px;
 }
 .preset-btn {
-  padding: 4px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
   border: 1px solid var(--border);
-  border-radius: 2px;
-  background: transparent;
+  border-radius: 4px;
+  background: #ffffff;
   color: var(--ink-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.3;
   cursor: pointer;
   transition: all .14s;
 }
+.preset-btn .katex { font-size: 0.98em; }
+.specimen-note .katex,
+.lean-desc .katex,
+.thm-detail-box .katex,
+.hero-sub .katex,
+.hero-intuition .katex,
+.plate-head .katex,
+.pg-tab .katex,
+.specimen-k .katex,
+.filter-tab .katex,
+.thm-name .katex { font-size: 1.02em; }
 .preset-btn:hover { border-color: var(--plum); color: var(--plum); }
 .preset-btn.active {
   border-color: var(--plum);
-  border-bottom-width: 2px;
   background: var(--plum-soft);
   color: var(--plum);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Plate Canvases */
@@ -628,8 +636,8 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
   gap: 18px;
 }
 .plate-box {
-  border: 1px solid rgba(207, 197, 180, 0.72);
-  border-radius: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
   background: var(--bg-plate);
   padding: 12px 14px 10px;
 }
@@ -638,23 +646,23 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
   margin-bottom: 8px;
   line-height: 1.3;
 }
-:lang(zh-CN) .plate-head { font-style: normal; font-size: 13.5px; font-weight: 600; }
+:lang(zh-CN) .plate-head { font-size: 13px; font-weight: 500; }
 .plate-hint {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
   color: var(--ink-light);
 }
 .plate-canvas-wrap {
   width: 100%;
-  aspect-ratio: 760 / 500;
+  aspect-ratio: 760 / 465;
   position: relative;
 }
 .plate-canvas-wrap canvas {
@@ -667,11 +675,11 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
 .orbit-canvas:active { cursor: grabbing; }
 .pick-canvas { cursor: pointer; }
 
-/* Swiss Specimen Ledger Readout Strip (Replaces 4 boxed cards) */
+/* Swiss Specimen Ledger Readout Strip — Crisp Inter tabular numerals */
 .specimen-ledger {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--border-strong);
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   margin-top: 18px;
 }
@@ -682,17 +690,17 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
 .specimen-cell:first-child { padding-left: 2px; }
 .specimen-cell:last-child { border-right: none; padding-right: 2px; }
 .specimen-k {
-  font-size: 10.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   color: var(--ink-light);
   margin-bottom: 3px;
 }
-.specimen-k .math-keep { text-transform: none; letter-spacing: 0.01em; font-family: var(--font-mono); font-size: 11px; }
-:lang(zh-CN) .specimen-k { text-transform: none; letter-spacing: 0.03em; font-size: 11px; }
+.specimen-k .math-keep { font-family: var(--font-sans); font-size: 11px; }
+:lang(zh-CN) .specimen-k { font-size: 11.5px; }
 .specimen-v {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
@@ -701,7 +709,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
 .specimen-note {
   margin-top: 14px;
   padding: 4px 0 4px 14px;
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--plum);
   font-size: 13px;
   color: var(--ink-muted);
   line-height: 1.65;
@@ -709,14 +717,14 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
   transition: border-color .3s ease;
 }
 
-/* Status Tags (Minimal architectural tags) */
+/* Status Tags — Clean Inter */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -764,59 +772,96 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
   margin-bottom: -1px;
   background: transparent;
   color: var(--ink-muted);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 15.5px;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.2;
   cursor: pointer;
 }
-:lang(zh-CN) .filter-tab { font-style: normal; font-size: 13.5px; font-weight: 500; }
+:lang(zh-CN) .filter-tab { font-size: 13.5px; font-weight: 500; }
 .filter-tab:hover { color: var(--ink); }
 .filter-tab.active { color: var(--plum); border-bottom-color: var(--plum); }
 
 .atlas-table-wrap {
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
   background: var(--bg-card);
+  border-radius: 4px;
+  overflow: hidden;
 }
 .atlas-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .atlas-table th {
   text-align: left;
-  padding: 11px 14px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 11px 16px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   color: var(--ink-light);
   background: var(--bg-plate);
-  border-bottom: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
 }
 .atlas-table td {
-  padding: 15px 14px;
+  padding: 18px 16px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
 .atlas-table tr:last-child td { border-bottom: none; }
-.atlas-table tbody tr.thm-row { cursor: pointer; transition: background .12s; }
+.atlas-table tbody tr.thm-row { cursor: pointer; transition: background .14s; }
 .atlas-table tbody tr.thm-row:hover { background: #fbf8fc; }
+.thm-head-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.thm-glyph {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .thm-name {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 17.5px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   display: block;
-  line-height: 1.32;
-  margin-bottom: 2px;
+  line-height: 1.36;
+  margin-bottom: 3px;
 }
-:lang(zh-CN) .thm-name { font-style: normal; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+:lang(zh-CN) .thm-name { font-size: 14.5px; font-weight: 600; line-height: 1.4; }
 .thm-ref {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
   color: var(--ink-light);
 }
-.thm-formula { font-size: 13.5px; color: var(--ink); }
+.thm-formula { font-size: 14.5px; color: var(--ink); text-align: center; }
+.thm-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 116px;
+}
+.thm-meter-lbl {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.thm-meter-track {
+  height: 3px;
+  width: 100%;
+  max-width: 112px;
+  background: #ece8e3;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.thm-meter-fill { height: 100%; border-radius: 2px; background: var(--plum); }
 .chev {
   display: inline-block;
   color: var(--plum);
@@ -870,13 +915,13 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
   margin-bottom: 6px;
 }
 .lean-mod {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
   color: var(--plum);
   white-space: nowrap;
 }
-.lean-meta { font-family: var(--font-mono); font-size: 10.8px; color: var(--ink-light); white-space: nowrap; }
+.lean-meta { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink-light); white-space: nowrap; }
 .lean-bar-bg {
   height: 3px;
   background: #ece6da;
@@ -885,7 +930,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
 }
 .lean-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--plum), var(--gold));
+  background: var(--plum);
 }
 .lean-desc { font-size: 12.5px; color: var(--ink-muted); margin: 0; line-height: 1.55; }
 
@@ -924,7 +969,8 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
 }
 @media (max-width: 920px) {
   .hero-inner, .pg-grid, .cite-card { grid-template-columns: 1fr; }
-  .specimen-ledger, .stats-ledger { grid-template-columns: repeat(2, 1fr); }
+  .stats-ledger { flex-wrap: wrap; gap: 10px 20px; }
+  .specimen-ledger { grid-template-columns: repeat(2, 1fr); }
   .specimen-cell:nth-child(2) { border-right: none; }
 }
 </style>
@@ -965,20 +1011,20 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
     <div>
       <div class="kicker" data-en="PREPRINT COMPANION &amp; INTERACTIVE ATLAS · V3.3.0" data-zh="预印本配套交互图谱 · V3.3.0">PREPRINT COMPANION &amp; INTERACTIVE ATLAS · V3.3.0</div>
       <h1 id="heroH1">Two-Threshold <em>Distance Energies</em></h1>
-      <p class="hero-sub" data-html="1" data-en="Exact Borel maximizers, phase transitions, and atomic rigidity on [0,1], S&lt;sup&gt;1&lt;/sup&gt;, and S&lt;sup&gt;d&lt;/sup&gt; — paired with 169 machine-checked Lean 4 declarations." data-zh="区间 [0,1]、圆周 S&lt;sup&gt;1&lt;/sup&gt; 与紧球面 S&lt;sup&gt;d&lt;/sup&gt; 上的全局 Borel 极值、相变分类与原子刚性——附 169 条 Lean 4 零 sorry 机检证明。">
-        Exact Borel maximizers, phase transitions, and atomic rigidity on [0,1], S<sup>1</sup>, and S<sup>d</sup> — paired with 169 machine-checked Lean 4 declarations.
+      <p class="hero-sub" data-html="1" data-en="Exact Borel maximizers, phase transitions, and atomic rigidity on \([0,1]\), \(S^1\), and \(S^d\) — paired with 169 machine-checked Lean 4 declarations." data-zh="区间 \([0,1]\)、圆周 \(S^1\) 与紧球面 \(S^d\) 上的全局 Borel 极值、相变分类与原子刚性——附 169 条 Lean 4 零 sorry 机检证明。">
+        Exact Borel maximizers, phase transitions, and atomic rigidity on \([0,1]\), \(S^1\), and \(S^d\) — paired with 169 machine-checked Lean 4 declarations.
       </p>
       <div class="hero-formula">
         \( I_{s,t,\alpha}(\mu) := (\mu \otimes \mu)\{d(x,y) \ge s\} + \alpha\,(\mu \otimes \mu)\{d(x,y) \ge t\} \)
       </div>
-      <p class="hero-intuition" data-en="In plain terms: scatter probability mass to maximize how often two random points land at least distance s apart, with extra weight α for pairs at least distance t apart." data-zh="直观理解：在区间、圆周或球面上撒布随机点，让两点间距达到 s 的概率尽量高，且间距达到更远阈值 t 时额外获得权重 α 奖励。">
-        In plain terms: scatter probability mass to maximize how often two random points land at least distance s apart, with extra weight α for pairs at least distance t apart.
+      <p class="hero-intuition" data-html="1" data-en="In plain terms: scatter probability mass to maximize how often two random points land at least distance \(s\) apart, with extra weight \(\alpha\) for pairs at least distance \(t\) apart." data-zh="直观理解：在区间、圆周或球面上撒布随机点，让两点间距达到 \(s\) 的概率尽量高，且间距达到更远阈值 \(t\) 时额外获得权重 \(\alpha\) 奖励。">
+        In plain terms: scatter probability mass to maximize how often two random points land at least distance \(s\) apart, with extra weight \(\alpha\) for pairs at least distance \(t\) apart.
       </p>
       <div class="stats-ledger">
-        <div class="stat-cell"><span class="stat-num">7</span><span class="stat-lbl" data-en="Theorem Families" data-zh="核心定理族">Theorem Families</span></div>
+        <div class="stat-cell"><span class="stat-num">7</span><span class="stat-lbl" data-en="Families" data-zh="核心定理族">Families</span></div>
         <div class="stat-cell"><span class="stat-num">169</span><span class="stat-lbl" data-en="Lean 4 (0 sorry)" data-zh="Lean 4 声明">Lean 4 (0 sorry)</span></div>
         <div class="stat-cell"><span class="stat-num">61,578</span><span class="stat-lbl" data-en="Exact Checks" data-zh="精确校验">Exact Checks</span></div>
-        <div class="stat-cell"><span class="stat-num">47</span><span class="stat-lbl" data-en="Preprint Pages" data-zh="页预印本">Preprint Pages</span></div>
+        <div class="stat-cell"><span class="stat-num">47</span><span class="stat-lbl" data-en="Pages" data-zh="页预印本">Pages</span></div>
       </div>
       <div class="hero-cta">
         <a class="btn-solid" href="#playgrounds" data-en="Interactive Plates ↓" data-zh="交互图版 ↓">Interactive Plates ↓</a>
@@ -1009,17 +1055,17 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
       <div>
         <div class="eyebrow" data-en="§ I · INTERACTIVE PLATES" data-zh="§ I · 交互图版">§ I · INTERACTIVE PLATES</div>
         <h2 data-en="Phase-Transition Plates" data-zh="相变交互图版">Phase-Transition Plates</h2>
-        <p data-en="All configurations, optimal weights, and energy curves are evaluated live from the exact theorems of v3.3.0. Drag directly on any phase curve to scrub α, or hover atoms to inspect pairwise geometry." data-zh="全部构型、最优权重与能量曲线均由 v3.3.0 精确解析定理实时求值。可直接在任意曲线图上拖拽扫频，或悬停原子查看精确距离与耦合关系。">
-          All configurations, optimal weights, and energy curves are evaluated live from the exact theorems of v3.3.0. Drag directly on any phase curve to scrub α, or hover atoms to inspect pairwise geometry.
+        <p data-html="1" data-en="All configurations, optimal weights, and energy curves are evaluated live from the exact theorems of v3.3.0. Drag directly on any phase curve to scrub \(\alpha\), or hover atoms to inspect pairwise geometry." data-zh="全部构型、最优权重与能量曲线均由 v3.3.0 精确解析定理实时求值。可直接在任意曲线图上拖拽扫频 \(\alpha\)，或悬停原子查看精确距离与耦合关系。">
+          All configurations, optimal weights, and energy curves are evaluated live from the exact theorems of v3.3.0. Drag directly on any phase curve to scrub \(\alpha\), or hover atoms to inspect pairwise geometry.
         </p>
       </div>
     </div>
 
     <div class="pg-tabs" role="tablist">
-      <button class="pg-tab active" role="tab" aria-selected="true" data-tab="sphere" type="button" data-html="1" data-en="I · Sphere &lt;span class='math-inline'&gt;S&lt;sup&gt;2&lt;/sup&gt; (h = 5)&lt;/span&gt;" data-zh="I · 球面 S&lt;sup&gt;2&lt;/sup&gt; (h = 5)">I · Sphere <span class="math-inline">S<sup>2</sup> (h = 5)</span></button>
-      <button class="pg-tab" role="tab" aria-selected="false" data-tab="circle" type="button" data-html="1" data-en="II · Circle &lt;span class='math-inline'&gt;S&lt;sup&gt;1&lt;/sup&gt;&lt;/span&gt; Cascade" data-zh="II · 圆周 S&lt;sup&gt;1&lt;/sup&gt; 级联">II · Circle <span class="math-inline">S<sup>1</sup></span> Cascade</button>
-      <button class="pg-tab" role="tab" aria-selected="false" data-tab="interval" type="button" data-html="1" data-en="III · Interval &lt;span class='math-inline'&gt;[0,1]&lt;/span&gt; Bubbles" data-zh="III · 区间 [0,1] 重入泡">III · Interval <span class="math-inline">[0,1]</span> Bubbles</button>
-      <button class="pg-tab" role="tab" aria-selected="false" data-tab="circulant" type="button" data-html="1" data-en="IV · Circulants &lt;span class='math-inline'&gt;H&lt;sub&gt;m,q&lt;/sub&gt;&lt;/span&gt;" data-zh="IV · 高次环状图 H&lt;sub&gt;m,q&lt;/sub&gt;">IV · Circulants <span class="math-inline">H<sub>m,q</sub></span></button>
+      <button class="pg-tab active" role="tab" aria-selected="true" data-tab="sphere" type="button" data-html="1" data-en="I · Sphere \(S^2\ (h = 5)\)" data-zh="I · 球面 \(S^2\ (h = 5)\)">I · Sphere \(S^2\ (h = 5)\)</button>
+      <button class="pg-tab" role="tab" aria-selected="false" data-tab="circle" type="button" data-html="1" data-en="II · Circle \(S^1\) Cascade" data-zh="II · 圆周 \(S^1\) 级联">II · Circle \(S^1\) Cascade</button>
+      <button class="pg-tab" role="tab" aria-selected="false" data-tab="interval" type="button" data-html="1" data-en="III · Interval \([0,1]\) Bubbles" data-zh="III · 区间 \([0,1]\) 重入泡">III · Interval \([0,1]\) Bubbles</button>
+      <button class="pg-tab" role="tab" aria-selected="false" data-tab="circulant" type="button" data-html="1" data-en="IV · Circulants \(H_{m,q}\)" data-zh="IV · 高次环状图 \(H_{m,q}\)">IV · Circulants \(H_{m,q}\)</button>
     </div>
 
     <!-- PLATE I: SPHERE S^2 h=5 -->
@@ -1041,18 +1087,18 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           </div>
         </div>
         <div class="preset-strip" id="s2Presets">
-          <button class="preset-btn" data-a="0.2500" type="button">α = 1/4 · P₄⊔P₄ (133/144)</button>
-          <button class="preset-btn" data-a="0.2848" type="button">α_sp ≈ 0.2848 · cubic crossing</button>
-          <button class="preset-btn active" data-a="0.4444" type="button">α = 4/9 · 18° caps (238/243)</button>
-          <button class="preset-btn" data-a="0.5000" type="button">α = 1/2 · C¹ second-order</button>
-          <button class="preset-btn" data-a="1.0000" type="button">α = 1 · equatorial C₅</button>
-          <button class="preset-btn" data-a="1.6180" type="button">α = φ · pentagon polytope</button>
-          <button class="preset-btn" data-a="2.0000" type="button">α = 2 · terminal P₃</button>
+          <button class="preset-btn" data-a="0.2500" type="button" data-html="1" data-en="\(\alpha = 1/4\) · \(P_4 \sqcup P_4\ (133/144)\)" data-zh="\(\alpha = 1/4\) · \(P_4 \sqcup P_4\ (133/144)\)">\(\alpha = 1/4\) · \(P_4 \sqcup P_4\ (133/144)\)</button>
+          <button class="preset-btn" data-a="0.2848" type="button" data-html="1" data-en="\(\alpha_{\mathrm{sp}} \approx 0.2848\) · cubic crossing" data-zh="\(\alpha_{\mathrm{sp}} \approx 0.2848\) · 三次相变点">\(\alpha_{\mathrm{sp}} \approx 0.2848\) · cubic crossing</button>
+          <button class="preset-btn active" data-a="0.4444" type="button" data-html="1" data-en="\(\alpha = 4/9\) · \(18^\circ\) caps \((238/243)\)" data-zh="\(\alpha = 4/9\) · \(18^\circ\) 极冠 \((238/243)\)">\(\alpha = 4/9\) · \(18^\circ\) caps \((238/243)\)</button>
+          <button class="preset-btn" data-a="0.5000" type="button" data-html="1" data-en="\(\alpha = 1/2\) · \(C^1\) second-order" data-zh="\(\alpha = 1/2\) · \(C^1\) 二阶相变">\(\alpha = 1/2\) · \(C^1\) second-order</button>
+          <button class="preset-btn" data-a="1.0000" type="button" data-html="1" data-en="\(\alpha = 1\) · equatorial \(C_5\)" data-zh="\(\alpha = 1\) · 赤道正五边形 \(C_5\)">\(\alpha = 1\) · equatorial \(C_5\)</button>
+          <button class="preset-btn" data-a="1.6180" type="button" data-html="1" data-en="\(\alpha = \varphi\) · pentagon polytope" data-zh="\(\alpha = \varphi\) · 五边形共存面">\(\alpha = \varphi\) · pentagon polytope</button>
+          <button class="preset-btn" data-a="2.0000" type="button" data-html="1" data-en="\(\alpha = 2\) · terminal \(P_3\)" data-zh="\(\alpha = 2\) · 终局大圆 \(P_3\)">\(\alpha = 2\) · terminal \(P_3\)</button>
         </div>
         <div class="pg-grid">
           <div class="plate-box">
             <div class="plate-head">
-              <span data-html="1" data-en="Borel Maximizer on S&lt;sup&gt;2&lt;/sup&gt; (s = 72°, t = 144°)" data-zh="S&lt;sup&gt;2&lt;/sup&gt; 全局最优测度（s = 72°, t = 144°）">Borel Maximizer on S<sup>2</sup> (s = 72°, t = 144°)</span>
+              <span data-html="1" data-en="Borel Maximizer on \(S^2\ (s = 72^\circ,\, t = 144^\circ)\)" data-zh="\(S^2\) 全局最优测度（\(s = 72^\circ,\, t = 144^\circ\)）">Borel Maximizer on \(S^2\ (s = 72^\circ,\, t = 144^\circ)\)</span>
               <span id="s2PhaseTag" class="tag tag-hybrid">C₅ ⊔ K₂ · mixed</span>
             </div>
             <div class="plate-canvas-wrap">
@@ -1061,7 +1107,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           </div>
           <div class="plate-box">
             <div class="plate-head">
-              <span data-en="Optimal Energy M(α) &amp; Slope M′(α)" data-zh="精确能量 M(α) 与一阶导数 M′(α)">Optimal Energy M(α) &amp; Slope M′(α)</span>
+              <span data-html="1" data-en="Optimal Energy \(M(\alpha)\) &amp; Slope \(M'(\alpha)\)" data-zh="精确能量 \(M(\alpha)\) 与一阶导数 \(M'(\alpha)\)">Optimal Energy \(M(\alpha)\) &amp; Slope \(M'(\alpha)\)</span>
               <span class="plate-hint" data-en="drag chart to scrub α" data-zh="拖拽曲线扫频 α">drag chart to scrub α</span>
             </div>
             <div class="plate-canvas-wrap">
@@ -1071,8 +1117,8 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
         </div>
         <div class="specimen-ledger">
           <div class="specimen-cell"><div class="specimen-k" data-en="Regime" data-zh="当前相区">Regime</div><div id="s2ROPhase" class="specimen-v">—</div></div>
-          <div class="specimen-cell"><div class="specimen-k"><span data-en="Energy " data-zh="最优能量 ">Energy </span><span class="math-keep">M(α)</span></div><div id="s2ROEnergy" class="specimen-v">—</div></div>
-          <div class="specimen-cell"><div class="specimen-k"><span data-en="Slope " data-zh="导数 ">Slope </span><span class="math-keep">M′(α)</span></div><div id="s2ROSlope" class="specimen-v">—</div></div>
+          <div class="specimen-cell"><div class="specimen-k" data-html="1" data-en="Energy \(M(\alpha)\)" data-zh="最优能量 \(M(\alpha)\)">Energy \(M(\alpha)\)</div><div id="s2ROEnergy" class="specimen-v">—</div></div>
+          <div class="specimen-cell"><div class="specimen-k" data-html="1" data-en="Slope \(M'(\alpha)\)" data-zh="导数 \(M'(\alpha)\)">Slope \(M'(\alpha)\)</div><div id="s2ROSlope" class="specimen-v">—</div></div>
           <div class="specimen-cell"><div class="specimen-k" data-en="Support / Margin" data-zh="测度支撑 / 几何余量">Support / Margin</div><div id="s2ROStruct" class="specimen-v">—</div></div>
         </div>
         <div id="s2Note" class="specimen-note"></div>
@@ -1106,7 +1152,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
         <div class="pg-grid">
           <div class="plate-box">
             <div class="plate-head">
-              <span data-html="1" data-en="Optimal Measure &amp; Active t-Chords on S&lt;sup&gt;1&lt;/sup&gt; = ℝ/ℤ" data-zh="圆周 S&lt;sup&gt;1&lt;/sup&gt; 最优测度与活跃 t-弦">Optimal Measure &amp; Active t-Chords on S<sup>1</sup> = ℝ/ℤ</span>
+              <span data-html="1" data-en="Optimal Measure &amp; Active \(t\)-Chords on \(S^1 = \mathbb{R}/\mathbb{Z}\)" data-zh="圆周 \(S^1 = \mathbb{R}/\mathbb{Z}\) 最优测度与活跃 \(t\)-弦">Optimal Measure &amp; Active \(t\)-Chords on \(S^1 = \mathbb{R}/\mathbb{Z}\)</span>
               <span id="cPhaseTag" class="tag tag-lean">Lean 4 · 0 sorry</span>
             </div>
             <div class="plate-canvas-wrap">
@@ -1115,7 +1161,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           </div>
           <div class="plate-box">
             <div class="plate-head">
-              <span data-html="1" data-en="Optimal Energy V&lt;sub&gt;m&lt;/sub&gt;(α) &amp; Support Staircase" data-zh="最优能量 V&lt;sub&gt;m&lt;/sub&gt;(α) 与支撑点数阶梯">Optimal Energy V<sub>m</sub>(α) &amp; Support Staircase</span>
+              <span data-html="1" data-en="Optimal Energy \(V_m(\alpha)\) &amp; Support Staircase" data-zh="最优能量 \(V_m(\alpha)\) 与支撑点数阶梯">Optimal Energy \(V_m(\alpha)\) &amp; Support Staircase</span>
               <span class="plate-hint" data-en="drag chart to scrub α" data-zh="拖拽曲线扫频 α">drag chart to scrub α</span>
             </div>
             <div class="plate-canvas-wrap">
@@ -1140,12 +1186,12 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           <div class="ctrl-group">
             <label for="iN">N</label>
             <select id="iN" class="ed-select">
-              <option value="1">N = 1 (odd · golden ratio φ)</option>
-              <option value="3">N = 3 (odd · α_c = (1+√3)/2)</option>
-              <option value="6" selected>N = 6 (even · n = 1 bubble)</option>
-              <option value="8">N = 8 (even · deeper n = 1 bubble)</option>
-              <option value="13">N = 13 (odd · n = 2 bubble)</option>
-              <option value="15">N = 15 (odd · n = 2 crossing)</option>
+              <option value="1">1 (odd · golden ratio φ)</option>
+              <option value="3">3 (odd · (1+√3)/2)</option>
+              <option value="6" selected>6 (even · n = 1 bubble)</option>
+              <option value="8">8 (even · deeper n = 1 bubble)</option>
+              <option value="13">13 (odd · n = 2 bubble)</option>
+              <option value="15">15 (odd · n = 2 crossing)</option>
             </select>
           </div>
           <div class="ctrl-group">
@@ -1165,17 +1211,17 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           </div>
         </div>
         <div class="preset-strip" id="iPresets">
-          <button class="preset-btn" data-n="1" data-a="1.75" type="button">N=1, α=1.75 · past φ</button>
-          <button class="preset-btn" data-n="6" data-a="0.14" type="button">N=6, α=0.14 &lt; β₇ · middle gap R</button>
-          <button class="preset-btn active" data-n="6" data-a="0.90" type="button">N=6, α=0.90 · even bubble</button>
-          <button class="preset-btn" data-n="6" data-a="1.15" type="button">N=6, α=1.15 · symmetry restored</button>
-          <button class="preset-btn" data-n="13" data-a="0.58" type="button">N=13, α=0.58 · n=2 odd bubble</button>
-          <button class="preset-btn" data-n="15" data-a="0.5818" type="button">N=15, α≈0.5818 · crossing segment</button>
+          <button class="preset-btn" data-n="1" data-a="1.75" type="button" data-html="1" data-en="\(N=1,\ \alpha=1.75\) · past \(\varphi\)" data-zh="\(N=1,\ \alpha=1.75\) · 越过 \(\varphi\)">\(N=1,\ \alpha=1.75\) · past \(\varphi\)</button>
+          <button class="preset-btn" data-n="6" data-a="0.14" type="button" data-html="1" data-en="\(N=6,\ \alpha=0.14 &lt; \beta_7\) · gap \(R\)" data-zh="\(N=6,\ \alpha=0.14 &lt; \beta_7\) · 中隙 \(R\)">\(N=6,\ \alpha=0.14 &lt; \beta_7\) · gap \(R\)</button>
+          <button class="preset-btn active" data-n="6" data-a="0.90" type="button" data-html="1" data-en="\(N=6,\ \alpha=0.90\) · even bubble" data-zh="\(N=6,\ \alpha=0.90\) · 偶数泡">\(N=6,\ \alpha=0.90\) · even bubble</button>
+          <button class="preset-btn" data-n="6" data-a="1.15" type="button" data-html="1" data-en="\(N=6,\ \alpha=1.15\) · symmetric" data-zh="\(N=6,\ \alpha=1.15\) · 对称恢复">\(N=6,\ \alpha=1.15\) · symmetric</button>
+          <button class="preset-btn" data-n="13" data-a="0.58" type="button" data-html="1" data-en="\(N=13,\ \alpha=0.58\) · odd bubble" data-zh="\(N=13,\ \alpha=0.58\) · 奇数泡">\(N=13,\ \alpha=0.58\) · odd bubble</button>
+          <button class="preset-btn" data-n="15" data-a="0.5818" type="button" data-html="1" data-en="\(N=15,\ \alpha\approx 0.5818\) · crossing" data-zh="\(N=15,\ \alpha\approx 0.5818\) · 交叉线段">\(N=15,\ \alpha\approx 0.5818\) · crossing</button>
         </div>
         <div class="pg-grid">
           <div class="plate-box">
             <div class="plate-head">
-              <span data-html="1" data-en="Binned Weights (p&lt;sub&gt;0&lt;/sub&gt;…p&lt;sub&gt;N&lt;/sub&gt;, middle gap, q&lt;sub&gt;0&lt;/sub&gt;…q&lt;sub&gt;N&lt;/sub&gt;) on [0,1]" data-zh="区间 [0,1] 边界权重与中隙质量分布">Binned Weights (p<sub>0</sub>…p<sub>N</sub>, middle gap, q<sub>0</sub>…q<sub>N</sub>) on [0,1]</span>
+              <span data-html="1" data-en="Binned Weights \((p_0\dots p_N,\ \text{middle gap},\ q_0\dots q_N)\) on \([0,1]\)" data-zh="区间 \([0,1]\) 边界权重 \((p_0\dots p_N,\, q_0\dots q_N)\) 与中隙分布">Binned Weights \((p_0\dots p_N,\ \text{middle gap},\ q_0\dots q_N)\) on \([0,1]\)</span>
               <span id="iSymTag" class="tag tag-hybrid">—</span>
             </div>
             <div class="plate-canvas-wrap">
@@ -1184,7 +1230,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           </div>
           <div class="plate-box">
             <div class="plate-head">
-              <span data-html="1" data-en="Asymmetry ‖p − q‖&lt;sub&gt;1&lt;/sub&gt; &amp; Chebyshev Waterlines β&lt;sub&gt;L&lt;/sub&gt;" data-zh="非对称度 ‖p − q‖&lt;sub&gt;1&lt;/sub&gt; 与切比雪夫水位线 β&lt;sub&gt;L&lt;/sub&gt;">Asymmetry ‖p − q‖<sub>1</sub> &amp; Chebyshev Waterlines β<sub>L</sub></span>
+              <span data-html="1" data-en="Asymmetry \(\|p - q\|_1\) &amp; Chebyshev Waterlines \(\beta_L\)" data-zh="非对称度 \(\|p - q\|_1\) 与切比雪夫水位线 \(\beta_L\)">Asymmetry \(\|p - q\|_1\) &amp; Chebyshev Waterlines \(\beta_L\)</span>
               <span class="plate-hint" data-en="drag chart to scrub α" data-zh="拖拽曲线扫频 α">drag chart to scrub α</span>
             </div>
             <div class="plate-canvas-wrap">
@@ -1194,9 +1240,9 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
         </div>
         <div class="specimen-ledger">
           <div class="specimen-cell"><div class="specimen-k" data-en="Active Prefixes" data-zh="活跃前缀">Active Prefixes</div><div id="iROPref" class="specimen-v">—</div></div>
-          <div class="specimen-cell"><div class="specimen-k"><span data-en="Borel Max " data-zh="Borel 极值 ">Borel Max </span><span class="math-keep">M(α)</span></div><div id="iROEnergy" class="specimen-v">—</div></div>
-          <div class="specimen-cell"><div class="specimen-k"><span data-en="Asymmetry " data-zh="非对称度 ">Asymmetry </span><span class="math-keep">‖p−q‖₁</span></div><div id="iROAsym" class="specimen-v">—</div></div>
-          <div class="specimen-cell"><div class="specimen-k"><span data-en="Waterline " data-zh="最低水位线 ">Waterline </span><span class="math-keep">β<sub>N+1</sub></span></div><div id="iROBeta" class="specimen-v">—</div></div>
+          <div class="specimen-cell"><div class="specimen-k" data-html="1" data-en="Borel Max \(M(\alpha)\)" data-zh="Borel 极值 \(M(\alpha)\)">Borel Max \(M(\alpha)\)</div><div id="iROEnergy" class="specimen-v">—</div></div>
+          <div class="specimen-cell"><div class="specimen-k" data-html="1" data-en="Asymmetry \(\|p-q\|_1\)" data-zh="非对称度 \(\|p-q\|_1\)">Asymmetry \(\|p-q\|_1\)</div><div id="iROAsym" class="specimen-v">—</div></div>
+          <div class="specimen-cell"><div class="specimen-k" data-html="1" data-en="Waterline \(\beta_{N+1}\)" data-zh="最低水位线 \(\beta_{N+1}\)">Waterline \(\beta_{N+1}\)</div><div id="iROBeta" class="specimen-v">—</div></div>
         </div>
         <div id="iNote" class="specimen-note"></div>
       </div>
@@ -1209,16 +1255,16 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           <div class="ctrl-group">
             <label for="hPreset" data-en="Specimen" data-zh="环状图样本">Specimen</label>
             <select id="hPreset" class="ed-select">
-              <option value="72_1">(m,q) = (72, 8) · 2-way coexistence at α = 7/2</option>
-              <option value="72_2">(m,q) = (144, 8) · 3-way coexistence at α = 7/2</option>
-              <option value="72_3" selected>(m,q) = (216, 8) · 4-way coexistence at α = 7/2</option>
-              <option value="63_9">(m,q) = (63, 9) · irrational tie α₀ = (4+2√7)/3</option>
-              <option value="14_3">(m,q) = (14, 3) · 21-support coprime obstruction</option>
+              <option value="72_1">(72, 8) · 2-way tie (α = 7/2)</option>
+              <option value="72_2">(144, 8) · 3-way tie (α = 7/2)</option>
+              <option value="72_3" selected>(216, 8) · 4-way tie (α = 7/2)</option>
+              <option value="63_9">(63, 9) · irrational tie (4+2√7)/3</option>
+              <option value="14_3">(14, 3) · 21-support obstruction</option>
             </select>
           </div>
           <div class="ctrl-group">
             <label for="hAlpha"><span class="math-sym">α</span></label>
-            <input id="hAlpha" class="ed-range" type="range" min="3.02" max="4.50" step="any" value="3.50">
+            <input id="hAlpha" class="ed-range" style="width:140px" type="range" min="3.02" max="4.50" step="any" value="3.50">
             <span id="hAlphaVal" class="val-code">3.5000</span>
           </div>
           <button id="hSnapTie" class="toggle-btn" type="button" data-en="Snap to tie α*" data-zh="吸附平局 α*">Snap to tie α*</button>
@@ -1226,12 +1272,12 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
             <label for="hBSelect">b</label>
             <select id="hBSelect" class="ed-select"></select>
           </div>
-          <button id="hCycleBtn" class="toggle-btn" type="button" data-en="▶ Cycle tied b*" data-zh="▶ 轮播平局块数 b*">▶ Cycle tied b*</button>
+          <button id="hCycleBtn" class="toggle-btn" type="button" data-en="▶ Cycle tied b*" data-zh="▶ 轮播平局 b*">▶ Cycle tied b*</button>
         </div>
         <div class="pg-grid">
           <div class="plate-box">
             <div class="plate-head">
-              <span data-html="1" data-en="Balanced Score S&lt;sub&gt;b&lt;/sub&gt;(α) Across b ∈ ℬ (piecewise affine)" data-zh="分段仿射得分 S&lt;sub&gt;b&lt;/sub&gt;(α) 与块数共存台地">Balanced Score S<sub>b</sub>(α) Across b ∈ ℬ (piecewise affine)</span>
+              <span data-html="1" data-en="Balanced Score \(S_b(\alpha)\) on \(b \in \mathcal{B}\)" data-zh="分段仿射得分 \(S_b(\alpha)\ (b \in \mathcal{B})\)">Balanced Score \(S_b(\alpha)\) on \(b \in \mathcal{B}\)</span>
               <span id="hTieBadge" class="tag tag-analytic">4-way coexistence</span>
             </div>
             <div class="plate-canvas-wrap">
@@ -1240,8 +1286,8 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           </div>
           <div class="plate-box">
             <div class="plate-head">
-              <span data-en="Balanced Contiguous Blocks &amp; +1 / +q Spanning Cycle" data-zh="无空洞均衡块与有向 +1 / +q 锁定环">Balanced Contiguous Blocks &amp; +1 / +q Spanning Cycle</span>
-              <span class="plate-hint" data-en="click left chart nodes to pick b" data-zh="点击左图节点切换 b">click left chart nodes to pick b</span>
+              <span data-html="1" data-en="Contiguous Blocks &amp; \(+1 / +q\) Cycle" data-zh="均衡块与有向 \(+1 / +q\) 锁定环">Contiguous Blocks &amp; \(+1 / +q\) Cycle</span>
+              <span class="plate-hint" data-en="click left nodes to pick b" data-zh="点击左图节点切换 b">click left nodes to pick b</span>
             </div>
             <div class="plate-canvas-wrap">
               <canvas id="hRingCanvas" class="pick-canvas"></canvas>
@@ -1249,9 +1295,9 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           </div>
         </div>
         <div class="specimen-ledger">
-          <div class="specimen-cell"><div class="specimen-k"><span data-en="Optimal " data-zh="最优块数 ">Optimal </span><span class="math-keep">b*</span></div><div id="hROOptB" class="specimen-v">—</div></div>
-          <div class="specimen-cell"><div class="specimen-k"><span data-en="Max Score " data-zh="最大得分 ">Max Score </span><span class="math-keep">S<sub>b</sub></span></div><div id="hROScore" class="specimen-v">—</div></div>
-          <div class="specimen-cell"><div class="specimen-k"><span data-en="Exact Energy " data-zh="精确最大能量 ">Exact Energy </span><span class="math-keep">F<sub>max</sub></span></div><div id="hROEnergy" class="specimen-v">—</div></div>
+          <div class="specimen-cell"><div class="specimen-k" data-html="1" data-en="Optimal \(b^*\)" data-zh="最优块数 \(b^*\)">Optimal \(b^*\)</div><div id="hROOptB" class="specimen-v">—</div></div>
+          <div class="specimen-cell"><div class="specimen-k" data-html="1" data-en="Max Score \(S_b\)" data-zh="最大得分 \(S_b\)">Max Score \(S_b\)</div><div id="hROScore" class="specimen-v">—</div></div>
+          <div class="specimen-cell"><div class="specimen-k" data-html="1" data-en="Exact Energy \(F_{\max}\)" data-zh="精确最大能量 \(F_{\max}\)">Exact Energy \(F_{\max}\)</div><div id="hROEnergy" class="specimen-v">—</div></div>
           <div class="specimen-cell"><div class="specimen-k" data-en="Block Partition" data-zh="当前块划分">Block Partition</div><div id="hROPart" class="specimen-v">—</div></div>
         </div>
         <div id="hNote" class="specimen-note"></div>
@@ -1276,9 +1322,9 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
       <input id="atlasSearch" class="search-input" type="search" placeholder="Search theorem, symbol, geometry, or Lean module...">
       <div class="filter-bar" id="atlasFilters">
         <button class="filter-tab active" data-cat="all" type="button" data-en="All (12)" data-zh="全部 (12)">All (12)</button>
-        <button class="filter-tab" data-cat="sphere" type="button" data-html="1" data-en="Spheres S&lt;sup&gt;d&lt;/sup&gt;" data-zh="球面 S&lt;sup&gt;d&lt;/sup&gt;">Spheres S<sup>d</sup></button>
-        <button class="filter-tab" data-cat="circle" type="button" data-html="1" data-en="Circle S&lt;sup&gt;1&lt;/sup&gt;" data-zh="圆周 S&lt;sup&gt;1&lt;/sup&gt;">Circle S<sup>1</sup></button>
-        <button class="filter-tab" data-cat="interval" type="button" data-en="Interval [0,1]" data-zh="区间 [0,1]">Interval [0,1]</button>
+        <button class="filter-tab" data-cat="sphere" type="button" data-html="1" data-en="Spheres \(S^d\)" data-zh="球面 \(S^d\)">Spheres \(S^d\)</button>
+        <button class="filter-tab" data-cat="circle" type="button" data-html="1" data-en="Circle \(S^1\)" data-zh="圆周 \(S^1\)">Circle \(S^1\)</button>
+        <button class="filter-tab" data-cat="interval" type="button" data-html="1" data-en="Interval \([0,1]\)" data-zh="区间 \([0,1]\)">Interval \([0,1]\)</button>
         <button class="filter-tab" data-cat="metric" type="button" data-en="Metric Spaces" data-zh="一般度量空间">Metric Spaces</button>
       </div>
     </div>
@@ -1286,10 +1332,10 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
       <table class="atlas-table">
         <thead>
           <tr>
-            <th style="width:27%" data-en="Result" data-zh="定理 / 命题">Result</th>
-            <th style="width:47%" data-en="Statement" data-zh="核心公式 / 分类">Statement</th>
-            <th style="width:18%" data-en="Status" data-zh="验证级别">Status</th>
-            <th style="width:8%;text-align:right"></th>
+            <th style="width:27%" data-en="Family" data-zh="定理族">Family</th>
+            <th style="width:49%;text-align:center" data-en="Main identity / classification" data-zh="核心公式 / 分类">Main identity / classification</th>
+            <th style="width:18%" data-en="Verification" data-zh="验证级别">Verification</th>
+            <th style="width:6%;text-align:right"></th>
           </tr>
         </thead>
         <tbody id="atlasBody"></tbody>
@@ -1417,11 +1463,37 @@ function haloText(ctx, text, x, y, color, align = 'left') {
   ctx.textAlign = align;
   ctx.lineWidth = 3.5;
   ctx.lineJoin = 'round';
-  ctx.strokeStyle = 'rgba(252, 250, 245, 0.92)';
+  ctx.strokeStyle = 'rgba(251, 250, 248, 0.95)';
   ctx.strokeText(text, x, y);
   ctx.fillStyle = color;
   ctx.fillText(text, x, y);
   ctx.restore();
+}
+function haloSub(ctx, base, sub, rest, x, y, color, align = 'left', baseSize = 11, weight = '600') {
+  ctx.save();
+  const fMain = `${weight} ${baseSize}px Inter, sans-serif`;
+  const fSub = `${weight} ${Math.max(8, Math.round(baseSize * 0.72))}px Inter, sans-serif`;
+  ctx.font = fMain;
+  const w1 = ctx.measureText(base).width;
+  const w3 = rest ? ctx.measureText(rest).width : 0;
+  ctx.font = fSub;
+  const w2 = ctx.measureText(sub).width;
+  const tot = w1 + w2 + w3;
+  let sx = align === 'center' ? x - tot / 2 : (align === 'right' ? x - tot : x);
+  ctx.textAlign = 'left';
+  ctx.lineWidth = 3.2; ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(251, 250, 248, 0.95)';
+  ctx.fillStyle = color;
+  ctx.font = fMain; ctx.strokeText(base, sx, y); ctx.fillText(base, sx, y);
+  ctx.font = fSub; ctx.strokeText(sub, sx + w1, y + Math.round(baseSize * 0.28)); ctx.fillText(sub, sx + w1, y + Math.round(baseSize * 0.28));
+  if (rest) { ctx.font = fMain; ctx.strokeText(rest, sx + w1 + w2, y); ctx.fillText(rest, sx + w1 + w2, y); }
+  ctx.restore();
+}
+function setMathNote(el, key, htmlStr) {
+  if (!el || el.dataset.mkey === key) return;
+  el.dataset.mkey = key;
+  el.innerHTML = htmlStr;
+  renderAllKatex(el);
 }
 
 function drawTufteAxes(ctx, padL, padR, padT, padB, W, H, yTicks, yFn, xTicks, xFn) {
@@ -1429,7 +1501,7 @@ function drawTufteAxes(ctx, padL, padR, padT, padB, W, H, yTicks, yFn, xTicks, x
   ctx.save();
   ctx.strokeStyle = PAL.grid;
   ctx.lineWidth = 1;
-  ctx.font = '400 10.5px JetBrains Mono, monospace';
+  ctx.font = '400 10.5px Inter, sans-serif';
   ctx.fillStyle = PAL.light;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
@@ -1471,6 +1543,8 @@ function setLang(lang) {
   });
   document.getElementById('atlasSearch').placeholder =
     lang === 'zh' ? '搜索定理、公式、几何空间或 Lean 模块…' : 'Search theorem, symbol, geometry, or Lean module...';
+  renderAllKatex(document.body);
+  buildCirclePresets();
   renderAtlas();
   renderLeanGrid();
   updateSphere();
@@ -1648,20 +1722,77 @@ function drawS2Scene(canvas, alpha, yaw, pitch, opts = {}) {
   const morph = opts.morph || (compact ? heroMorph : s2Morph);
 
   ctx.clearRect(0, 0, W, H);
-  const cx = W * 0.5, cy = H * (compact ? 0.49 : 0.50);
-  const R = Math.min(W, H) * (compact ? 0.36 : 0.40);
+  const cx = W * 0.5, cy = H * (compact ? 0.50 : 0.50);
+  const R = Math.min(W, H) * (compact ? 0.30 : 0.40);
 
-  // Pixel-locked engraved compass rings behind hero sphere
+  // High-density mathematical harmonic envelope & architectural coordinate sheet behind Hero globe!
   if (compact) {
     ctx.save();
-    [1.14, 1.30].forEach((mul, idx) => {
+    // 1. Subtle architectural graph-paper coordinate grid fading radially
+    const step = 22;
+    const maxRad = Math.min(W, H) * 0.52;
+    for (let x = cx % step; x < W; x += step) {
+      const dist = Math.abs(x - cx) / maxRad;
+      if (dist > 1.05) continue;
+      ctx.strokeStyle = `rgba(77, 30, 79, ${(0.055 * (1 - dist * 0.72)).toFixed(3)})`;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, H - 8); ctx.stroke();
+    }
+    for (let y = cy % step; y < H; y += step) {
+      const dist = Math.abs(y - cy) / maxRad;
+      if (dist > 1.05) continue;
+      ctx.strokeStyle = `rgba(77, 30, 79, ${(0.055 * (1 - dist * 0.72)).toFixed(3)})`;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(W - 8, y); ctx.stroke();
+    }
+    // Principal axes + classical italic labels (S^2, t = 2pi/5)
+    ctx.strokeStyle = 'rgba(77, 30, 79, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx - R * 1.66, cy); ctx.lineTo(cx + R * 1.66, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy - R * 1.56); ctx.lineTo(cx, cy + R * 1.56); ctx.stroke();
+    ctx.font = 'italic 11.5px "Libre Baskerville", Georgia, serif';
+    ctx.fillStyle = 'rgba(86, 78, 95, 0.78)';
+    ctx.textAlign = 'left'; ctx.fillText('s = 72°', cx + R * 1.48, cy - 7);
+    ctx.textAlign = 'center'; ctx.fillText('t = 144°', cx + 26, cy - R * 1.48);
+
+    // 2. Dense 32-layer geodesic/star-polygon harmonic rosette envelope (rotates smoothly with yaw!)
+    const lobes = morph.macro === 0 ? 4 : (morph.p3T > 0.5 ? 3 : 5);
+    const outerR = R * 1.44;
+    const nRib = 30;
+    for (let k = 0; k < nRib; k++) {
+      const phase = (k / nRib) * Math.PI * 2 + yaw * 0.55;
+      const tilt = 0.52 + 0.34 * Math.sin(phase * 1.5);
+      const isAccent = (k % 10 === 0);
       ctx.beginPath();
-      ctx.arc(cx, cy, R * mul, 0, Math.PI * 2);
-      ctx.strokeStyle = idx === 0 ? 'rgba(168, 114, 33, 0.22)' : 'rgba(77, 30, 79, 0.14)';
-      ctx.lineWidth = 1;
-      if (idx === 1) ctx.setLineDash([3, 5]);
+      const segs = 120;
+      for (let i = 0; i <= segs; i++) {
+        const th = (i / segs) * Math.PI * 2;
+        const mod = 0.80 + 0.18 * Math.cos(lobes * th + phase);
+        const rx = outerR * mod * Math.cos(th);
+        const ry = outerR * mod * Math.sin(th) * tilt;
+        const cP = Math.cos(phase * 0.5), sP = Math.sin(phase * 0.5);
+        const px = cx + rx * cP - ry * sP;
+        const py = cy + rx * sP + ry * cP;
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = isAccent
+        ? 'rgba(184, 59, 59, 0.56)'
+        : (k % 2 === 0 ? 'rgba(77, 30, 79, 0.24)' : 'rgba(168, 114, 33, 0.20)');
+      ctx.lineWidth = isAccent ? 1.35 : 0.72;
       ctx.stroke();
-    });
+    }
+    // Outer reference circle + luminous harmonic caustic beacon dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerR * 0.99, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(77, 30, 79, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    const bx = cx + outerR * 0.99 * Math.cos(yaw * 0.9);
+    const by = cy + outerR * 0.99 * Math.sin(yaw * 0.9);
+    ctx.beginPath(); ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
+    ctx.fillStyle = PAL.crimson; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
     ctx.restore();
   }
 
@@ -1753,15 +1884,17 @@ function drawS2Scene(canvas, alpha, yaw, pitch, opts = {}) {
         const th = k === 2 ? baseTh - pt * (Math.PI / 180) : baseTh;
         const isMid = (k === 1 || k === 4);
         const col = k === 2 ? lerpHex(PAL.plum, PAL.crimson, pt) : PAL.plum;
+        const pertLbl = (k === 2 && pt > 0.45);
         atoms.push({
           p: [Math.cos(th), 0, Math.sin(th)], w: isMid ? wMid : wEnd, col,
-          lbl: (k === 2 && pt > 0.45) ? "x₂′(143°)" : `x${k}`, op: 1
+          lbl: pertLbl ? "x₂′(143°)" : `x${subNum(k)}`,
+          base: 'x', sub: `${k}`, rest: pertLbl ? '′(143°)' : '', op: 1
         });
       }
       for (let k = 1; k <= 4; k++) {
         const th = (2 * Math.PI * k) / 5;
         const isMid = (k === 1 || k === 4);
-        atoms.push({ p: [-Math.cos(th), Math.sin(th), 0], w: isMid ? wMid : wEnd, col: PAL.gold, lbl: `y${k}`, op: 1 });
+        atoms.push({ p: [-Math.cos(th), Math.sin(th), 0], w: isMid ? wMid : wEnd, col: PAL.gold, lbl: `y${subNum(k)}`, base: 'y', sub: `${k}`, rest: '', op: 1 });
       }
       edges.push([2, 0, PAL.plum, 1], [0, 3, PAL.plum, 1], [3, 1, PAL.plum, 1]);
       edges.push([6, 4, PAL.gold, 1], [4, 7, PAL.gold, 1], [7, 5, PAL.gold, 1]);
@@ -1784,18 +1917,30 @@ function drawS2Scene(canvas, alpha, yaw, pitch, opts = {}) {
       const wMidP3 = (2 * aP3 + 1) / (4 * aP3 + 3);
 
       // Pentagon vertices 0..4; P₃ survives on (0, 2, 4) with path 0 — 2 — 4!
-      const surviveMap = { 0: { w: wEndP3, lbl: 'end1' }, 2: { w: wMidP3, lbl: 'mid' }, 4: { w: wEndP3, lbl: 'end2' } };
+      const surviveMap = {
+        0: { w: wEndP3, lbl: 'end₁', base: 'end', sub: '1' },
+        2: { w: wMidP3, lbl: 'mid', base: 'mid', sub: '' },
+        4: { w: wEndP3, lbl: 'end₂', base: 'end', sub: '2' }
+      };
       for (let j = 0; j < 5; j++) {
         const th = (2 * Math.PI * j) / 5;
         const surv = surviveMap[j];
         if (surv) {
           const w = baseEqW * (1 - p3T) + surv.w * p3T;
           const col = lerpHex(PAL.plum, PAL.crimson, p3T);
-          atoms.push({ p: [Math.cos(th), 0, Math.sin(th)], w, col, lbl: p3T > 0.55 ? surv.lbl : `v${j+1}`, op: 1 });
+          const isP3 = p3T > 0.55;
+          atoms.push({
+            p: [Math.cos(th), 0, Math.sin(th)], w, col,
+            lbl: isP3 ? surv.lbl : `v${subNum(j+1)}`,
+            base: isP3 ? surv.base : 'v', sub: isP3 ? surv.sub : `${j+1}`, rest: '', op: 1
+          });
         } else {
           const w = baseEqW * Math.max(0, 1 - p3T);
           const op = Math.pow(Math.max(0, 1 - p3T), 1.45);
-          atoms.push({ p: [Math.cos(th), 0, Math.sin(th)], w, col: PAL.plum, lbl: `v${j+1}`, op, shrink: 1 - p3T * 0.7 });
+          atoms.push({
+            p: [Math.cos(th), 0, Math.sin(th)], w, col: PAL.plum,
+            lbl: `v${subNum(j+1)}`, base: 'v', sub: `${j+1}`, rest: '', op, shrink: 1 - p3T * 0.7
+          });
         }
       }
       // Pentagram edges: (0,2) and (2,4) survive and shift Plum -> Crimson; other 3 dissolve smoothly!
@@ -1843,6 +1988,7 @@ function drawS2Scene(canvas, alpha, yaw, pitch, opts = {}) {
           atoms.push({
             p: [0, sign, 0], w: wPol, col: capCol,
             lbl: sign > 0 ? `ν₊ (${capDeg.toFixed(0)}°)` : `ν₋ (${capDeg.toFixed(0)}°)`,
+            base: 'ν', sub: sign > 0 ? '+' : '−', rest: ` (${capDeg.toFixed(0)}°)`,
             isCap: capRad > 0.01, op: polVis, shrink: 0.45 + 0.55 * polVis
           });
         }
@@ -1874,7 +2020,7 @@ function drawS2Scene(canvas, alpha, yaw, pitch, opts = {}) {
       if (!compact && morph.pertT > 0.4) {
         ctx.save();
         ctx.globalAlpha = morph.pertT * layerOp;
-        ctx.font = '600 11px JetBrains Mono, monospace';
+        ctx.font = '600 11px Inter, sans-serif';
         haloText(ctx, '71° < s (lost)', cx + midP[0]*Rs, cy - midP[1]*Rs, PAL.crimson, 'center');
         ctx.restore();
       }
@@ -1916,8 +2062,24 @@ function drawS2Scene(canvas, alpha, yaw, pitch, opts = {}) {
       ctx.strokeStyle = isHov ? PAL.gold : (at.isCap ? at.col : '#ffffff');
       ctx.stroke();
       if (!compact && (front || isHov) && effOp > 0.25) {
-        ctx.font = isHov ? '600 11.5px JetBrains Mono, monospace' : '500 10.5px JetBrains Mono, monospace';
-        haloText(ctx, `${at.lbl} ${(at.w * 100).toFixed(1)}%`, at.x + at.rad + 5, at.y + 3.5, isHov ? PAL.plum : PAL.ink, 'left');
+        const pctStr = ` ${(at.w * 100).toFixed(1)}%`;
+        let lx = at.x + at.rad + 6, ly = at.y + 3.5, lAlign = 'left';
+        if (at.isCap) {
+          // Place polar cap labels cleanly outside the green cap rim
+          lx = at.x + 30;
+          ly = at.p[1] > 0 ? at.y - 6 : at.y + 10;
+        } else {
+          const dx = at.x - cx, dy = at.y - cy, dLen = Math.hypot(dx, dy) || 1;
+          lx = at.x + (dx / dLen) * (at.rad + 8);
+          ly = at.y + (dy / dLen) * (at.rad + 10) + 3;
+          lAlign = dx < -22 ? 'right' : (dx > 22 ? 'left' : 'center');
+        }
+        if (at.sub) {
+          haloSub(ctx, at.base, at.sub, (at.rest || '') + pctStr, lx, ly, isHov ? PAL.plum : PAL.ink, lAlign, isHov ? 11.5 : 10.5, isHov ? '600' : '500');
+        } else {
+          ctx.font = isHov ? '600 11.5px Inter, sans-serif' : '500 10.5px Inter, sans-serif';
+          haloText(ctx, `${at.lbl}${pctStr}`, lx, ly, isHov ? PAL.plum : PAL.ink, lAlign);
+        }
       }
       ctx.restore();
     });
@@ -1927,8 +2089,13 @@ function drawS2Scene(canvas, alpha, yaw, pitch, opts = {}) {
       const degs = atoms.map((dst, j) => (j === hoverIdx || dst.op < 0.25) ? null : (Math.acos(Math.max(-1, Math.min(1, src.p[0]*dst.p[0] + src.p[1]*dst.p[1] + src.p[2]*dst.p[2]))) * 180 / Math.PI)).filter(x => x !== null);
       if (degs.length) {
         const minD = Math.min(...degs), nT = degs.filter(d => d >= 143.95).length;
-        ctx.font = '500 11px JetBrains Mono, monospace';
-        haloText(ctx, `${src.lbl}: w=${src.w.toFixed(4)} · min d=${minD.toFixed(1)}° · deg_t=${nT}`, 8, 16, PAL.plum, 'left');
+        const tail = `: w = ${src.w.toFixed(4)} · min d = ${minD.toFixed(1)}° · t-deg = ${nT}`;
+        if (src.sub) {
+          haloSub(ctx, src.base, src.sub, (src.rest || '') + tail, 8, 16, PAL.plum, 'left', 11, '500');
+        } else {
+          ctx.font = '500 11px Inter, sans-serif';
+          haloText(ctx, `${src.lbl}${tail}`, 8, 16, PAL.plum, 'left');
+        }
       }
     }
   };
@@ -1966,11 +2133,11 @@ function drawS2Plot(canvas, alpha) {
   s2PlotGeom = { padL, pw, aMin: 0, aMax };
 
   // Subtle archival bands
-  [[0, ALPHA_SP, 'rgba(77,30,79,0.045)', 'P₄⊔P₄'], [ALPHA_SP, 0.5, 'rgba(20,107,92,0.065)', 'C₅⊔K₂'], [0.5, PHI, 'rgba(168,114,33,0.045)', 'C₅'], [PHI, aMax, 'rgba(184,59,59,0.045)', 'P₃']].forEach(([a0, a1, bg, lbl]) => {
+  [[0, ALPHA_SP, 'rgba(77,30,79,0.045)', 'P₄⊔P₄', 10], [ALPHA_SP, 0.5, 'rgba(20,107,92,0.065)', 'C₅⊔K₂', 9.2], [0.5, PHI, 'rgba(168,114,33,0.045)', 'C₅', 10.5], [PHI, aMax, 'rgba(184,59,59,0.045)', 'P₃', 10.5]].forEach(([a0, a1, bg, lbl, fs]) => {
     ctx.fillStyle = bg;
     ctx.fillRect(xOf(a0), padT, xOf(a1) - xOf(a0), ph);
     ctx.fillStyle = PAL.muted;
-    ctx.font = '500 10.5px JetBrains Mono, monospace';
+    ctx.font = `500 ${fs}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText(lbl, (xOf(a0) + xOf(a1)) / 2, padT + 12);
   });
@@ -1981,7 +2148,7 @@ function drawS2Plot(canvas, alpha) {
     [[0, '0'], [0.5, '0.5'], [1.0, '1.0'], [1.5, '1.5'], [2.0, '2.0']], xOf);
   // Lower M'(a) ticks
   ctx.save();
-  ctx.font = '400 10px JetBrains Mono, monospace';
+  ctx.font = '400 10px Inter, sans-serif';
   ctx.fillStyle = PAL.verdigris;
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   [[0.2, '0.2'], [0.4, '0.4']].forEach(([v, l]) => {
@@ -1993,15 +2160,19 @@ function drawS2Plot(canvas, alpha) {
   ctx.beginPath(); ctx.moveTo(padL, padT + ph * 0.54); ctx.lineTo(W - padR, padT + ph * 0.54); ctx.stroke();
   ctx.restore();
 
-  // Critical lines
-  [[ALPHA_SP, 'α_sp', PAL.plum], [0.5, '1/2', PAL.verdigris], [PHI, 'φ', PAL.crimson]].forEach(([ac, lbl, col]) => {
+  // Critical lines (real lowered subscript for α_sp)
+  [[ALPHA_SP, 'α', 'sp', PAL.plum], [0.5, '1/2', '', PAL.verdigris], [PHI, 'φ', '', PAL.crimson]].forEach(([ac, lbl, sub, col]) => {
     ctx.save();
     ctx.setLineDash([4, 3]);
     ctx.strokeStyle = col; ctx.globalAlpha = 0.65; ctx.lineWidth = 1.1;
     ctx.beginPath(); ctx.moveTo(xOf(ac), padT); ctx.lineTo(xOf(ac), padT + ph); ctx.stroke();
-    ctx.globalAlpha = 1; ctx.fillStyle = col;
-    ctx.font = '600 10px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-    ctx.fillText(lbl, xOf(ac), padT - 6);
+    ctx.globalAlpha = 1;
+    if (sub) {
+      haloSub(ctx, lbl, sub, '', xOf(ac), padT - 6, col, 'center', 10.5, '600');
+    } else {
+      ctx.fillStyle = col; ctx.font = '600 10.5px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, xOf(ac), padT - 6);
+    }
     ctx.restore();
   });
 
@@ -2036,19 +2207,20 @@ function drawS2Plot(canvas, alpha) {
   ctx.beginPath(); ctx.arc(xOf(alpha), yD(sphereMp(alpha)), 4.4, 0, Math.PI * 2); ctx.fillStyle = PAL.verdigris; ctx.fill();
 
   ctx.font = '600 11px Inter, sans-serif';
-  haloText(ctx, 'M(α)', padL + 6, padT + 26, PAL.plum, 'left');
-  haloText(ctx, 'M′(α)', padL + 6, padT + ph * 0.64, PAL.verdigris, 'left');
+  haloText(ctx, 'M(α)', xOf(0.84), yM(1.36), PAL.plum, 'left');
+  haloText(ctx, 'M′(α)', padL + 8, padT + ph * 0.63, PAL.verdigris, 'left');
 }
 
 const heroPhases = [
-  { a: 0.25, en: 'Fig. 0 · S² · P₄ ⊔ P₄ (8-atom)', zh: '图 0 · S² · P₄ ⊔ P₄ 八原子' },
-  { a: 4/9, en: 'Fig. 0 · S² · C₅ ⊔ 18° Caps', zh: '图 0 · S² · C₅ + 18° 极冠' },
-  { a: 1.0, en: 'Fig. 0 · S² · Equatorial C₅', zh: '图 0 · S² · 赤道正五边形 C₅' },
-  { a: 2.0, en: 'Fig. 0 · S² · Terminal P₃', zh: '图 0 · S² · 终局大圆 P₃' },
+  { a: 0.25, en: 'Fig. 0 · \\(S^2\\) · \\(P_4 \\sqcup P_4\\) (8-atom)', zh: '图 0 · \\(S^2\\) · \\(P_4 \\sqcup P_4\\) 八原子' },
+  { a: 4/9, en: 'Fig. 0 · \\(S^2\\) · \\(C_5 \\sqcup 18^\\circ\\) Caps', zh: '图 0 · \\(S^2\\) · \\(C_5\\) 与 \\(18^\\circ\\) 极冠' },
+  { a: 1.0, en: 'Fig. 0 · \\(S^2\\) · Equatorial \\(C_5\\)', zh: '图 0 · \\(S^2\\) · 赤道正五边形 \\(C_5\\)' },
+  { a: 2.0, en: 'Fig. 0 · \\(S^2\\) · Terminal \\(P_3\\)', zh: '图 0 · \\(S^2\\) · 终局大圆 \\(P_3\\)' },
 ];
 let heroIdx = 1, heroYaw = 0.45, heroPitch = 0.34, heroYawVel = 0, s2Yaw = 0.55, s2Pitch = 0.36;
 function updateHeroLabel() {
-  document.getElementById('heroPhaseLabel').textContent = currentLang === 'zh' ? heroPhases[heroIdx].zh : heroPhases[heroIdx].en;
+  const el = document.getElementById('heroPhaseLabel');
+  setMathNote(el, `hero_${heroIdx}_${currentLang}`, currentLang === 'zh' ? heroPhases[heroIdx].zh : heroPhases[heroIdx].en);
 }
 document.getElementById('heroPrev').addEventListener('click', () => { heroIdx = (heroIdx + heroPhases.length - 1) % heroPhases.length; heroYawVel -= 1.5; updateHeroLabel(); });
 document.getElementById('heroNext').addEventListener('click', () => { heroIdx = (heroIdx + 1) % heroPhases.length; heroYawVel += 1.5; updateHeroLabel(); });
@@ -2159,48 +2331,58 @@ function updateSphere(skipScene = false) {
     : M.toFixed(6);
   document.getElementById('s2ROSlope').textContent = Mp.toFixed(5);
 
-  let phase, struct, tagCls = 'tag-hybrid', noteEn, noteZh;
+  let phase, struct, tagCls = 'tag-hybrid', noteKey, noteEn, noteZh;
+  const zh = currentLang === 'zh';
   if (a < ALPHA_SP) {
-    phase = pertActive ? 'P₄⊔P₄ (143° breach)' : 'P₄ ⊔ P₄';
+    const atQuarter = Math.abs(a - 0.25) < 0.003;
+    phase = pertActive ? (zh ? 'P₄ ⊔ P₄（143° 破缺）' : 'P₄ ⊔ P₄ (143° breach)') : 'P₄ ⊔ P₄';
     tagCls = pertActive ? 'tag-warn' : 'tag-hybrid';
     struct = pertActive
-      ? (Math.abs(a - 0.25) < 0.003 ? '133/144 → 1157/1296 (−5/162)' : `d(x₁,x₂′)=71° < 72°`)
-      : (currentLang === 'zh' ? '8 颗 s-分离原子' : '8 s-separated atoms');
+      ? (atQuarter ? '133/144 → 1157/1296 (−5/162)' : `d(x₁, x₂′) = 71° < 72°`)
+      : (zh ? '8 颗 s-分离原子' : '8 s-separated atoms');
+    noteKey = `p4_${pertActive ? (atQuarter ? 'q' : 'p') : 'ok'}_${currentLang}`;
     noteEn = pertActive
-      ? `Necessity of s-separation (Thm. 2.13(ii)): moving x₂ from 144° to 143° keeps all six t-edges intact (d(x₂′,x₃)=73°, d(x₂′,x₄)=145°), yet breaks d(x₁,x₂′)=71° < s, reducing energy by exactly (1+α)/[8(2+α)²]${Math.abs(a-0.25)<0.003 ? ' = 5/162 (133/144 → 1157/1296)' : ''}.`
-      : `For 0 < α < α_sp ≈ 0.2848 (root of a³ − 2a² + 4a − 1 = 0), every maximizer is an s-separated 8-atom law realizing P₄ ⊔ P₄ via two orthogonal punctured pentagons. Weights: ${(1/(4*(2+a))).toFixed(4)} (endpoints), ${((1+a)/(4*(2+a))).toFixed(4)} (interior).`;
+      ? `Necessity of \\(s\\)-separation (Theorem 2.13(ii)): nudging \\(x_2\\) from \\(144^\\circ\\) to \\(143^\\circ\\) preserves all six \\(t\\)-edges (\\(d(x'_2,x_3)=73^\\circ\\), \\(d(x'_2,x_4)=145^\\circ\\)) yet breaks \\(d(x_1,x'_2)=71^\\circ < s\\), reducing energy by exactly \\((1+\\alpha)/[8(2+\\alpha)^2]\\)${atQuarter ? ' \\(= 5/162\\), from \\(133/144\\) to \\(1157/1296\\)' : ''}.`
+      : `For \\(0 < \\alpha < \\alpha_{\\mathrm{sp}} \\approx 0.2848\\) (unique real root of \\(a^3 - 2a^2 + 4a - 1 = 0\\)), every global maximizer is an \\(s\\)-separated 8-atom law realizing \\(P_4 \\sqcup P_4\\) via two orthogonal punctured pentagons with endpoint weights \\(1/[4(2+\\alpha)]\\) and interior weights \\((1+\\alpha)/[4(2+\\alpha)]\\).`;
     noteZh = pertActive
-      ? `s-分离条件之必要性（定理 2.13(ii)）：仅将 x₂ 经度从 144° 移至 143°，全部 6 条 t-边保持不变（d(x₂′,x₃)=73°, d(x₂′,x₄)=145°），但 d(x₁,x₂′)=71° < 72° 丢失 s-贡献，能量精确跌落 (1+α)/[8(2+α)²]${Math.abs(a-0.25)<0.003 ? ' = 5/162（133/144 → 1157/1296）' : ''}。`
-      : `当 0 < α < α_sp ≈ 0.2848（a³ − 2a² + 4a − 1 = 0 之唯一实根）时，全体最优测度为实现 P₄ ⊔ P₄ 的 8 颗 s-分离原子（两组正交缺顶正五边形），端点权 ${(1/(4*(2+a))).toFixed(4)}，内点权 ${((1+a)/(4*(2+a))).toFixed(4)}。`;
+      ? `\\(s\\)-分离条件之必要性（定理 2.13(ii)）：仅将 \\(x_2\\) 经度由 \\(144^\\circ\\) 移至 \\(143^\\circ\\)，全部 6 条 \\(t\\)-边保持不变（\\(d(x'_2,x_3)=73^\\circ\\), \\(d(x'_2,x_4)=145^\\circ\\)），但 \\(d(x_1,x'_2)=71^\\circ < 72^\\circ\\) 丢失 \\(s\\)-贡献，能量精确跌落 \\((1+\\alpha)/[8(2+\\alpha)^2]\\)${atQuarter ? ' \\(= 5/162\\)（\\(133/144 \\to 1157/1296\\)）' : ''}。`
+      : `当 \\(0 < \\alpha < \\alpha_{\\mathrm{sp}} \\approx 0.2848\\)（\\(a^3 - 2a^2 + 4a - 1 = 0\\) 之唯一实根）时，全体最优测度为实现 \\(P_4 \\sqcup P_4\\) 的 8 颗 \\(s\\)-分离原子（两组正交缺顶正五边形），端点权 \\(1/[4(2+\\alpha)]\\)、内点权 \\((1+\\alpha)/[4(2+\\alpha)]\\)。`;
   } else if (a < 0.5) {
     const breach = capDeg > 18.01;
-    phase = breach ? `θ = ${capDeg.toFixed(1)}° > 18° (breach)` : 'C₅ ⊔ K₂ · mixed';
+    phase = breach
+      ? (zh ? `θ = ${capDeg.toFixed(1)}° > 18°（破缺）` : `θ = ${capDeg.toFixed(1)}° > 18° (breach)`)
+      : (zh ? 'C₅ ⊔ K₂ · 混合极冠' : 'C₅ ⊔ K₂ · mixed');
     tagCls = breach ? 'tag-warn' : 'tag-lean';
-    struct = `min d± = ${(180 - 2*capDeg).toFixed(1)}° · eq ∈ [${(90-capDeg).toFixed(0)}°,${(90+capDeg).toFixed(0)}°]`;
+    struct = `min d± = ${(180 - 2*capDeg).toFixed(1)}° · eq ∈ [${(90-capDeg).toFixed(0)}°, ${(90+capDeg).toFixed(0)}°]`;
+    noteKey = `mix_${breach ? capDeg.toFixed(1) : 'ok'}_${currentLang}`;
     noteEn = breach
-      ? `Cap radius θ = ${capDeg.toFixed(1)}° exceeds the 18° boundary: polar separation drops to ${(180-2*capDeg).toFixed(1)}° < 144° = t and equatorial clearance breaches [72°, 108°].`
-      : `On (α_sp, 1/2), equatorial atoms lock to (1−α)/(7−9α) = ${((1-a)/(7-9*a)).toFixed(4)}; polar mass (1−2α)/(7−9α) = ${((1-2*a)/(7-9*a)).toFixed(4)} remains invariant across all cap radii θ ∈ [0°, 18°] (attaining exact 238/243 at α = 4/9).`;
+      ? `Cap radius \\(\\theta = ${capDeg.toFixed(1)}^\\circ\\) exceeds the \\(18^\\circ\\) boundary: polar separation falls to \\(${(180-2*capDeg).toFixed(1)}^\\circ < 144^\\circ = t\\) and equatorial clearance breaches \\([72^\\circ, 108^\\circ]\\).`
+      : `On \\((\\alpha_{\\mathrm{sp}}, 1/2)\\), equatorial atoms lock to \\(w_{\\mathrm{eq}} = (1-\\alpha)/(7-9\\alpha)\\); polar mass \\(w_\\pm = (1-2\\alpha)/(7-9\\alpha)\\) remains strictly invariant across all cap radii \\(\\theta \\in [0^\\circ, 18^\\circ]\\), attaining exact \\(M(4/9) = 238/243\\).`;
     noteZh = breach
-      ? `极冠半径 θ = ${capDeg.toFixed(1)}° 越过 18° 临界界：极间最小距跌至 ${(180-2*capDeg).toFixed(1)}° < 144°，且与赤道距离越出 [72°, 108°]。`
-      : `在 (α_sp, 1/2) 上，赤道五原子权锁定为 (1−α)/(7−9α) = ${((1-a)/(7-9*a)).toFixed(4)}；极区质量 (1−2α)/(7−9α) = ${((1-2*a)/(7-9*a)).toFixed(4)} 在 θ ∈ [0°, 18°] 内能量严格不变（α = 4/9 时精确取 238/243）。`;
+      ? `极冠半径 \\(\\theta = ${capDeg.toFixed(1)}^\\circ\\) 越过 \\(18^\\circ\\) 临界界：极间最小距跌至 \\(${(180-2*capDeg).toFixed(1)}^\\circ < 144^\\circ = t\\)，且与赤道距离越出 \\([72^\\circ, 108^\\circ]\\)。`
+      : `在 \\((\\alpha_{\\mathrm{sp}}, 1/2)\\) 上，赤道五原子权锁定为 \\(w_{\\mathrm{eq}} = (1-\\alpha)/(7-9\\alpha)\\)；极区质量 \\(w_\\pm = (1-2\\alpha)/(7-9\\alpha)\\) 在 \\(\\theta \\in [0^\\circ, 18^\\circ]\\) 内能量严格不变（\\(\\alpha = 4/9\\) 时精确取 \\(238/243\\)）。`;
   } else if (a <= PHI) {
-    phase = Math.abs(a - 0.5) < 0.004 ? 'α = 1/2 · C¹ second-order' : 'Equatorial C₅';
+    phase = Math.abs(a - 0.5) < 0.004
+      ? (zh ? 'α = 1/2 · C¹ 二阶相变' : 'α = 1/2 · C¹ second-order')
+      : (zh ? '赤道正五边形 C₅' : 'Equatorial C₅');
     tagCls = 'tag-hybrid';
-    struct = currentLang === 'zh' ? '唯一均匀大圆正五边形' : 'Unique uniform great-circle C₅';
-    noteEn = `At α = 1/2, M(α) − (1 + (2α−1)/5) = 2(1−2α)²/[5(7−9α)]: M′ is continuous (2/5), while M″ jumps from 32/25 to 0. For α > 1/2, Theorem 2.11 confines every Borel maximizer to a single great circle.`;
-    noteZh = `跨过 α = 1/2，M(α) − (1 + (2α−1)/5) = 2(1−2α)²/[5(7−9α)]：一阶导数连续（2/5），二阶导数由 32/25 跃迁至 0。α > 1/2 时，定理 2.11 将全体 Borel 极值锁定于单一大圆。`;
+    struct = zh ? '唯一均匀大圆正五边形' : 'Unique uniform great-circle C₅';
+    noteKey = `c5_${currentLang}`;
+    noteEn = `At \\(\\alpha = 1/2\\), \\(M(\\alpha) - (1 + (2\\alpha-1)/5) = 2(1-2\\alpha)^2/[5(7-9\\alpha)]\\): \\(M'\\) is continuous (\\(2/5\\)), while \\(M''\\) jumps from \\(32/25\\) to \\(0\\). For \\(\\alpha > 1/2\\), Theorem 2.11 confines every Borel maximizer to a single great circle.`;
+    noteZh = `跨过 \\(\\alpha = 1/2\\)，\\(M(\\alpha) - (1 + (2\\alpha-1)/5) = 2(1-2\\alpha)^2/[5(7-9\\alpha)]\\)：一阶导数连续（\\(2/5\\)），二阶导数由 \\(32/25\\) 跃迁至 \\(0\\)。当 \\(\\alpha > 1/2\\) 时，定理 2.11 将全体 Borel 极值锁定于单一大圆。`;
   } else {
-    phase = 'Great-circle P₃';
+    phase = zh ? '大圆三点 P₃' : 'Great-circle P₃';
     tagCls = 'tag-analytic';
-    struct = currentLang === 'zh' ? '3 原子大圆路径 P₃' : '3-atom great-circle P₃';
-    noteEn = `For α > φ ≈ 1.6180, every global maximizer collapses to the 3-point great-circle path P₃ with weights (${((a+1)/(4*a+3)).toFixed(4)}, ${((2*a+1)/(4*a+3)).toFixed(4)}, ${((a+1)/(4*a+3)).toFixed(4)}).`;
-    noteZh = `当 α > φ ≈ 1.6180 时，全局极值坍缩为大圆三点路径 P₃，精确权重 (${((a+1)/(4*a+3)).toFixed(4)}, ${((2*a+1)/(4*a+3)).toFixed(4)}, ${((a+1)/(4*a+3)).toFixed(4)})。`;
+    struct = zh ? '3 原子大圆路径 P₃' : '3-atom great-circle P₃';
+    noteKey = `p3_${currentLang}`;
+    noteEn = `For \\(\\alpha > \\varphi = (1+\\sqrt{5})/2\\), every global maximizer collapses to the 3-point great-circle path \\(P_3\\) with exact weights \\(((\\alpha+1)/(4\\alpha+3),\\,(2\\alpha+1)/(4\\alpha+3),\\,(\\alpha+1)/(4\\alpha+3))\\) and energy \\(2(\\alpha+1)^2/(4\\alpha+3)\\).`;
+    noteZh = `当 \\(\\alpha > \\varphi = (1+\\sqrt{5})/2\\) 时，全局极值坍缩为大圆三点路径 \\(P_3\\)，精确权重 \\(((\\alpha+1)/(4\\alpha+3),\\,(2\\alpha+1)/(4\\alpha+3),\\,(\\alpha+1)/(4\\alpha+3))\\)，精确能量 \\(2(\\alpha+1)^2/(4\\alpha+3)\\)。`;
   }
   document.getElementById('s2ROPhase').textContent = phase;
   const tag = document.getElementById('s2PhaseTag');
   tag.textContent = phase; tag.className = `tag ${tagCls}`;
   document.getElementById('s2ROStruct').textContent = struct;
-  document.getElementById('s2Note').textContent = currentLang === 'zh' ? noteZh : noteEn;
+  setMathNote(document.getElementById('s2Note'), noteKey, currentLang === 'zh' ? noteZh : noteEn);
   if (!skipScene) drawS2Scene(document.getElementById('s2Canvas'), a, s2Yaw, s2Pitch, { compact: false, capDeg, hoverIdx: s2HoverIdx, morph: s2Morph });
   drawS2Plot(document.getElementById('s2Plot'), a);
 }
@@ -2238,13 +2420,17 @@ document.querySelectorAll('#s2Presets .preset-btn').forEach(btn => {
 // ============================================================================
 // 2. PLATE II — CIRCLE S^1 CASCADE, EVEN UNIFICATION & RIGIDITY SHATTERING
 // ============================================================================
+function subNum(n) {
+  const map = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉' };
+  return String(n).replace(/[0-9]/g, d => map[d]);
+}
 function solveCycleCm(m, alpha) {
   const aStar = 1 / (2 * Math.cos((2 * Math.PI) / m));
-  if (alpha <= aStar + 1e-12) return { suppName: `C_${m}`, size: m, energy: 1 + (2*alpha - 1)/m, weights: Array(m).fill(1/m) };
+  if (alpha <= aStar + 1e-12) return { suppName: `C${subNum(m)}`, size: m, energy: 1 + (2*alpha - 1)/m, weights: Array(m).fill(1/m) };
   if (alpha > PHI) {
     const w0 = (alpha + 1) / (4*alpha + 3), w1 = (2*alpha + 1) / (4*alpha + 3);
     const w = Array(m).fill(0); w[0] = w0; w[1] = w1; w[2] = w0;
-    return { suppName: 'P_3', size: 3, energy: (2*(alpha+1)*(alpha+1))/(4*alpha+3), weights: w };
+    return { suppName: 'P₃', size: 3, energy: (2*(alpha+1)*(alpha+1))/(4*alpha+3), weights: w };
   }
   let r = 4;
   for (let cand = m - 2; cand >= 4; cand--) {
@@ -2259,7 +2445,7 @@ function solveCycleCm(m, alpha) {
   }
   const w = Array(m).fill(0);
   for (let j = 0; j < r; j++) w[j] = u[j] / S;
-  return { suppName: `P_${r}`, size: r, energy: 1 - 1 / S, weights: w };
+  return { suppName: `P${subNum(r)}`, size: r, energy: 1 - 1 / S, weights: w };
 }
 
 function solveEvenG2k(m, alpha) {
@@ -2316,7 +2502,7 @@ function populateCM() {
   const mode = document.getElementById('cMode').value;
   const sel = document.getElementById('cM');
   const vals = mode === 'odd' ? [5, 7, 9, 11, 13] : [6, 8, 10, 12, 14];
-  sel.innerHTML = vals.map(v => `<option value="${v}" ${v === (mode === 'odd' ? 9 : 10) ? 'selected' : ''}>m = ${v}</option>`).join('');
+  sel.innerHTML = vals.map(v => `<option value="${v}" ${v === (mode === 'odd' ? 9 : 10) ? 'selected' : ''}>${v}</option>`).join('');
   if (mode === 'even') cShatter = false;
   const shBtn = document.getElementById('cShatterBtn');
   shBtn.classList.toggle('ctrl-active', mode === 'odd');
@@ -2328,20 +2514,21 @@ function populateCM() {
 function buildCirclePresets() {
   const mode = document.getElementById('cMode').value;
   const m = parseInt(document.getElementById('cM').value, 10);
+  const zh = currentLang === 'zh';
   const items = [];
   if (mode === 'odd') {
     const aS = 1 / (2 * Math.cos((2 * Math.PI) / m));
-    items.push([1/m, `α = 1/${m} (perturbed switch)`]);
-    items.push([aS, `α*(${m}) ≈ ${aS.toFixed(4)} (skip P_${m-1})`]);
-    if (m >= 7) items.push([1.0, 'α = 1 (P₅ → P₄, ΔV′=1/36)']);
-    items.push([PHI, 'α = φ (P₄ → P₃)']);
-    items.push([1.9, 'α = 1.90 (terminal P₃)']);
+    items.push([1/m, zh ? `\\(\\alpha = 1/${m}\\)（扰动切换）` : `\\(\\alpha = 1/${m}\\) (perturbed switch)`]);
+    items.push([aS, zh ? `\\(\\alpha_*(${m}) \\approx ${aS.toFixed(4)}\\)（跳过 \\(P_{${m-1}}\\)）` : `\\(\\alpha_*(${m}) \\approx ${aS.toFixed(4)}\\) (skip \\(P_{${m-1}}\\))`]);
+    if (m >= 7) items.push([1.0, `\\(\\alpha = 1\\) (\\(P_5 \\to P_4,\\ \\Delta V' = 1/36\\))`]);
+    items.push([PHI, `\\(\\alpha = \\varphi\\) (\\(P_4 \\to P_3\\))`]);
+    items.push([1.9, zh ? `\\(\\alpha = 1.90\\)（终局 \\(P_3\\)）` : `\\(\\alpha = 1.90\\) (terminal \\(P_3\\))`]);
   } else {
     const k = m / 2;
-    items.push([0.4, 'α = 0.40 (uniform)']);
-    if (k >= 5) items.push([1/PHI + 0.05, 'α ≈ 0.67 (doubled P₃)']);
-    items.push([1.0, k >= 5 ? 'α = 1 (jump 1/16 → C₄)' : `α = 1 (jump 1/${k===3?6:8})`]);
-    items.push([1.5, 'α = 1.50 (plateau)']);
+    items.push([0.4, zh ? `\\(\\alpha = 0.40\\)（均匀）` : `\\(\\alpha = 0.40\\) (uniform)`]);
+    if (k >= 5) items.push([1/PHI + 0.05, zh ? `\\(\\alpha \\approx 0.67\\)（双份 \\(P_3\\)）` : `\\(\\alpha \\approx 0.67\\) (doubled \\(P_3\\))`]);
+    items.push([1.0, k >= 5 ? (zh ? `\\(\\alpha = 1\\)（跳变 \\(1/16 \\to C_4\\)）` : `\\(\\alpha = 1\\) (jump \\(1/16 \\to C_4\\))`) : (zh ? `\\(\\alpha = 1\\)（跳变 \\(1/${k===3?6:8}\\)）` : `\\(\\alpha = 1\\) (jump \\(1/${k===3?6:8}\\))`)]);
+    items.push([1.5, zh ? `\\(\\alpha = 1.50\\)（平台区）` : `\\(\\alpha = 1.50\\) (plateau)`]);
   }
   const box = document.getElementById('cPresets');
   box.innerHTML = items.map(([a, lbl]) => `<button class="preset-btn" data-a="${a.toFixed(4)}" type="button">${lbl}</button>`).join('');
@@ -2351,6 +2538,7 @@ function buildCirclePresets() {
       startAlphaGlide('cAlpha', parseFloat(btn.dataset.a), updateCircle, 0.46);
     });
   });
+  renderAllKatex(box);
 }
 
 document.getElementById('cMode').addEventListener('change', () => { populateCM(); updateCircle(); });
@@ -2384,7 +2572,7 @@ function drawCircleRing() {
   if (!fit1) return;
   const { ctx, W, H } = fit1;
   ctx.clearRect(0, 0, W, H);
-  const cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.36;
+  const cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.34;
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
   ctx.strokeStyle = PAL.faint; ctx.lineWidth = 1.6; ctx.stroke();
 
@@ -2416,14 +2604,17 @@ function drawCircleRing() {
       ctx.fillStyle = isHov ? PAL.gold : lerpHex('#dfd7e3', PAL.crimson, Math.min(1, w * m * 1.25));
       ctx.fill();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke();
-      const lx = cx + (R + 22) * Math.cos(pt.ang), ly = cy + (R + 22) * Math.sin(pt.ang);
-      ctx.font = act || isHov ? '600 10.5px JetBrains Mono, monospace' : '400 10px JetBrains Mono, monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const cs = Math.cos(pt.ang), sn = Math.sin(pt.ang);
+      const lDist = R + (act ? Math.max(20, rad + 10) : 16);
+      const lx = cx + lDist * cs, ly = cy + lDist * sn;
+      ctx.font = act || isHov ? '600 10.5px Inter, sans-serif' : '400 10px Inter, sans-serif';
+      ctx.textAlign = cs > 0.28 ? 'left' : (cs < -0.28 ? 'right' : 'center');
+      ctx.textBaseline = 'middle';
       ctx.fillStyle = isHov ? PAL.plum : (act ? PAL.ink : '#8f8594');
       ctx.fillText(act ? `${i} (${(w*100).toFixed(0)}%)` : `${i}`, lx, ly);
     });
     if (cHoverV >= 0 && cHoverV < rawW.length && shT < 0.5) {
-      ctx.font = '500 11px JetBrains Mono, monospace';
+      ctx.font = '500 11px Inter, sans-serif';
       haloText(ctx, `bin ${cHoverV}: w = ${rawW[cHoverV].toFixed(4)}`, 8, 16, PAL.plum, 'left');
     }
     ctx.restore();
@@ -2453,7 +2644,7 @@ function drawCircleRing() {
         ctx.lineCap = 'butt';
         ctx.stroke();
       });
-      ctx.font = '600 12px JetBrains Mono, monospace';
+      ctx.font = '600 12px Inter, sans-serif';
       haloText(ctx, '1/2 Lebesgue arc', cx, cy - R - 18, PAL.verdigris, 'center');
       haloText(ctx, '1/2 antipodal arc', cx, cy + R + 22, PAL.verdigris, 'center');
       ctx.font = '500 11.5px Inter, sans-serif';
@@ -2477,7 +2668,7 @@ function drawCircleRing() {
         ctx.fillStyle = nPts === m ? PAL.gold : PAL.verdigris; ctx.fill();
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke();
       });
-      ctx.font = '600 12px JetBrains Mono, monospace';
+      ctx.font = '600 12px Inter, sans-serif';
       haloText(ctx, nPts === m ? `Regular ${m}-gon (0 t-edges)` : `Regular ${m-1}-gon (antipodal matching)`, cx, cy, PAL.ink, 'center');
     }
     ctx.restore();
@@ -2579,34 +2770,45 @@ function updateCircle(skipRing = false) {
     if (!shattered) {
       ctx.beginPath(); ctx.arc(xOf(alpha), yS(sol.size), 4.4, 0, Math.PI * 2); ctx.fillStyle = PAL.verdigris; ctx.fill();
     }
-    ctx.font = '600 11px Inter, sans-serif';
-    haloText(ctx, shattered ? 'Perturbed 2t+s > 1' : 'V_m(α)', padL + 8, padT + 14, shattered ? PAL.verdigris : PAL.plum, 'left');
-    haloText(ctx, shattered ? 'Rigid 2t+s = 1' : '|supp(w*)|', padL + 135, padT + 14, shattered ? PAL.light : PAL.verdigris, 'left');
+    if (shattered) {
+      ctx.font = '600 11px Inter, sans-serif';
+      haloText(ctx, 'Perturbed 2t+s > 1', padL + 8, padT + 14, PAL.verdigris, 'left');
+      haloText(ctx, 'Rigid 2t+s = 1', padL + 135, padT + 14, PAL.light, 'left');
+    } else {
+      haloSub(ctx, 'V', 'm', '(α)', padL + 8, padT + 14, PAL.plum, 'left', 11, '600');
+      ctx.font = '600 11px Inter, sans-serif';
+      haloText(ctx, '|supp(w*)|', W - padR - 6, padT + 14, PAL.verdigris, 'right');
+    }
   }
 
   const dispE = shattered ? (alpha >= 1 ? (1+alpha)/2 : Math.max(1 - 1/m, 1 - (1-alpha)/(m-1))) : sol.energy;
   const tag = document.getElementById('cPhaseTag');
-  tag.textContent = shattered ? '2t+s > 1 · shattered' : 'Lean 4 · 0 sorry';
+  tag.textContent = shattered ? (currentLang === 'zh' ? '2t+s > 1 · 刚性粉碎' : '2t+s > 1 · shattered') : 'Lean 4 · 0 sorry';
   tag.className = `tag ${shattered ? 'tag-warn' : 'tag-lean'}`;
   document.getElementById('cROSupp').textContent = shattered
     ? (alpha >= 1 ? '2-arc Lebesgue / dipole' : (alpha < 1/m ? `Regular ${m}-gon` : `Regular ${m-1}-gon`))
     : `${sol.suppName} (${sol.size})`;
   document.getElementById('cROEnergy').textContent = dispE.toFixed(6);
   document.getElementById('cROSSB').textContent = shattered ? `1/${m} = ${(1/m).toFixed(4)}` : aFirst.toFixed(5);
-  document.getElementById('cROLock').textContent = shattered
-    ? (alpha >= 1 ? (currentLang === 'zh' ? '原子刚性丧失（连续双弧）' : 'Lost (atomless 2-arc)') : (currentLang === 'zh' ? '在 α=1/m 处切换' : 'Switches at α = 1/m'))
-    : (currentLang === 'zh' ? '唯一旋转格点 ∃!ρ' : 'Unique offset ∃!ρ');
-  document.getElementById('cNote').textContent = shattered
+  const lockEl = document.getElementById('cROLock');
+  const lockKey = `clk_${shattered}_${alpha >= 1}_${currentLang}`;
+  const lockHtml = shattered
+    ? (alpha >= 1 ? (currentLang === 'zh' ? '原子刚性丧失（连续双弧）' : 'Lost (atomless 2-arc)') : (currentLang === 'zh' ? '在 \\(\\alpha = 1/m\\) 处切换' : 'Switches at \\(\\alpha = 1/m\\)'))
+    : (currentLang === 'zh' ? '唯一旋转格点 \\(\\exists!\\,\\rho\\)' : 'Unique offset \\(\\exists!\\,\\rho\\)');
+  setMathNote(lockEl, lockKey, lockHtml);
+  const cKey = `${mode}_${m}_${shattered}_${currentLang}`;
+  const cHtml = shattered
     ? (currentLang === 'zh'
-      ? `扰动圆周（2t + s > 1，命题 2.4 与 2.6）：α ≥ 1 时 (t,t,s)-三元组被禁，刚性彻底崩解为无原子双弧测度并发生能量断崖跌落（α ≥ φ 时跌落 > 1/8）；0 < α < 1 时在 α = 1/${m} 处由正 ${m} 边形切至正 ${m-1} 边形。`
-      : `Perturbed odd circle (2t + s > 1, Props. 2.4 & 2.6): for α ≥ 1, forbidden (t,t,s)-triples shatter rigidity into atomless two-arc Lebesgue maximizers with a discontinuous cliff > 1/8 for α ≥ φ; for 0 < α < 1, optima switch sharply at α = 1/${m} between regular ${m}-gon and ${m-1}-gon.`)
+      ? `扰动圆周（\\(2t + s > 1\\)，命题 2.4 与 2.6）：\\(\\alpha \\ge 1\\) 时 \\((t,t,s)\\)-三元组被禁，刚性彻底崩解为无原子双弧测度并发生能量断崖跌落（\\(\\alpha \\ge \\varphi\\) 时跌落 \\(> \\tfrac{1}{8}\\)）；\\(0 < \\alpha < 1\\) 时在 \\(\\alpha = \\tfrac{1}{${m}}\\) 处由正 ${m} 边形切至正 ${m-1} 边形。`
+      : `Perturbed odd circle (\\(2t + s > 1\\), Props. 2.4 & 2.6): for \\(\\alpha \\ge 1\\), forbidden \\((t,t,s)\\)-triples shatter rigidity into atomless two-arc Lebesgue maximizers with a discontinuous cliff \\(> \\tfrac{1}{8}\\) for \\(\\alpha \\ge \\varphi\\); for \\(0 < \\alpha < 1\\), optima switch sharply at \\(\\alpha = \\tfrac{1}{${m}}\\) between regular ${m}-gon and ${m-1}-gon.`)
     : (mode === 'odd'
       ? (currentLang === 'zh'
-        ? `奇数 m = ${m}：三边本质端点链在全体 α > 0 锁定唯一旋转格点。跨过 α*(${m}) = ${aFirst.toFixed(4)} 时支撑直接由 ${m} 跌至 ${m-2}（跳过 P_${m-1}），经切比雪夫阈值步进至 α > φ 时的终局 P₃。`
-        : `Odd m = ${m}: three-edge rigidity locks every Borel maximizer to a unique rotated lattice for all α > 0. Crossing α*(${m}) = ${aFirst.toFixed(4)} skips P_${m-1} directly from ${m} to ${m-2}, descending to universal P₃ for α > φ.`)
+        ? `奇数 \\(m = ${m}\\)：三边本质端点链在全体 \\(\\alpha > 0\\) 锁定唯一旋转格点。跨过 \\(\\alpha_*(${m}) = ${aFirst.toFixed(4)}\\) 时支撑直接由 ${m} 跌至 ${m-2}（跳过 \\(P_{${m-1}}\\)），经切比雪夫阈值步进至 \\(\\alpha > \\varphi\\) 时的终局 \\(P_3\\)。`
+        : `Odd \\(m = ${m}\\): three-edge rigidity locks every Borel maximizer to a unique rotated lattice for all \\(\\alpha > 0\\). Crossing \\(\\alpha_*(${m}) = ${aFirst.toFixed(4)}\\) skips \\(P_{${m-1}}\\) directly from ${m} to ${m-2}, descending to universal \\(P_3\\) for \\(\\alpha > \\varphi\\).`)
       : (currentLang === 'zh'
-        ? `偶数 m = ${m}（k = ${m/2}）：折叠 t-图为 3-正则循环图（奇 k 为棱柱 C_k□K₂，偶 k 为莫比乌斯梯 M_{2k}）。0 < α < 1 经对径分解约化至 C_${m/2}(α/(1−α))；α = 1 处（k ≥ 5 恒定斜率跳变 1/16）进入均匀 4-环。`
-        : `Even m = ${m} (k = ${m/2}): folded graph is the cubic circulant (prism C_k□K₂ for odd k, Möbius ladder M_{2k} for even k). Antipodal decomposition reduces 0 < α < 1 to C_${m/2} at β = α/(1−α), transitioning at α = 1 (universal jump 1/16 for k ≥ 5) to uniform 4-cycles.`));
+        ? `偶数 \\(m = ${m}\\)（\\(k = ${m/2}\\)）：折叠 \\(t\\)-图为 3-正则循环图（奇 \\(k\\) 为棱柱 \\(C_k \\square K_2\\)，偶 \\(k\\) 为莫比乌斯梯 \\(M_{2k}\\)）。\\(0 < \\alpha < 1\\) 经对径分解约化至 \\(C_{${m/2}}\\!\\bigl(\\tfrac{\\alpha}{1-\\alpha}\\bigr)\\)；\\(\\alpha = 1\\) 处（\\(k \\ge 5\\) 恒定斜率跳变 \\(\\tfrac{1}{16}\\)）进入均匀 4-环。`
+        : `Even \\(m = ${m}\\) (\\(k = ${m/2}\\)): folded graph is the cubic circulant (prism \\(C_k \\square K_2\\) for odd \\(k\\), Möbius ladder \\(M_{2k}\\) for even \\(k\\)). Antipodal decomposition reduces \\(0 < \\alpha < 1\\) to \\(C_{${m/2}}\\) at \\(\\beta = \\tfrac{\\alpha}{1-\\alpha}\\), transitioning at \\(\\alpha = 1\\) (universal jump \\(\\tfrac{1}{16}\\) for \\(k \\ge 5\\)) to uniform 4-cycles.`));
+  setMathNote(document.getElementById('cNote'), cKey, cHtml);
 }
 
 // ============================================================================
@@ -2749,7 +2951,7 @@ function drawIntervalBars() {
   ctx.fillStyle = R > 0 ? 'rgba(168,114,33,0.08)' : 'rgba(168,114,33,0.03)';
   ctx.fillRect(gapX, padT, gapW, ph);
   ctx.fillStyle = R > 0 ? PAL.gold : PAL.light;
-  ctx.font = '500 10.5px JetBrains Mono, monospace';
+  ctx.font = '500 10.5px Inter, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(R > 0 ? `gap (R=${R})` : 'gap (1−t, t)', gapX + gapW/2, padT + 12);
 
@@ -2780,9 +2982,8 @@ function drawIntervalBars() {
     rightCenters.push({ x: xR + bw/2, y: yR, act: qDisp[i] > 1e-5 });
 
     if (N <= 8 || i === 0 || i === N || i === Math.floor(N/2)) {
-      ctx.fillStyle = PAL.light; ctx.font = '400 10px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-      ctx.fillText(`p${i}`, xL + bw/2, padT + ph + 14);
-      ctx.fillText(`q${i}`, xR + bw/2, padT + ph + 14);
+      haloSub(ctx, 'p', `${i}`, '', xL + bw/2, padT + ph + 14, PAL.light, 'center', 10, '500');
+      haloSub(ctx, 'q', `${i}`, '', xR + bw/2, padT + ph + 14, PAL.light, 'center', 10, '500');
     }
   }
 
@@ -2817,8 +3018,7 @@ function drawIntervalBars() {
       }
       ctx.restore();
       const wVal = side === 'L' ? pDisp[idx] : qDisp[idx];
-      ctx.font = '500 10.5px JetBrains Mono, monospace';
-      haloText(ctx, `${side === 'L' ? 'p' : 'q'}_${idx} = ${wVal.toFixed(4)} · coupled to 0…${N - idx}`, padL, padT - 12, PAL.plum, 'left');
+      haloSub(ctx, side === 'L' ? 'p' : 'q', `${idx}`, ` = ${wVal.toFixed(4)} · coupled to 0…${N - idx}`, padL, padT - 12, PAL.plum, 'left', 10.5, '500');
     }
   } else {
     ctx.font = '500 11px Inter, sans-serif';
@@ -2878,17 +3078,20 @@ function updateInterval(skipBars = false) {
       [[0, '0'], [midY, midY.toFixed(2)], [hiY, hiY.toFixed(2)]], yA,
       [[0.5, '0.5'], [1.0, '1.0'], [1.5, '1.5'], [2.0, '2.0']], xOf);
 
-    const drawWL = (val, lbl, col) => {
+    const drawWL = (val, sub, col, showLbl = true) => {
       if (val < aMin || val > aMax) return;
       ctx.save();
       ctx.setLineDash([4, 3]); ctx.strokeStyle = col; ctx.lineWidth = 1.1;
       ctx.beginPath(); ctx.moveTo(xOf(val), padT); ctx.lineTo(xOf(val), padT + ph); ctx.stroke();
-      ctx.fillStyle = col; ctx.font = '500 10px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-      ctx.fillText(lbl, xOf(val), padT - 6);
+      if (showLbl) haloSub(ctx, 'β', `${sub}`, '', xOf(val), padT - 6, col, 'center', 10, '600');
       ctx.restore();
     };
-    drawWL(sol.betaLow, `β${N+1}`, PAL.gold);
-    for (let L = 1; L <= Math.min(4, N); L++) drawWL(2 * Math.cos((L * Math.PI) / (2 * L + 1)), `β${L}`, '#b5a6bc');
+    const xLow = xOf(sol.betaLow);
+    drawWL(sol.betaLow, N + 1, PAL.gold, true);
+    for (let L = 1; L <= Math.min(4, N); L++) {
+      const bL = 2 * Math.cos((L * Math.PI) / (2 * L + 1));
+      drawWL(bL, L, '#b5a6bc', Math.abs(xOf(bL) - xLow) >= 22);
+    }
 
     ctx.beginPath();
     curve.forEach((pt, i) => i === 0 ? ctx.moveTo(xOf(pt.a), yA(pt.asym)) : ctx.lineTo(xOf(pt.a), yA(pt.asym)));
@@ -2900,8 +3103,7 @@ function updateInterval(skipBars = false) {
     ctx.beginPath(); ctx.moveTo(xOf(alpha), padT); ctx.lineTo(xOf(alpha), padT + ph); ctx.stroke();
     ctx.beginPath(); ctx.arc(xOf(alpha), yA(asym), 4.6, 0, Math.PI * 2); ctx.fillStyle = PAL.plum; ctx.fill();
 
-    ctx.font = '600 11px Inter, sans-serif';
-    haloText(ctx, '‖p − q‖₁ (re-entrant bubbles)', padL + 8, padT + 14, PAL.crimson, 'left');
+    haloSub(ctx, '‖p − q‖', '1', ' (re-entrant bubbles)', W - padR - 8, padT + 14, PAL.crimson, 'right', 11, '600');
   }
 
   const tag = document.getElementById('iSymTag');
@@ -2913,13 +3115,15 @@ function updateInterval(skipBars = false) {
   document.getElementById('iROEnergy').textContent = R > 0 ? `${borelM.toFixed(6)} (+${(borelM - sol.val).toFixed(4)})` : sol.val.toFixed(6);
   document.getElementById('iROAsym').textContent = asym.toFixed(5);
   document.getElementById('iROBeta').textContent = sol.betaLow.toFixed(5);
-  document.getElementById('iNote').textContent = inLowGap
+  const iKey = `int_${N}_${inLowGap ? 'low_' + R : 'hi'}_${currentLang}`;
+  const iHtml = inLowGap
     ? (currentLang === 'zh'
-      ? `低权区域 0 < α < β_${N+1} = ${sol.betaLow.toFixed(4)}（定理 4.7）：精确 Borel 极值为 M = 1 − (1−V)/(1 + R(1−V)) = ${borelM.toFixed(6)}（边界图 V = ${sol.val.toFixed(6)}）。R = 0 时中隙质量为零；R = ${R} 时中隙严格提升能量。`
-      : `Sub-waterline regime 0 < α < β_${N+1} = ${sol.betaLow.toFixed(4)} (Theorem 4.7): exact Borel maximum M = 1 − (1−V)/(1 + R(1−V)) = ${borelM.toFixed(6)} (boundary V = ${sol.val.toFixed(6)}). Middle-gap mass vanishes iff R = 0.`)
+      ? `低权区域 \\(0 < \\alpha < \\beta_{${N+1}} = ${sol.betaLow.toFixed(4)}\\)（定理 4.7）：精确 Borel 极值为 \\(M = 1 - \\tfrac{1-V}{1 + R(1-V)}\\)（其中 \\(V = \\max Q_{${N}}\\)）。\\(R = 0\\) 时中隙质量恒为零；当前 \\(R = ${R}\\) 时中隙严格提升最优能量。`
+      : `Sub-waterline regime \\(0 < \\alpha < \\beta_{${N+1}} = ${sol.betaLow.toFixed(4)}\\) (Theorem 4.7): exact Borel maximum \\(M = 1 - \\tfrac{1-V}{1 + R(1-V)}\\) where \\(V = \\max Q_{${N}}\\). Middle-gap mass vanishes iff \\(R = 0\\) (currently \\(R = ${R}\\)).`)
     : (currentLang === 'zh'
-      ? `区间 [0,1]（N = ${N}，定理 4.8 与推论 4.9）：当 N − n 为奇且 N − n > cot²(π/(4n+2)) 时，能带 (β_{n+1}, β_n) 内涌现重入非对称泡（偶数 N ≥ 6 始于 n = 1，奇数 N ≥ 13 始于 n = 2），跨越内边界 β_n 零跳变连续重入。`
-      : `Interval [0,1] (N = ${N}, Thm. 4.8 & Cor. 4.9): a re-entrant asymmetric bubble emerges in (β_{n+1}, β_n) whenever N − n is odd and exceeds cot²(π/(4n+2)), re-entering continuously with zero derivative jump across every internal boundary β_n.`);
+      ? `区间 \\([0,1]\\)（\\(N = ${N}\\)，定理 4.8 与推论 4.9）：当 \\(N - n\\) 为奇且 \\(N - n > \\cot^2\\!\\bigl(\\tfrac{\\pi}{4n+2}\\bigr)\\) 时，能带 \\((\\beta_{n+1}, \\beta_n)\\) 内涌现重入非对称泡（偶数 \\(N \\ge 6\\) 始于 \\(n = 1\\)，奇数 \\(N \\ge 13\\) 始于 \\(n = 2\\)），跨越内边界 \\(\\beta_n\\) 零跳变连续重入。`
+      : `Interval \\([0,1]\\) (\\(N = ${N}\\), Thm. 4.8 & Cor. 4.9): a re-entrant asymmetric bubble emerges in \\((\\beta_{n+1}, \\beta_n)\\) whenever \\(N - n\\) is odd and exceeds \\(\\cot^2\\!\\bigl(\\tfrac{\\pi}{4n+2}\\bigr)\\), re-entering continuously with zero derivative jump across every internal boundary \\(\\beta_n\\).`);
+  setMathNote(document.getElementById('iNote'), iKey, iHtml);
 }
 
 // ============================================================================
@@ -2963,7 +3167,7 @@ function syncHControls() {
   const cfg = H_PRESETS[document.getElementById('hPreset').value];
   document.getElementById('hAlpha').value = cfg.defA;
   const bs = getAdmissibleB(cfg.m, cfg.q);
-  document.getElementById('hBSelect').innerHTML = bs.map(b => `<option value="${b}" ${b === bs[bs.length - 1] ? 'selected' : ''}>b = ${b}</option>`).join('');
+  document.getElementById('hBSelect').innerHTML = bs.map(b => `<option value="${b}" ${b === bs[bs.length - 1] ? 'selected' : ''}>${b}</option>`).join('');
   updateCirculant();
 }
 document.getElementById('hPreset').addEventListener('change', syncHControls);
@@ -3082,8 +3286,7 @@ function updateCirculant() {
       }
     });
     const hudRow = rows.find(x => x.b === hHoverB) || selRow;
-    ctx.font = '500 10.5px JetBrains Mono, monospace';
-    haloText(ctx, `b=${hudRow.b} · k=${hudRow.k}, r=${hudRow.r} · S_b=${hudRow.S.toFixed(5)}`, padL + 8, padT + 14, PAL.verdigris, 'left');
+    haloSub(ctx, `b = ${hudRow.b} · k = ${hudRow.k}, r = ${hudRow.r} · S`, 'b', ` = ${hudRow.S.toFixed(5)}`, padL + 8, padT + 14, PAL.verdigris, 'left', 10.5, '500');
   }
 
   // Draw Ring with color-coded +1 (plum) vs +q (verdigris) directed spanning cycle
@@ -3131,11 +3334,10 @@ function updateCirculant() {
       ctx.fillStyle = info ? (info.sz === selRow.k + 1 ? PAL.crimson : PAL.plum) : '#dad2df';
       ctx.fill();
     }
-    ctx.font = '600 14px JetBrains Mono, monospace';
-    haloText(ctx, `H_{${m},${q}}`, cx, cy - 12, PAL.ink, 'center');
+    haloSub(ctx, 'H', `${m},${q}`, '', cx, cy - 12, PAL.ink, 'center', 14, '600');
     ctx.font = '500 11.5px Inter, sans-serif';
     haloText(ctx, `b = ${selRow.b} · |supp| = ${supp.length}`, cx, cy + 8, PAL.muted, 'center');
-    ctx.font = '500 10.5px JetBrains Mono, monospace';
+    ctx.font = '500 10.5px Inter, sans-serif';
     haloText(ctx, '+1 plum · +q verdigris cycle', cx, cy + 26, PAL.verdigris, 'center');
   }
 
@@ -3149,20 +3351,21 @@ function updateCirculant() {
   tb.className = `tag ${optRows.length > 1 ? 'tag-analytic' : 'tag-lean'}`;
   const hNoteMap = {
     '63_9': {
-      en: `Irrational tie at (m, q) = (63, 9) (Theorem 6.10): at α₀ = (4 + 2√7)/3 ≈ 3.0972, block counts b = 6 (partition 3×(2) + 3×(3)) and b = 7 (uniform 7×(1)) tie exactly at S_b ≈ 1.70850, providing an earlier coexistence threshold below α = 7/2.`,
-      zh: `无理平局样本 (m, q) = (63, 9)（定理 6.10）：在精确无理阈值 α₀ = (4 + 2√7)/3 ≈ 3.0972 处，块数 b = 6 与 b = 7 同步取 S_b ≈ 1.70850，展示了早于 α = 7/2 的平局共存现象。`
+      en: `Irrational tie at \\((m, q) = (63, 9)\\) (Theorem 6.10): at \\(\\alpha_0 = \\tfrac{4 + 2\\sqrt{7}}{3} \\approx 3.0972\\), block counts \\(b = 6\\) (partition \\(3\\times(2) + 3\\times(3)\\)) and \\(b = 7\\) (uniform \\(7\\times(1)\\)) tie exactly at \\(S_b \\approx 1.70850\\), providing an earlier coexistence threshold below \\(\\alpha = \\tfrac{7}{2}\\).`,
+      zh: `无理平局样本 \\((m, q) = (63, 9)\\)（定理 6.10）：在精确无理阈值 \\(\\alpha_0 = \\tfrac{4 + 2\\sqrt{7}}{3} \\approx 3.0972\\) 处，块数 \\(b = 6\\) 与 \\(b = 7\\) 同步取 \\(S_b \\approx 1.70850\\)，展示了早于 \\(\\alpha = \\tfrac{7}{2}\\) 的平局共存现象。`
     },
     '14_3': {
-      en: `Coprime obstruction at (m, q, α) = (14, 3, 4) (Proposition 6.9): although gcd(14, 3) = 1, 21 distinct 6-vertex supports achieve F_max = 145/38, obstructing any single fixed contiguous cyclic ordering while every optimal support remains strongly connected via +1 / +3 arcs and locks a unique lattice offset.`,
-      zh: `互素障碍样本 (m, q, α) = (14, 3, 4)（命题 6.9）：尽管 gcd(14, 3) = 1，恰有 21 个 6 顶点最优支撑同取最大值 F_max = 145/38，打破任何单一固定连续环序；每个最优支撑的有向 +1/+3 弧图皆强连通，仍锁定唯一格点偏移。`
+      en: `Coprime obstruction at \\((m, q, \\alpha) = (14, 3, 4)\\) (Proposition 6.9): although \\(\\gcd(14, 3) = 1\\), 21 distinct 6-vertex supports achieve \\(F_{\\max} = \\tfrac{145}{38}\\), obstructing any single fixed contiguous cyclic ordering while every optimal support remains strongly connected via \\(+1 / +3\\) arcs and locks a unique lattice offset.`,
+      zh: `互素障碍样本 \\((m, q, \\alpha) = (14, 3, 4)\\)（命题 6.9）：尽管 \\(\\gcd(14, 3) = 1\\)，恰有 21 个 6 顶点最优支撑同取最大值 \\(F_{\\max} = \\tfrac{145}{38}\\)，打破任何单一固定连续环序；每个最优支撑的有向 \\(+1/+3\\) 弧图皆强连通，仍锁定唯一格点偏移。`
     }
   };
   const customNote = hNoteMap[presetKey];
-  document.getElementById('hNote').textContent = customNote
+  const hHtml = customNote
     ? (currentLang === 'zh' ? customNote.zh : customNote.en)
     : (currentLang === 'zh'
-      ? `定理 6.10：q ≤ 7 且 α > 3 时唯一最优块数为 b = ⌊m/q⌋；q ≥ 8 时可在单点出现任意多重块数共存——于 (72n, 8, 7/2) 处，全部 n + 1 种块数 b = 8n,…,9n 同步取 S_b = 2n 与 F_max = 9/2 − 1/(2n)，且每个最优支撑借由有向 +1/+q 哈密顿环锁定唯一格点偏移。`
-      : `Theorem 6.10: for q ≤ 7 and α > 3, b = ⌊m/q⌋ is uniquely optimal. For q ≥ 8, arbitrarily many block counts coexist simultaneously: at (72n, 8, 7/2), all n + 1 counts b = 8n,…,9n tie at S_b = 2n and F_max = 9/2 − 1/(2n), while each optimal support carries a directed +1/+q spanning cycle locking a unique offset.`);
+      ? `定理 6.10：\\(q \\le 7\\) 且 \\(\\alpha > 3\\) 时唯一最优块数为 \\(b = \\lfloor m/q \\rfloor\\)；\\(q \\ge 8\\) 时可在单点出现任意多重块数共存——于 \\((72n, 8, \\tfrac{7}{2})\\) 处，全部 \\(n + 1\\) 种块数 \\(b = 8n,\\dots,9n\\) 同步取 \\(S_b = 2n\\) 与 \\(F_{\\max} = \\tfrac{9}{2} - \\tfrac{1}{2n}\\)，且每个最优支撑借由有向 \\(+1/+q\\) 哈密顿环锁定唯一格点偏移。`
+      : `Theorem 6.10: for \\(q \\le 7\\) and \\(\\alpha > 3\\), \\(b = \\lfloor m/q \\rfloor\\) is uniquely optimal. For \\(q \\ge 8\\), arbitrarily many block counts coexist simultaneously: at \\((72n, 8, \\tfrac{7}{2})\\), all \\(n + 1\\) counts \\(b = 8n,\\dots,9n\\) tie at \\(S_b = 2n\\) and \\(F_{\\max} = \\tfrac{9}{2} - \\tfrac{1}{2n}\\), while each optimal support carries a directed \\(+1/+q\\) spanning cycle locking a unique offset.`);
+  setMathNote(document.getElementById('hNote'), `h_${presetKey}_${currentLang}`, hHtml);
 }
 
 // ============================================================================
@@ -3171,123 +3374,153 @@ function updateCirculant() {
 const THEOREMS = [
   {
     ref: 'Thm. 2.1 · Cor. 2.3', cat: 'metric', status: 'lean', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='odd'; populateCM(); cShatter=true; document.getElementById('cAlpha').value='1.70'; syncToggleLabels(); updateCircle(); } },
-    en: 'Abstract Two-Relation Collapse', zh: '抽象双关系坍塌定理',
-    formula: '\\( I_{s,t,\\alpha}(\\mu) \\le \\frac{1+\\alpha}{2} \\quad (\\alpha \\ge 1,\\ \\text{no } (t,t,s)\\text{-triples}) \\)',
-    descEn: 'A four-line Cauchy–Schwarz–Tonelli argument via the Friendship-Paradox ratio bounds every Borel probability measure whenever t + s > 1 on [0,1], 2t + s > 1 on S¹, or 2t + s > 2π on Sᵈ.',
-    descZh: '基于友谊悖论比率的四行 Cauchy–Schwarz–Tonelli 证明，在禁止 (t,t,s)-三元组时将全体 Borel 概率测度能量上界锁定为 (1+α)/2。',
+    en: 'Two-Relation Collapse', zh: '抽象双关系坍塌',
+    formula: '\\(\\displaystyle I_{s,t,\\alpha}(\\mu) \\le \\frac{1+\\alpha}{2} \\quad (\\alpha \\ge 1,\\ \\text{no } (t,t,s)\\text{-triples}) \\)',
+    descEn: 'A four-line Cauchy–Schwarz–Tonelli argument via the Friendship-Paradox ratio bounds every Borel probability measure whenever \\(t + s > 1\\) on \\([0,1]\\), \\(2t + s > 1\\) on \\(S^1\\), or \\(2t + s > 2\\pi\\) on \\(S^d\\).',
+    descZh: '基于友谊悖论比率的四行 Cauchy–Schwarz–Tonelli 证明，在禁止 \\((t,t,s)\\)-三元组时将全体 Borel 概率测度能量上界锁定为 \\(\\tfrac{1+\\alpha}{2}\\)。',
     lean: 'two_relation_mantel_friendship', file: 'lean/TheoremataNoctis/T02_MetricCollapse.lean'
   },
   {
     ref: 'Thm. 2.10 · Thm. 2.11', cat: 'sphere', status: 'hybrid', jump: { tab: 'sphere', fn: () => { s2Perturb=false; document.getElementById('s2Alpha').value='1.0000'; syncToggleLabels(); updateSphere(); } },
-    en: 'Spherical Great-Circle Rigidity & Onset', zh: '紧球面高能全 Borel 大圆刚性与精确阈值',
-    formula: '\\( M > 1 \\iff \\alpha > 1/\\rho_* \\implies \\mu \\text{ finite atomic on one great circle} \\)',
-    descEn: 'At the kissing boundary 2t + s = 2π on compact Sᵈ (d ≥ 2), combining the Hilbert-sphere linear relation u + w = (2 cos t)v (Lean 4) with the cell-pooling equality lemma (Lemma 2.8) forces every global Borel maximizer at energy M > 1 onto a single great circle.',
-    descZh: '在紧球面吻合边界 2t + s = 2π 上，结合 Hilbert 球面共面恒等式（Lean 4）与细胞合并等式引理，证明只要 M > 1（等价于 α > 1/ρ_*），每一个全局 Borel 最优测度必落于单一大圆有限离散律。',
+    en: 'Great-Circle Rigidity', zh: '球面大圆刚性',
+    formula: '\\(\\displaystyle M > 1 \\iff \\alpha > \\frac{1}{\\rho_*} \\implies \\mu \\text{ atomic on one great circle} \\)',
+    descEn: 'At the kissing boundary \\(2t + s = 2\\pi\\) on compact \\(S^d\\) (\\(d \\ge 2\\)), combining the Hilbert-sphere linear relation \\(u + w = (2\\cos t)v\\) (Lean 4) with the cell-pooling equality lemma (Lemma 2.8) forces every global Borel maximizer at energy \\(M > 1\\) onto a single great circle.',
+    descZh: '在紧球面吻合边界 \\(2t + s = 2\\pi\\) 上，结合 Hilbert 球面共面恒等式（Lean 4）与细胞合并等式引理，证明只要 \\(M > 1\\)（等价于 \\(\\alpha > 1/\\rho_*\\)），每一个全局 Borel 最优测度必落于单一大圆有限离散律。',
     lean: 'sphere_kissing_high_weight_great_circle_collapse', file: 'lean/TheoremataNoctis/T02_SphereGreatCircle.lean'
   },
   {
     ref: 'Thm. 2.13 · Rem. 2.14', cat: 'sphere', status: 'analytic', jump: { tab: 'sphere', fn: () => { s2Perturb=false; document.getElementById('s2Alpha').value='0.4444'; document.getElementById('s2CapRad').value='18'; syncToggleLabels(); updateSphere(); } },
-    en: 'Complete S<sup>2</sup> (h = 5) Phase Diagram, Mixed Polar Caps &amp; 2nd-Order Transition', zh: 'S<sup>2</sup> (h = 5) 全相图、18° 连续极冠解与二阶相变',
-    formula: '\\( P_4\\sqcup P_4 \\xrightarrow{\\alpha_{\\mathrm{sp}}\\approx 0.2848} C_5\\sqcup K_2 \\xrightarrow{1/2\\ (C^1)} C_5 \\xrightarrow{\\varphi} P_3,\\ M\'\'_-(1/2)=\\tfrac{32}{25} \\)',
-    descEn: 'Via Schütte–van der Waerden (1951) 9-point Tammes bound + orthogonal punctured pentagons: classifies all Borel maximizers across all α > 0, exhibiting mixed atomic equatorial + continuous 18° polar-cap maximizers on (α_sp, 1/2) (238/243 at α = 4/9) and a second-order transition at α = 1/2.',
-    descZh: '借助 Schütte–van der Waerden (1951) 九点 Tammes 界与正交缺顶五边形，完备分类全 α > 0 全体 Borel 最优测度，揭示 (α_sp, 1/2) 上混合赤道原子 + 18° 连续极冠解（α=4/9 达 238/243）及 α=1/2 处二阶相变。',
-    lean: 'Analytic + Suite 10C (exact Q(√5) & 52 forests)', file: 'verify/verify_T02.py'
+    en: '\\(S^2\\) Polar Caps &amp; \\(C^1\\) Phase', zh: '\\(S^2\\) 极冠解与二阶相变',
+    formula: '\\(\\displaystyle P_4\\sqcup P_4 \\xrightarrow{\\alpha_{\\mathrm{sp}}} C_5\\sqcup K_2 \\xrightarrow{\\ 1/2\\ } C_5 \\xrightarrow{\\ \\varphi\\ } P_3,\\quad M\'\'_-(1/2)=\\frac{32}{25} \\)',
+    descEn: 'Via Schütte–van der Waerden (1951) 9-point Tammes bound + orthogonal punctured pentagons: classifies all Borel maximizers across all \\(\\alpha > 0\\), exhibiting mixed atomic equatorial + continuous \\(18^\\circ\\) polar-cap maximizers on \\((\\alpha_{\\mathrm{sp}}, 1/2)\\) (\\(238/243\\) at \\(\\alpha = 4/9\\)) and a second-order transition at \\(\\alpha = 1/2\\).',
+    descZh: '借助 Schütte–van der Waerden (1951) 九点 Tammes 界与正交缺顶五边形，完备分类全 \\(\\alpha > 0\\) 全体 Borel 最优测度，揭示 \\((\\alpha_{\\mathrm{sp}}, 1/2)\\) 上混合赤道原子 + \\(18^\\circ\\) 连续极冠解（\\(\\alpha = 4/9\\) 达 \\(238/243\\)）及 \\(\\alpha = 1/2\\) 处二阶相变。',
+    lean: 'Analytic + Suite 10C (exact ℚ(√5) & 52 forests)', file: 'verify/verify_T02.py'
   },
   {
     ref: 'Thm. 3.2 · Thm. 3.5', cat: 'interval', status: 'lean', jump: { tab: 'interval', fn: () => { document.getElementById('iN').value='1'; document.getElementById('iAlpha').value='1.75'; updateInterval(); } },
-    en: 'Interval [0,1] High-Weight Parity Dichotomy & Metallic Ratios', zh: '区间 [0,1] 高权奇偶分裂与金属比破缺',
-    formula: '\\( \\alpha_c(k) = \\frac{1 + \\sqrt{1 + 4/k}}{2},\\quad \\alpha_c(1) = \\varphi \\)',
-    descEn: 'For α ≥ 1 under 0 < s ≤ 2t − 1, even N = 2r locks reflection symmetry, whereas every odd N = 2k − 1 undergoes a first-order symmetry-breaking transition at the metallic ratio α_c(k), with global uniqueness verified in Lean 4.',
-    descZh: '在 α ≥ 1 下，偶数 N = 2r 保持反射对称，奇数 N = 2k − 1 在金属比 α_c(k) 处发生一阶对称破缺（N = 1 即黄金比 φ），唯一性与全局上界均经 Lean 4 机检。',
+    en: 'Metallic-Ratio Parity Split', zh: '区间金属比奇偶分裂',
+    formula: '\\(\\displaystyle \\alpha_c(k) = \\frac{1 + \\sqrt{1 + 4/k}}{2},\\qquad \\alpha_c(1) = \\varphi \\)',
+    descEn: 'For \\(\\alpha \\ge 1\\) under \\(0 < s \\le 2t - 1\\), even \\(N = 2r\\) locks reflection symmetry, whereas every odd \\(N = 2k - 1\\) undergoes a first-order symmetry-breaking transition at the metallic ratio \\(\\alpha_c(k)\\), with global uniqueness verified in Lean 4.',
+    descZh: '在 \\(\\alpha \\ge 1\\) 下，偶数 \\(N = 2r\\) 保持反射对称，奇数 \\(N = 2k - 1\\) 在金属比 \\(\\alpha_c(k)\\) 处发生一阶对称破缺（\\(N = 1\\) 即黄金比 \\(\\varphi\\)），唯一性与全局上界均经 Lean 4 机检。',
     lean: 'continuous_odd_metallic_ratio_ssb', file: 'lean/TheoremataNoctis/T01_CompleteExt.lean'
   },
   {
     ref: 'Thm. 4.3 · Prop. 4.2(iii)', cat: 'interval', status: 'lean', jump: { tab: 'interval', fn: () => { document.getElementById('iN').value='6'; document.getElementById('iAlpha').value='0.90'; updateInterval(); } },
-    en: 'Unrestricted Prefix-KKT Closure & Skewed r = 29 Counterexample', zh: '区间高带无约束 KKT 闭合与 r = 29 局部陷阱反例',
-    formula: '\\( \\beta_L = 2\\cos\\!\\left(\\tfrac{L\\pi}{2L+1}\\right),\\quad R_p = -\\tfrac{3139}{386005} < 0 \\)',
-    descEn: 'Establishes unrestricted global optimality on [β₃, 1) (even N) and [β₂, 1) (odd N), and proves in Lean 4 that at r = 29, N = 58, α = 4/5 a skewed profile satisfies all simplex KKT inequalities yet is strictly suboptimal.',
-    descZh: '证明偶数 N 在 [β₃, 1) 与奇数 N 在 [β₂, 1) 的全局最优，并在 Lean 4 中形式化 r = 29, N = 58, α = 4/5 处满足全套 KKT 却严格次优的反例。',
+    en: 'Prefix-KKT &amp; \\(r = 29\\) Trap', zh: '前缀 KKT 与 \\(r = 29\\) 反例',
+    formula: '\\(\\displaystyle \\beta_L = 2\\cos\\!\\left(\\frac{L\\pi}{2L+1}\\right),\\qquad R_p = -\\frac{3139}{386005} < 0 \\)',
+    descEn: 'Establishes unrestricted global optimality on \\([\\beta_3, 1)\\) (even \\(N\\)) and \\([\\beta_2, 1)\\) (odd \\(N\\)), and proves in Lean 4 that at \\(r = 29,\\ N = 58,\\ \\alpha = \\tfrac{4}{5}\\) a skewed profile satisfies all simplex KKT inequalities yet is strictly suboptimal.',
+    descZh: '证明偶数 \\(N\\) 在 \\([\\beta_3, 1)\\) 与奇数 \\(N\\) 在 \\([\\beta_2, 1)\\) 的全局最优，并在 Lean 4 中形式化 \\(r = 29,\\ N = 58,\\ \\alpha = \\tfrac{4}{5}\\) 处满足全套 KKT 却严格次优的反例。',
     lean: 'skewed_kkt_counterexample_r29', file: 'lean/TheoremataNoctis/T01_GlobalLowWeight.lean'
   },
   {
     ref: 'Thm. 4.7', cat: 'interval', status: 'analytic', jump: { tab: 'interval', fn: () => { document.getElementById('iN').value='6'; document.getElementById('iAlpha').value='0.14'; iGapR=2; document.querySelectorAll('#iRGroup .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.r==='2')); updateInterval(); } },
-    en: 'Interval Exact Middle-Gap Formula Below β<sub>N+1</sub>', zh: '区间最低水位线下方精确中隙闭合公式',
-    formula: '\\( M = 1 - \\frac{1 - V}{1 + R(1 - V)},\\quad R = \\lfloor 1/s \\rfloor + 1 - 2(N+1) \\)',
-    descEn: 'Completely solves 0 < α < β_{N+1} on [0,1]: optimal energy strictly exceeds V = max Q_N iff (2N+2)s ≤ 1, with zero middle-gap charging whenever R = 0.',
-    descZh: '闭合 0 < α < β_{N+1} 区域：最优值严格超过边界图值 V 当且仅当 (2N+2)s ≤ 1，且 R = 0 时任何最优测度绝不在中隙投放质量。',
+    en: 'Exact Middle-Gap Law', zh: '低权精确中隙闭合公式',
+    formula: '\\(\\displaystyle M = 1 - \\frac{1 - V}{1 + R(1 - V)},\\qquad R = \\lfloor 1/s \\rfloor + 1 - 2(N+1) \\)',
+    descEn: 'Completely solves \\(0 < \\alpha < \\beta_{N+1}\\) on \\([0,1]\\): optimal energy strictly exceeds \\(V = \\max Q_N\\) iff \\((2N+2)s \\le 1\\), with zero middle-gap charging whenever \\(R = 0\\).',
+    descZh: '闭合 \\(0 < \\alpha < \\beta_{N+1}\\) 区域：最优值严格超过边界图值 \\(V = \\max Q_N\\) 当且仅当 \\((2N+2)s \\le 1\\)，且 \\(R = 0\\) 时任何最优测度绝不在中隙投放质量。',
     lean: 'Analytic + verify_T01.py Suite 9', file: 'verify/verify_T01.py'
   },
   {
     ref: 'Thm. 4.8 · Cor. 4.9', cat: 'interval', status: 'analytic', jump: { tab: 'interval', fn: () => { document.getElementById('iN').value='13'; document.getElementById('iAlpha').value='0.58'; updateInterval(); } },
-    en: 'Infinite Tower of Re-Entrant Asymmetric Bubbles & Crossing Segments', zh: '切比雪夫能带无穷重入非对称泡塔与交叉闭线段',
-    formula: '\\( N - n \\text{ odd},\\ N - n > \\cot^2\\!\\left(\\tfrac{\\pi}{4n+2}\\right) \\implies \\text{SSB bubble in } (\\beta_{n+1},\\beta_n) \\)',
-    descEn: 'Classifies every band (β_{n+1}, β_n) (1 ≤ n ≤ N) via closed trigonometric prefix KKT, establishing an infinite tower of first-order re-entrant bubbles (even N ≥ 6 at n = 1, odd N ≥ 13 at n = 2, …), continuous zero-jump re-entry across β_n, and exact closed crossing segments.',
-    descZh: '用闭式三角前缀 KKT 完备分类全部能带，揭示当 N − n 为奇且超 cot² 阈值时涌现无穷重入非对称泡塔，内边界 β_n 零跳变连续重入，交叉点最优解为单条闭线段。',
+    en: 'Re-Entrant Bubble Tower', zh: '无穷重入非对称泡塔',
+    formula: '\\(\\displaystyle N - n \\text{ odd},\\quad N - n > \\cot^2\\!\\left(\\frac{\\pi}{4n+2}\\right) \\implies \\text{SSB in } (\\beta_{n+1},\\beta_n) \\)',
+    descEn: 'Classifies every band \\((\\beta_{n+1}, \\beta_n)\\) (\\(1 \\le n \\le N\\)) via closed trigonometric prefix KKT, establishing an infinite tower of first-order re-entrant bubbles (even \\(N \\ge 6\\) at \\(n = 1\\), odd \\(N \\ge 13\\) at \\(n = 2\\), …), continuous zero-jump re-entry across \\(\\beta_n\\), and exact closed crossing segments.',
+    descZh: '用闭式三角前缀 KKT 完备分类全部能带 \\((\\beta_{n+1}, \\beta_n)\\)，揭示当 \\(N - n\\) 为奇且超 \\(\\cot^2\\) 阈值时涌现无穷重入非对称泡塔，内边界 \\(\\beta_n\\) 零跳变连续重入，交叉点最优解为单条闭线段。',
     lean: 'Analytic + verify_T01.py Suite 9', file: 'verify/verify_T01.py'
   },
   {
     ref: 'Thm. 5.2 · Thm. 5.4', cat: 'circle', status: 'lean', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='odd'; populateCM(); cShatter=false; document.getElementById('cAlpha').value='0.72'; syncToggleLabels(); updateCircle(); } },
-    en: 'Star-Polygon Borel Folding &amp; Three-Edge Atomic Rigidity on S<sup>1</sup>', zh: '圆周星形零损折叠与三边全相区原子刚性锁',
-    formula: '\\( \\forall\\alpha > 0,\\ \\exists!\\,\\rho \\in [0,1),\\quad \\mu = \\sum_{\\ell=0}^{m-1} w_\\ell\\,\\delta_{((k\\ell)\\bmod m + \\rho)/m} \\)',
-    descEn: 'For odd m = 2k+1 ≥ 5 at 2t + s = 1, two +k t-edges plus one +1 s-edge close a six-step essential-endpoint chain locking every global Borel maximizer at every α > 0 onto a uniquely rotated regular m-gon lattice.',
-    descZh: '对任意奇数 m ≥ 5 与任意 α > 0，两条 +k 的 t-边配一条 +1 的 s-边闭合六步本质端点不等式链，将全体 Borel 最优测度锁死在唯一旋转的正 m 边形格点上。',
+    en: 'Star-Polygon Rigidity', zh: '圆周星形原子刚性锁',
+    formula: '\\(\\displaystyle \\forall\\alpha > 0,\\ \\exists!\\,\\rho \\in [0,1),\\quad \\mu = \\sum_{\\ell=0}^{m-1} w_\\ell\\,\\delta_{((k\\ell)\\bmod m + \\rho)/m} \\)',
+    descEn: 'For odd \\(m = 2k + 1 \\ge 5\\) at \\(2t + s = 1\\), two \\(+k\\) \\(t\\)-edges plus one \\(+1\\) \\(s\\)-edge close a six-step essential-endpoint chain locking every global Borel maximizer at every \\(\\alpha > 0\\) onto a uniquely rotated regular \\(m\\)-gon lattice.',
+    descZh: '对任意奇数 \\(m = 2k + 1 \\ge 5\\) 与任意 \\(\\alpha > 0\\)，两条 \\(+k\\) 的 \\(t\\)-边配一条 \\(+1\\) 的 \\(s\\)-边闭合六步本质端点不等式链，将全体 Borel 最优测度锁死在唯一旋转的正 \\(m\\) 边形格点上。',
     lean: 'circle_odd_three_cycle_atomic_rigidity_unique', file: 'lean/TheoremataNoctis/T02_CircleBorelRigidity.lean'
   },
   {
-    ref: 'Thm. 1.1 · Thm. 6.4 · Thm. 6.5', cat: 'circle', status: 'lean', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='odd'; populateCM(); cShatter=false; document.getElementById('cAlpha').value='0.66'; syncToggleLabels(); updateCircle(); } },
-    en: 'Chebyshev Path Cascade Skipping P<sub>m−1</sub> & Positive Slope Jumps', zh: '跳过 P<sub>m−1</sub> 的切比雪夫路径级联与正斜率跳变',
-    formula: '\\( C_m \\xrightarrow{\\alpha_*(m)} P_{m-2} \\to \\dots \\to P_4 \\xrightarrow{\\varphi} P_3,\\quad \\alpha_r = (2\\cos\\tfrac{2\\pi}{r+1})^{-1} \\)',
-    descEn: 'At α_*(m) the optimal weights form a regular m-gon; crossing α_*(m) skips P_{m−1} entirely and steps down one vertex at a time to universal P₃ for α > φ, with closed transition segments and strictly positive derivative jumps.',
-    descZh: '在 α_*(m) 处最优权构成正 m 边形，越过即直接跳过 P_{m−1} 并经显式切比雪夫阈值逐点步进至永生 P₃，附闭式共存线段与严格正斜率跳变。',
+    ref: 'Thm. 1.1 · Thm. 6.4–6.5', cat: 'circle', status: 'lean', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='odd'; populateCM(); cShatter=false; document.getElementById('cAlpha').value='0.66'; syncToggleLabels(); updateCircle(); } },
+    en: 'Chebyshev Path Cascade', zh: '跳过 \\(P_{m-1}\\) 切比雪夫级联',
+    formula: '\\(\\displaystyle C_m \\xrightarrow{\\alpha_*(m)} P_{m-2} \\to \\dots \\to P_4 \\xrightarrow{\\ \\varphi\\ } P_3,\\quad \\alpha_r = \\frac{1}{2\\cos\\frac{2\\pi}{r+1}} \\)',
+    descEn: 'At \\(\\alpha_*(m)\\) the optimal weights form a regular \\(m\\)-gon; crossing \\(\\alpha_*(m)\\) skips \\(P_{m-1}\\) entirely and steps down one vertex at a time to universal \\(P_3\\) for \\(\\alpha > \\varphi\\), with closed transition segments and strictly positive derivative jumps.',
+    descZh: '在 \\(\\alpha_*(m)\\) 处最优权构成正 \\(m\\) 边形，越过即直接跳过 \\(P_{m-1}\\) 并经显式切比雪夫阈值逐点步进至永生 \\(P_3\\)，附闭式共存线段与严格正斜率跳变。',
     lean: 'circle_odd_O2_chebyshev_cascade_master', file: 'lean/TheoremataNoctis/T02_ChebyshevCascade.lean'
   },
   {
     ref: 'Thm. 6.7', cat: 'circle', status: 'lean', jump: { tab: 'circle', fn: () => { document.getElementById('cMode').value='even'; populateCM(); document.getElementById('cAlpha').value='1.00'; updateCircle(); } },
-    en: 'Even-m Unification (Prisms & Möbius Ladders) & Universal 1/16 Jump', zh: '偶数族棱柱/莫比乌斯梯统一分类与恒定 1/16 跳变',
-    formula: '\\( F_{G_{2k}}(\\alpha;w) \\le 1 + \\tfrac{1-\\alpha}{2}(F_{C_k}(\\tfrac{\\alpha}{1-\\alpha};p)-1),\\quad \\Delta V\'(1)=\\tfrac{1}{16}\\ (k\\ge 5) \\)',
-    descEn: 'Antipodal sum–difference decomposition reduces 0 < α < 1 to C_k at β = α/(1−α); at α = 1 all k ≥ 5 jump by universal 1/16 into k folded uniform 4-cycles, with four-edge alternating chains locking unique offset ρ for all α > 0.',
-    descZh: '对径和差分解将 0 < α < 1 约化为 C_k(α/(1−α))；α = 1 处对一切 k ≥ 5 以恒定跳变 1/16 转入 k 个均匀 4-环，四边交替链全 α > 0 锁定唯一格点偏移。',
+    en: 'Prisms &amp; Möbius Ladders', zh: '偶数族棱柱与莫比乌斯梯',
+    formula: '\\(\\displaystyle F_{G_{2k}}(\\alpha;w) \\le 1 + \\frac{1-\\alpha}{2}\\bigl(F_{C_k}(\\tfrac{\\alpha}{1-\\alpha};p)-1\\bigr),\\quad \\Delta V\'(1)=\\frac{1}{16} \\)',
+    descEn: 'Antipodal sum–difference decomposition reduces \\(0 < \\alpha < 1\\) to \\(C_k\\) at \\(\\beta = \\tfrac{\\alpha}{1-\\alpha}\\); at \\(\\alpha = 1\\) all \\(k \\ge 5\\) jump by universal \\(\\tfrac{1}{16}\\) into \\(k\\) folded uniform 4-cycles, with four-edge alternating chains locking unique offset \\(\\rho\\) for all \\(\\alpha > 0\\).',
+    descZh: '对径和差分解将 \\(0 < \\alpha < 1\\) 约化为 \\(C_k\\bigl(\\tfrac{\\alpha}{1-\\alpha}\\bigr)\\)；\\(\\alpha = 1\\) 处对一切 \\(k \\ge 5\\) 以恒定跳变 \\(\\tfrac{1}{16}\\) 转入 \\(k\\) 个均匀 4-环，四边交替链全 \\(\\alpha > 0\\) 锁定唯一格点偏移 \\(\\rho\\)。',
     lean: 'circle_even_O2_unification_master', file: 'lean/TheoremataNoctis/T02_EvenCircleUnification.lean'
   },
   {
     ref: 'Prop. 6.9', cat: 'circle', status: 'analytic', jump: { tab: 'circulant', fn: () => { document.getElementById('hPreset').value='14_3'; syncHControls(); } },
-    en: 'Higher-Degree Circulant Locking Criterion & (14,3,4) Obstruction', zh: '高次环状图强连通锁定准则与 (14,3,4) 21 支撑反例',
-    formula: '\\( \\text{Single-offset lock} \\iff D(w) \\text{ strongly connected }\\forall w^*;\\quad F_{\\max}(14,3,4)=\\tfrac{145}{38} \\)',
-    descEn: 'Characterizes single-offset Borel locking across all H_{m,q} via strong connectivity of active +1, +q arcs D(w), and exhibits 21 optimal 6-supports at coprime (14,3,4) obstructing any single fixed contiguous cyclic ordering.',
-    descZh: '用活跃 +1/+q 有向图 D(w) 强连通性精确充要刻画单偏移锁定，并在互素 (14,3,4) 给出 21 个 6 点最优支撑（最大值 145/38）打破任何单一连续环序。',
+    en: 'Circulant Locking Criterion', zh: '高次环状图强连通准则',
+    formula: '\\(\\displaystyle \\text{Single-offset lock} \\iff D(w)\\text{ strongly connected},\\quad F_{\\max}(14,3,4)=\\frac{145}{38} \\)',
+    descEn: 'Characterizes single-offset Borel locking across all \\(H_{m,q}\\) via strong connectivity of active \\(+1, +q\\) arcs \\(D(w)\\), and exhibits 21 optimal 6-supports at coprime \\((14,3,4)\\) obstructing any single fixed contiguous cyclic ordering.',
+    descZh: '用活跃 \\(+1/+q\\) 有向图 \\(D(w)\\) 强连通性精确充要刻画单偏移锁定，并在互素 \\((14,3,4)\\) 给出 21 个 6 点最优支撑（最大值 \\(\\tfrac{145}{38}\\)）打破任何单一连续环序。',
     lean: 'Analytic + Suite 10A (full 2¹⁴ enumeration)', file: 'verify/verify_T02.py'
   },
   {
     ref: 'Thm. 6.10', cat: 'circle', status: 'analytic', jump: { tab: 'circulant', fn: () => { document.getElementById('hPreset').value='72_3'; syncHControls(); } },
-    en: 'General H<sub>m,q</sub> High-Weight (α > 3) Classification & Unbounded Coexistence', zh: '一般环状图 H<sub>m,q</sub> 高权完备分类与 (72n,8,7/2) 无界块数共存',
-    formula: '\\( (72n,8,\\tfrac{7}{2}):\\ b = 8n,\\dots,9n \\text{ all tie with } S_b = 2n,\\ F_{\\max} = \\tfrac{9}{2} - \\tfrac{1}{2n} \\)',
-    descEn: 'Classifies all optimal supports, weights, and universal single-offset locking across every admissible H_{m,q} for α > 3 (unique b = ⌊m/q⌋ for q ≤ 7; arbitrarily many n+1 tied block counts at (72n, 8, 7/2); earlier irrational tie at (63,9)), plus low-weight uniform locking for 0 < α < 1/λ.',
-    descZh: '完备分类全部可容高次环状图在 α > 3 下的最优支撑、权重与普适单偏移锁定（q ≤ 7 唯一取 ⌊m/q⌋；(72n,8,7/2) 实现任意 n + 1 重块数共存；(63,9) 存在更早无理平局）以及 0 < α < 1/λ 低权均匀锁定。',
+    en: 'Unbounded Coexistence', zh: '环状图无界块数共存',
+    formula: '\\(\\displaystyle (72n,8,\\tfrac{7}{2}):\\ b = 8n,\\dots,9n \\text{ tie at } S_b = 2n,\\quad F_{\\max} = \\frac{9}{2} - \\frac{1}{2n} \\)',
+    descEn: 'Classifies all optimal supports, weights, and universal single-offset locking across every admissible \\(H_{m,q}\\) for \\(\\alpha > 3\\) (unique \\(b = \\lfloor m/q \\rfloor\\) for \\(q \\le 7\\); arbitrarily many \\(n+1\\) tied block counts at \\((72n, 8, \\tfrac{7}{2})\\); earlier irrational tie at \\((63,9)\\)), plus low-weight uniform locking for \\(0 < \\alpha < 1/\\lambda\\).',
+    descZh: '完备分类全部可容高次环状图 \\(H_{m,q}\\) 在 \\(\\alpha > 3\\) 下的最优支撑、权重与普适单偏移锁定（\\(q \\le 7\\) 唯一取 \\(\\lfloor m/q \\rfloor\\)；\\((72n,8,\\tfrac{7}{2})\\) 实现任意 \\(n + 1\\) 重块数共存；\\((63,9)\\) 存在更早无理平局）以及 \\(0 < \\alpha < 1/\\lambda\\) 低权均匀锁定。',
     lean: 'Analytic + Suite 10D (m ≤ 13 brute-force, m ≤ 60, n ≤ 25)', file: 'verify/verify_T02.py'
   }
 ];
+
+function theoremGlyphSVG(idx) {
+  // Serene monochrome fine-line geometric emblems in pure Imperial Plum (Pi-Atlas architectural discipline)
+  const s = '#4d1e4f';
+  const svgs = [
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width="1" stroke-opacity=".42"/><polygon points="18,6 28.4,24 7.6,24" stroke="${s}" stroke-width="1" stroke-dasharray="2.4 2" stroke-opacity=".65"/><line x1="18" y1="4.5" x2="18" y2="31.5" stroke="${s}" stroke-width="1.35"/><circle cx="18" cy="4.5" r="2.2" fill="${s}"/><circle cx="18" cy="31.5" r="2.2" fill="${s}"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width="1" stroke-opacity=".4"/><ellipse cx="18" cy="18" rx="13.5" ry="5.2" transform="rotate(-22 18 18)" stroke="${s}" stroke-width="1.25"/><ellipse cx="18" cy="18" rx="13.5" ry="5.2" transform="rotate(38 18 18)" stroke="${s}" stroke-width=".9" stroke-opacity=".42"/><ellipse cx="18" cy="18" rx="5.5" ry="13.5" stroke="${s}" stroke-width=".9" stroke-opacity=".35"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width="1" stroke-opacity=".4"/><ellipse cx="18" cy="6.6" rx="5.4" ry="2.1" stroke="${s}" stroke-width="1.15" fill="rgba(77,30,79,.08)"/><ellipse cx="18" cy="29.4" rx="5.4" ry="2.1" stroke="${s}" stroke-width="1.15" fill="rgba(77,30,79,.08)"/><ellipse cx="18" cy="18" rx="13.4" ry="4.5" stroke="${s}" stroke-width="1.25"/><line x1="18" y1="6.6" x2="18" y2="29.4" stroke="${s}" stroke-width=".9" stroke-dasharray="2 2" stroke-opacity=".6"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width="1" stroke-opacity=".35"/><path d="M8 25 C12 9, 20 9, 28 25" stroke="${s}" stroke-width="1.15" stroke-opacity=".55"/><path d="M8 25 C15 14, 24 14, 28 25" stroke="${s}" stroke-width="1.25"/><line x1="7" y1="25" x2="29" y2="25" stroke="${s}" stroke-width="1" stroke-opacity=".6"/><circle cx="15" cy="13" r="1.8" fill="${s}"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width="1" stroke-opacity=".35"/><path d="M6 22 Q12 9 18 18 T30 14" stroke="${s}" stroke-width="1.2"/><path d="M6 15 Q12 27 18 18 T30 22" stroke="${s}" stroke-width=".95" stroke-opacity=".48"/><circle cx="18" cy="18" r="2" fill="${s}"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width="1" stroke-opacity=".35"/><line x1="9" y1="10" x2="9" y2="26" stroke="${s}" stroke-width="1.4"/><line x1="15" y1="15" x2="15" y2="26" stroke="${s}" stroke-width="1.1" stroke-opacity=".65"/><line x1="18" y1="15" x2="18" y2="26" stroke="${s}" stroke-width="1.1" stroke-opacity=".65"/><line x1="21" y1="15" x2="21" y2="26" stroke="${s}" stroke-width="1.1" stroke-opacity=".65"/><line x1="27" y1="10" x2="27" y2="26" stroke="${s}" stroke-width="1.4"/><line x1="7" y1="26" x2="29" y2="26" stroke="${s}" stroke-width=".95" stroke-opacity=".55"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width="1" stroke-opacity=".35"/><path d="M6 24 Q12 9 18 24 Q24 12 30 24" stroke="${s}" stroke-width="1.25" fill="rgba(77,30,79,.06)"/><path d="M6 24 Q15 15 24 24" stroke="${s}" stroke-width=".9" stroke-opacity=".45"/><line x1="18" y1="7" x2="18" y2="26" stroke="${s}" stroke-width=".85" stroke-dasharray="2 2" stroke-opacity=".5"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width=".95" stroke-opacity=".35"/><polygon points="18,4.5 23.8,30.2 7.4,9.6 31.2,21 4.8,21 28.6,9.6 12.2,30.2" stroke="${s}" stroke-width="1.1" fill="rgba(77,30,79,.04)"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width=".95" stroke-opacity=".35"/><polygon points="18,5 30.4,14 25.6,28.5 10.4,28.5 5.6,14" stroke="${s}" stroke-width="1" stroke-opacity=".5"/><polygon points="18,5 25.6,28.5 5.6,14 30.4,14 10.4,28.5" stroke="${s}" stroke-width="1.15"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><polygon points="18,5 27.2,8.8 31,18 27.2,27.2 18,31 8.8,27.2 5,18 8.8,8.8" stroke="${s}" stroke-width="1.15"/><line x1="18" y1="5" x2="18" y2="31" stroke="${s}" stroke-width=".9" stroke-opacity=".55"/><line x1="5" y1="18" x2="31" y2="18" stroke="${s}" stroke-width=".9" stroke-opacity=".55"/><line x1="8.8" y1="8.8" x2="27.2" y2="27.2" stroke="${s}" stroke-width=".9" stroke-opacity=".55"/><line x1="27.2" y1="8.8" x2="8.8" y2="27.2" stroke="${s}" stroke-width=".9" stroke-opacity=".55"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width=".95" stroke-opacity=".35"/><polygon points="18,4.5 29.7,11.3 29.7,24.7 18,31.5 6.3,24.7 6.3,11.3" stroke="${s}" stroke-width="1.1"/><polygon points="18,4.5 29.7,24.7 6.3,24.7" stroke="${s}" stroke-width="1.05" stroke-opacity=".65"/><polygon points="18,31.5 29.7,11.3 6.3,11.3" stroke="${s}" stroke-width="1.05" stroke-opacity=".4"/></svg>`,
+    `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13.5" stroke="${s}" stroke-width=".95" stroke-opacity=".35"/><circle cx="18" cy="18" r="8.2" stroke="${s}" stroke-width="1" stroke-opacity=".55"/><polyline points="7,24 12,13 24,13 29,24" stroke="${s}" stroke-width="1.25"/><circle cx="12" cy="13" r="1.7" fill="${s}"/><circle cx="16" cy="13" r="1.7" fill="${s}"/><circle cx="20" cy="13" r="1.7" fill="${s}"/><circle cx="24" cy="13" r="1.7" fill="${s}"/></svg>`
+  ];
+  return svgs[idx] || svgs[0];
+}
 
 let activeCat = 'all';
 function renderAtlas() {
   const q = (document.getElementById('atlasSearch').value || '').trim().toLowerCase();
   const tbody = document.getElementById('atlasBody');
-  const filtered = THEOREMS.filter(t => {
+  const filtered = THEOREMS.map((t, origIdx) => ({ ...t, origIdx })).filter(t => {
     if (activeCat !== 'all' && t.cat !== activeCat) return false;
     if (!q) return true;
     return [t.ref, t.en, t.zh, t.formula, t.descEn, t.descZh, t.lean, t.file].join(' ').toLowerCase().includes(q);
   });
   tbody.innerHTML = filtered.map((t, idx) => {
-    const tagCls = t.status === 'lean' ? 'tag-lean' : (t.status === 'hybrid' ? 'tag-hybrid' : 'tag-analytic');
-    const tagTxt = t.status === 'lean'
-      ? (currentLang === 'zh' ? 'Lean 4 机检' : 'Lean 4 · 0 sorry')
+    const meterPct = t.status === 'lean' ? 100 : (t.status === 'hybrid' ? 76 : 58);
+    const meterLbl = t.status === 'lean'
+      ? (currentLang === 'zh' ? 'Lean 4 · 0 sorry' : 'Lean 4 · 0 sorry')
       : (t.status === 'hybrid'
         ? (currentLang === 'zh' ? 'Lean 4 + 解析' : 'Lean 4 + Analytic')
         : (currentLang === 'zh' ? '解析 + Python' : 'Analytic + Python'));
     return `
       <tr class="thm-row" data-idx="${idx}">
-        <td><span class="thm-name">${currentLang === 'zh' ? t.zh : t.en}</span><span class="thm-ref">${t.ref}</span></td>
+        <td>
+          <div class="thm-head-cell">
+            <div class="thm-glyph">${theoremGlyphSVG(t.origIdx)}</div>
+            <div><span class="thm-name">${currentLang === 'zh' ? t.zh : t.en}</span><span class="thm-ref">${t.ref}</span></div>
+          </div>
+        </td>
         <td class="thm-formula">${t.formula}</td>
-        <td><span class="tag ${tagCls}">${tagTxt}</span></td>
+        <td>
+          <div class="thm-meter">
+            <span class="thm-meter-lbl">${meterLbl}</span>
+            <div class="thm-meter-track"><div class="thm-meter-fill" style="width:${meterPct}%"></div></div>
+          </div>
+        </td>
         <td style="text-align:right;"><i class="chev">&#8594;</i></td>
       </tr>
       <tr class="thm-detail-row" id="detail-${idx}">
@@ -3334,21 +3567,22 @@ document.querySelectorAll('#atlasFilters .filter-tab').forEach(btn => {
 });
 
 const LEAN_MODULES = [
-  { name: 'T01_AlgebraCore', lines: 1604, decls: 38, en: 'Even-N lock, odd symmetry identity, golden energy, re-entrant cubic diff.', zh: '偶数 N 锁定、奇数对称恒等式、黄金比能量与重入三次差。' },
-  { name: 'T01_TwoThresholdSSB', lines: 883, decls: 15, en: 'Interval Borel folding to Q_N, atomic realization, sharpness below 1/2.', zh: '区间测度折叠至 Q_N、原子实现与 t < 1/2 尖锐性反例。' },
-  { name: 'T01_CompleteExt', lines: 1696, decls: 18, en: 'Six-variable Q_red6 reduction, metallic-ratio SSB, re-entrant root.', zh: '六变量 Q_red6 归约、金属比相变与重入唯一根。' },
-  { name: 'T01_Closure', lines: 1945, decls: 18, en: 'Odd uniqueness, Q_even6 SOS identities, Chebyshev waterline β_L.', zh: '奇数唯一性、Q_even6 平方和与切比雪夫水位线 β_L。' },
-  { name: 'T01_GlobalLowWeight', lines: 2580, decls: 10, en: 'Unrestricted [β₃,1)/[φ⁻¹,1) prefix-KKT closure & skewed r = 29 counterexample.', zh: '高带无约束前缀 KKT 全局闭合与 r = 29 局部 KKT 反例。' },
-  { name: 'T02_MetricCollapse', lines: 962, decls: 11, en: 'Abstract two-relation Mantel–Friendship bound on metric spaces & perturbed S¹.', zh: '抽象双关系友谊悖论界、任意度量空间坍塌与扰动圆周。' },
-  { name: 'T02_ChebyshevCascade', lines: 3786, decls: 27, en: 'Tridiagonal solve, Fourier/sine diagonalization, skipping P_{m−1}, full C_m cascade.', zh: '三对角闭式解、傅里叶/正弦对角化、跳过 P_{m−1} 与全级联。' },
-  { name: 'T02_CoexistenceAndEven', lines: 1472, decls: 9, en: 'Regular m-gon coexistence polytopes, slope jumps, kK₂, prism K₃□K₂, M₈.', zh: '正 m 边形共存面、斜率跳变、kK₂、三棱柱与莫比乌斯梯 M₈。' },
-  { name: 'T02_CircleBorelRigidity', lines: 2181, decls: 7, en: 'Star-polygon Borel folding, three-edge essential-endpoint chain, unique ∃!ρ.', zh: '星形零损折叠、三边本质端点链与全 α > 0 唯一旋转格点。' },
-  { name: 'T02_SphereGreatCircle', lines: 992, decls: 6, en: 'Hilbert-sphere kissing dependence u+w=(2 cos t)v, finite great-circle collapse.', zh: '球面吻合边界线性相关、非回溯游走共面与有限大圆坍塌。' },
-  { name: 'T02_EvenCircleUnification', lines: 3080, decls: 10, en: 'Antipodal sum–difference identity, C_k reduction, 1/16 jump, 4-edge rigidity lock.', zh: '对径和差分解、C_k 约化、1/16 跳变与四边交替链刚性锁。' },
+  { name: 'T01_AlgebraCore', lines: 1604, decls: 38, en: 'Even-\\(N\\) lock, odd symmetry identity, golden energy, re-entrant cubic diff.', zh: '偶数 \\(N\\) 锁定、奇数对称恒等式、黄金比能量与重入三次差。' },
+  { name: 'T01_TwoThresholdSSB', lines: 883, decls: 15, en: 'Interval Borel folding to \\(Q_N\\), atomic realization, sharpness below \\(1/2\\).', zh: '区间测度折叠至 \\(Q_N\\)、原子实现与 \\(t < 1/2\\) 尖锐性反例。' },
+  { name: 'T01_CompleteExt', lines: 1696, decls: 18, en: 'Six-variable \\(Q_{\\mathrm{red6}}\\) reduction, metallic-ratio SSB, re-entrant root.', zh: '六变量 \\(Q_{\\mathrm{red6}}\\) 归约、金属比相变与重入唯一根。' },
+  { name: 'T01_Closure', lines: 1945, decls: 18, en: 'Odd uniqueness, \\(Q_{\\mathrm{even6}}\\) SOS identities, Chebyshev waterline \\(\\beta_L\\).', zh: '奇数唯一性、\\(Q_{\\mathrm{even6}}\\) 平方和与切比雪夫水位线 \\(\\beta_L\\)。' },
+  { name: 'T01_GlobalLowWeight', lines: 2580, decls: 10, en: 'Unrestricted \\([\\beta_3,1)/[\\varphi^{-1},1)\\) prefix-KKT closure & skewed \\(r = 29\\) counterexample.', zh: '高带无约束 \\([\\beta_3,1)/[\\varphi^{-1},1)\\) 前缀 KKT 全局闭合与 \\(r = 29\\) 局部反例。' },
+  { name: 'T02_MetricCollapse', lines: 962, decls: 11, en: 'Abstract two-relation Mantel–Friendship bound on metric spaces & perturbed \\(S^1\\).', zh: '抽象双关系友谊悖论界、任意度量空间坍塌与扰动圆周 \\(S^1\\)。' },
+  { name: 'T02_ChebyshevCascade', lines: 3786, decls: 27, en: 'Tridiagonal solve, Fourier/sine diagonalization, skipping \\(P_{m-1}\\), full \\(C_m\\) cascade.', zh: '三对角闭式解、傅里叶/正弦对角化、跳过 \\(P_{m-1}\\) 与完整 \\(C_m\\) 级联。' },
+  { name: 'T02_CoexistenceAndEven', lines: 1472, decls: 9, en: 'Regular \\(m\\)-gon coexistence polytopes, slope jumps, \\(kK_2\\), prism \\(K_3\\square K_2\\), \\(M_8\\).', zh: '正 \\(m\\) 边形共存面、斜率跳变、\\(kK_2\\)、三棱柱 \\(K_3\\square K_2\\) 与莫比乌斯梯 \\(M_8\\)。' },
+  { name: 'T02_CircleBorelRigidity', lines: 2181, decls: 7, en: 'Star-polygon Borel folding, three-edge essential-endpoint chain, unique \\(\\exists!\\,\\rho\\).', zh: '星形零损折叠、三边本质端点链与全 \\(\\alpha > 0\\) 唯一旋转格点 \\(\\exists!\\,\\rho\\)。' },
+  { name: 'T02_SphereGreatCircle', lines: 992, decls: 6, en: 'Hilbert-sphere kissing dependence \\(u + w = (2\\cos t)v\\), finite great-circle collapse.', zh: '球面吻合边界线性相关 \\(u + w = (2\\cos t)v\\)、非回溯游走共面与大圆坍塌。' },
+  { name: 'T02_EvenCircleUnification', lines: 3080, decls: 10, en: 'Antipodal sum–difference identity, \\(C_k\\) reduction, \\(1/16\\) jump, 4-edge rigidity lock.', zh: '对径和差分解、\\(C_k\\) 约化、\\(1/16\\) 跳变与四边交替链刚性锁。' },
 ];
 function renderLeanGrid() {
   const maxL = Math.max(...LEAN_MODULES.map(m => m.lines));
-  document.getElementById('leanGrid').innerHTML = LEAN_MODULES.map(m => `
+  const grid = document.getElementById('leanGrid');
+  grid.innerHTML = LEAN_MODULES.map(m => `
     <div class="lean-card">
       <div class="lean-card-top">
         <a class="lean-mod" href="${REPO_BASE}lean/TheoremataNoctis/${m.name}.lean" target="_blank" rel="noopener">${m.name}.lean ↗</a>
@@ -3358,6 +3592,7 @@ function renderLeanGrid() {
       <p class="lean-desc">${currentLang === 'zh' ? m.zh : m.en}</p>
     </div>
   `).join('');
+  renderAllKatex(grid);
 }
 
 // Tabs, Toggle Labels, Copy, Sweep Loop
