@@ -1,4 +1,4 @@
-name: Python & Ledger CI
+name: "Python & Ledger CI"
 
 on:
   push:
@@ -11,24 +11,24 @@ jobs:
   verify-python-and-ledger:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: "Checkout repository"
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.12
+      - name: "Set up Python 3.12"
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Run T01 verification suite (9 suites: rational & numerical)
+      - name: "Run T01 verification suite (9 suites, rational and numerical)"
         run: python -X utf8 verify/verify_T01.py
 
-      - name: Run T02 verification suite (10 suites, 61,578 checks)
+      - name: "Run T02 verification suite (10 suites, 61,578 checks)"
         run: python -X utf8 verify/verify_T02.py
 
-      - name: Verify Lean 4 SHA-256 ledger & zero-sorry hygiene (16 files)
+      - name: "Verify Lean 4 SHA-256 ledger and zero-sorry hygiene (16 files)"
         run: |
           python -X utf8 - <<'PY'
-          import hashlib, pathlib, re, sys
+          import hashlib, pathlib, re
 
           root = pathlib.Path("lean")
           log = (root / "verification_log.txt").read_text(encoding="utf-8")
@@ -71,5 +71,5 @@ jobs:
               hits = banned.findall(clean)
               assert not hits, f"Forbidden token(s) {hits} in {lf}"
 
-          print(f"[PASS] Verified 16/16 Lean SHA-256 digests and 11/11 zero-sorry modules.")
+          print("[PASS] Verified 16/16 Lean SHA-256 digests and 11/11 zero-sorry modules.")
           PY
