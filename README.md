@@ -4,13 +4,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25742794.svg)](https://doi.org/10.5281/zenodo.25742794)
 [![Interactive Atlas](https://img.shields.io/badge/Interactive%20Atlas-Launch%20Web%20App-4d1e4f?style=flat)](https://zijian-zeng567.github.io/two-threshold-distance-energies/)
-[![Verification CI](https://github.com/Zijian-Zeng567/two-threshold-distance-energies/actions/workflows/verify.yml/badge.svg)](https://github.com/Zijian-Zeng567/two-threshold-distance-energies/actions/workflows/verify.yml)
+[![Python & Ledger CI](https://github.com/Zijian-Zeng567/two-threshold-distance-energies/actions/workflows/verify.yml/badge.svg)](https://github.com/Zijian-Zeng567/two-threshold-distance-energies/actions/workflows/verify.yml)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--9977--8049-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-9977-8049)
 [![Lean 4](https://img.shields.io/badge/Lean-4.37.1%20%7C%20169%20Decls%20%7C%200%20sorry-0e7c66)](lean/verification_log.txt)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-526178)](LICENSE)
 
 **Zijian Zeng** · *Independent Researcher*  
-**47-Page Preprint (v3.3.0)** · **11 Lean 4 Modules (21,181 Lines, 0 `sorry`)** · **61,578+ Exact Checks**
+**47-Page Preprint (v3.3.0)** · **11 Lean 4 Modules (21,181 Lines, 0 `sorry`)** · **61,578+ Verified Checks**
 
 [Interactive Phase-Transition Atlas](https://zijian-zeng567.github.io/two-threshold-distance-energies/) · [47-Page PDF (`paper/main.pdf`)](paper/main.pdf) · [CERN Zenodo Archive](https://doi.org/10.5281/zenodo.25742794) · [Lean 4 Axiom Log](lean/verification_log.txt)
 
@@ -76,7 +76,7 @@ over all Borel probability measures $`\mu \in \mathcal{P}(X)`$.
 ```text
 .
 ├── .github/workflows/
-│   └── verify.yml                # GitHub Actions CI running zero-dependency verification suites
+│   └── verify.yml                # GitHub Actions CI: Python suites (rational & numerical) + Lean SHA-256/hygiene ledger
 ├── docs/
 │   └── index.html                # Interactive bilingual phase-transition atlas (GitHub Pages)
 ├── paper/
@@ -171,7 +171,7 @@ The permanent archival release (v3.3.0) is hosted on CERN Zenodo and indexed in 
 
 ## AI Assistance & Verification Disclosure
 
-Large language models were used as drafting, numerical-exploration, and Lean 4 tactic-search assistants during proof engineering, code generation, and presentation of the companion atlas. All mathematical statements, proof structures, literature attributions, and formalization boundaries were audited by the author. Every claim cited as Lean-verified is independently checked by the Lean 4.37.1 kernel (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only; SHA-256 digests in [`lean/verification_log.txt`](lean/verification_log.txt)), and the analytic extensions are backed by standalone zero-dependency exact-arithmetic verification suites run automatically in CI ([`verify/`](verify/)).
+Large language models were used as drafting, numerical-exploration, and Lean 4 tactic-search assistants during proof engineering, code generation, and presentation of the companion atlas. All mathematical statements, proof structures, literature attributions, and formalization boundaries were audited by the author. Every claim cited as Lean-verified is independently checked by the Lean 4.37.1 kernel (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only; 16-file SHA-256 ledger and zero-sorry hygiene verified in CI via [`lean/verification_log.txt`](lean/verification_log.txt)), and the analytic extensions are backed by standalone zero-dependency Python verification suites (combining exact rational/combinatorial checks and numerical stress tests) run automatically in CI ([`verify/`](verify/)).
 
 ---
 

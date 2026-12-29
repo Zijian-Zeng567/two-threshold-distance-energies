@@ -12,7 +12,7 @@ authors:
     orcid: "https://orcid.org/0009-0003-9977-8049"
 doi: "10.5281/zenodo.25742794"
 url: "https://doi.org/10.5281/zenodo.25742794"
-# Dual-licensed: MIT for code (lean/, verify/, paper/generate_figures.py);
+# Dual-licensed: MIT for code (lean/, verify/, docs/, paper/generate_figures.py);
 # CC-BY-4.0 for manuscript, bibliography, and figures (paper/main.tex, references.bib, main.pdf, figures/*).
 license:
   - MIT

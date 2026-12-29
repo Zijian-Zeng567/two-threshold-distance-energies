@@ -3,7 +3,7 @@ DUAL LICENSE NOTICE
 
 1. SOFTWARE AND FORMALIZATION CODE (MIT License)
 ------------------------------------------------
-Applies to all files under `lean/`, `verify/`, and `paper/generate_figures.py`.
+Applies to all files under `lean/`, `verify/`, `docs/`, and `paper/generate_figures.py`.
 
 MIT License
 
