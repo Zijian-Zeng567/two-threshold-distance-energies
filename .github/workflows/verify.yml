@@ -1,4 +1,4 @@
-name: Verification CI
+name: Python & Ledger CI
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  verify-exact-arithmetic:
+  verify-python-and-ledger:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,8 +19,57 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run T01 exact-arithmetic verification (9 suites)
+      - name: Run T01 verification suite (9 suites: rational & numerical)
         run: python -X utf8 verify/verify_T01.py
 
-      - name: Run T02 exact-arithmetic verification (10 suites, 61,578 checks)
+      - name: Run T02 verification suite (10 suites, 61,578 checks)
         run: python -X utf8 verify/verify_T02.py
+
+      - name: Verify Lean 4 SHA-256 ledger & zero-sorry hygiene (16 files)
+        run: |
+          python -X utf8 - <<'PY'
+          import hashlib, pathlib, re, sys
+
+          root = pathlib.Path("lean")
+          log = (root / "verification_log.txt").read_text(encoding="utf-8")
+          rows = re.findall(
+              r"^\s+([0-9a-f]{64})\s+\d+\s+lines\s+(?:\d+\s+decls\s+)?(\S+)\s*$",
+              log,
+              re.M,
+          )
+          assert len(rows) == 16, f"Expected 16 SHA-256 ledger entries, got {len(rows)}"
+          for digest, rel in rows:
+              got = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+              assert got == digest, f"SHA-256 mismatch on lean/{rel}: {got} != {digest}"
+
+          def strip_lean_comments(src: str) -> str:
+              out, i, n, depth = [], 0, len(src), 0
+              while i < n:
+                  if depth == 0 and src[i:i+2] == "--":
+                      j = src.find("\n", i)
+                      i = n if j == -1 else j
+                  elif src[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and src[i:i+2] == "-/":
+                      depth -= 1
+                      i += 2
+                  elif depth == 0:
+                      out.append(src[i])
+                      i += 1
+                  else:
+                      i += 1
+              return "".join(out)
+
+          banned = re.compile(
+              r"\b(?:sorry|admit|axiom|unsafe|implemented_by|native_decide|sorryAx)\b"
+          )
+          lean_files = sorted((root / "TheoremataNoctis").glob("*.lean"))
+          assert len(lean_files) == 11, f"Expected 11 Lean modules, got {len(lean_files)}"
+          for lf in lean_files:
+              clean = strip_lean_comments(lf.read_text(encoding="utf-8"))
+              hits = banned.findall(clean)
+              assert not hits, f"Forbidden token(s) {hits} in {lf}"
+
+          print(f"[PASS] Verified 16/16 Lean SHA-256 digests and 11/11 zero-sorry modules.")
+          PY
