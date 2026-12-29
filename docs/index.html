@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-script="pinyon">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Two-Threshold Distance Energies — Monograph &amp; Interactive Atlas</title>
+<title>Two-Threshold Distance Energies — Preprint Companion &amp; Interactive Atlas</title>
 <meta name="description" content="Exact Borel maximizers, phase transitions, atomic rigidity, and 169 Lean 4 declarations on [0,1], S¹, and Sᵈ. Zijian Zeng (v3.3.0, DOI: 10.5281/zenodo.25742794).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Pinyon+Script&family=Tangerine:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -37,10 +37,14 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   --callig-scale: 1;
 }
-html[data-script="pinyon"] { --font-callig: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif; --callig-scale: 1; }
-html[data-script="tangerine"] { --font-callig: 'Tangerine', 'Cormorant Garamond', Georgia, serif; --callig-scale: 1.12; }
-html[data-script="greatvibes"] { --font-callig: 'Great Vibes', 'Cormorant Garamond', Georgia, serif; --callig-scale: 0.96; }
-html[data-script="blackletter"] { --font-callig: 'UnifrakturMaguntia', 'Cormorant Garamond', Georgia, serif; --callig-scale: 0.86; }
+.hero-intuition {
+  margin: -14px 0 24px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-light);
+  max-width: 550px;
+  line-height: 1.62;
+}
 .math-inline {
   font-family: var(--font-serif);
   font-style: normal;
@@ -949,15 +953,9 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
       <a href="#citation" data-en="Archive" data-zh="归档与引用">Archive</a>
     </nav>
     <div class="nav-actions">
-      <select id="scriptSelect" class="script-select" aria-label="Calligraphy typeface">
-        <option value="pinyon" selected>Copperplate</option>
-        <option value="tangerine">Chancery</option>
-        <option value="greatvibes">Great Vibes</option>
-        <option value="blackletter">Old English</option>
-      </select>
       <button id="langToggle" class="btn-line" type="button">中文 / EN</button>
       <a class="btn-line" href="https://doi.org/10.5281/zenodo.25742794" target="_blank" rel="noopener">DOI ↗</a>
-      <a class="btn-line" href="https://github.com/iverson776756891-sys/two-threshold-distance-energies" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn-line" href="https://github.com/Zijian-Zeng567/two-threshold-distance-energies" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </header>
@@ -965,7 +963,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <div class="kicker" data-en="MONOGRAPH &amp; FORMAL ATLAS · V3.3.0" data-zh="学术专论与形式化图谱 · V3.3.0">MONOGRAPH &amp; FORMAL ATLAS · V3.3.0</div>
+      <div class="kicker" data-en="PREPRINT COMPANION &amp; INTERACTIVE ATLAS · V3.3.0" data-zh="预印本配套交互图谱 · V3.3.0">PREPRINT COMPANION &amp; INTERACTIVE ATLAS · V3.3.0</div>
       <h1 id="heroH1">Two-Threshold <em>Distance Energies</em></h1>
       <p class="hero-sub" data-html="1" data-en="Exact Borel maximizers, phase transitions, and atomic rigidity on [0,1], S&lt;sup&gt;1&lt;/sup&gt;, and S&lt;sup&gt;d&lt;/sup&gt; — paired with 169 machine-checked Lean 4 declarations." data-zh="区间 [0,1]、圆周 S&lt;sup&gt;1&lt;/sup&gt; 与紧球面 S&lt;sup&gt;d&lt;/sup&gt; 上的全局 Borel 极值、相变分类与原子刚性——附 169 条 Lean 4 零 sorry 机检证明。">
         Exact Borel maximizers, phase transitions, and atomic rigidity on [0,1], S<sup>1</sup>, and S<sup>d</sup> — paired with 169 machine-checked Lean 4 declarations.
@@ -973,11 +971,14 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
       <div class="hero-formula">
         \( I_{s,t,\alpha}(\mu) := (\mu \otimes \mu)\{d(x,y) \ge s\} + \alpha\,(\mu \otimes \mu)\{d(x,y) \ge t\} \)
       </div>
+      <p class="hero-intuition" data-en="In plain terms: scatter probability mass to maximize how often two random points land at least distance s apart, with extra weight α for pairs at least distance t apart." data-zh="直观理解：在区间、圆周或球面上撒布随机点，让两点间距达到 s 的概率尽量高，且间距达到更远阈值 t 时额外获得权重 α 奖励。">
+        In plain terms: scatter probability mass to maximize how often two random points land at least distance s apart, with extra weight α for pairs at least distance t apart.
+      </p>
       <div class="stats-ledger">
         <div class="stat-cell"><span class="stat-num">7</span><span class="stat-lbl" data-en="Theorem Families" data-zh="核心定理族">Theorem Families</span></div>
         <div class="stat-cell"><span class="stat-num">169</span><span class="stat-lbl" data-en="Lean 4 (0 sorry)" data-zh="Lean 4 声明">Lean 4 (0 sorry)</span></div>
         <div class="stat-cell"><span class="stat-num">61,578</span><span class="stat-lbl" data-en="Exact Checks" data-zh="精确校验">Exact Checks</span></div>
-        <div class="stat-cell"><span class="stat-num">47</span><span class="stat-lbl" data-en="AMS Pages" data-zh="页专论">AMS Pages</span></div>
+        <div class="stat-cell"><span class="stat-num">47</span><span class="stat-lbl" data-en="Preprint Pages" data-zh="页预印本">Preprint Pages</span></div>
       </div>
       <div class="hero-cta">
         <a class="btn-solid" href="#playgrounds" data-en="Interactive Plates ↓" data-zh="交互图版 ↓">Interactive Plates ↓</a>
@@ -1308,7 +1309,7 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
           11 modules · 21,181 lines · 169 public declarations · 0 sorry · Standard axioms <code>[propext, Classical.choice, Quot.sound]</code> only.
         </p>
       </div>
-      <a class="btn-line" href="https://github.com/iverson776756891-sys/two-threshold-distance-energies/blob/main/lean/verification_log.txt" target="_blank" rel="noopener" data-en="Verification Log (169 Axioms) ↗" data-zh="查看 169 条公理审计日志 ↗">Verification Log (169 Axioms) ↗</a>
+      <a class="btn-line" href="https://github.com/Zijian-Zeng567/two-threshold-distance-energies/blob/main/lean/verification_log.txt" target="_blank" rel="noopener" data-en="Verification Log (169 Axioms) ↗" data-zh="查看 169 条公理审计日志 ↗">Verification Log (169 Axioms) ↗</a>
     </div>
     <div id="leanGrid" class="lean-grid"></div>
   </section>
@@ -1351,10 +1352,11 @@ select.ed-select:focus { outline: none; border-color: var(--plum); }
             <div><strong>ORCID:</strong> <a href="https://orcid.org/0009-0003-9977-8049" target="_blank" rel="noopener">0009-0003-9977-8049</a></div>
             <div><strong>Version 3.3.0 DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25742794" target="_blank" rel="noopener">10.5281/zenodo.25742794</a></div>
             <div><strong>Concept DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25742793" target="_blank" rel="noopener">10.5281/zenodo.25742793</a></div>
-            <div><strong>Source:</strong> <a href="https://github.com/iverson776756891-sys/two-threshold-distance-energies" target="_blank" rel="noopener">GitHub Repository</a></div>
+            <div><strong>Source:</strong> <a href="https://github.com/Zijian-Zeng567/two-threshold-distance-energies" target="_blank" rel="noopener">GitHub Repository</a></div>
           </div>
         </div>
-        <div style="font-size:12px;color:var(--ink-light);border-top:1px solid var(--border);padding-top:10px;">
+        <div style="font-size:12px;color:var(--ink-light);border-top:1px solid var(--border);padding-top:10px;line-height:1.58;">
+          <div style="margin-bottom:5px;" data-en="Disclosure: LLMs assisted with drafting, Lean 4 tactic search, and numerical exploration; all mathematical claims and scope boundaries were audited by the author and independently verified by Lean 4.37.1 and exact-arithmetic Python suites." data-zh="说明：大语言模型参与了文本起草、Lean 4 策略搜索与数值探索；全部数学命题与范围边界均经作者独立审定，并由 Lean 4.37.1 内核与精确算术 Python 套件独立验证。">Disclosure: LLMs assisted with drafting, Lean 4 tactic search, and numerical exploration; all mathematical claims and scope boundaries were audited by the author and independently verified by Lean 4.37.1 and exact-arithmetic Python suites.</div>
           Dual License: CC BY 4.0 (manuscript &amp; figures) · MIT (Lean 4, Python &amp; interactive plates).
         </div>
       </div>
@@ -1379,7 +1381,7 @@ const ALPHA_SP = (() => {
   }
   return a;
 })();
-const REPO_BASE = 'https://github.com/iverson776756891-sys/two-threshold-distance-energies/blob/main/';
+const REPO_BASE = 'https://github.com/Zijian-Zeng567/two-threshold-distance-energies/blob/main/';
 const PAL = {
   ink: '#18131d', muted: '#564e5f', light: '#877d8f',
   plum: '#4d1e4f', plumMid: '#733175', gold: '#a87221',
@@ -1479,9 +1481,6 @@ function setLang(lang) {
   syncToggleLabels();
 }
 document.getElementById('langToggle').addEventListener('click', () => setLang(currentLang === 'en' ? 'zh' : 'en'));
-document.getElementById('scriptSelect').addEventListener('change', e => {
-  document.documentElement.dataset.script = e.target.value;
-});
 
 // ============================================================================
 // 0.5 CINEMA-FLUID MOTION, COLOR MORPHING & VELVET SWEEP ENGINE
